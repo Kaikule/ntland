@@ -495,12 +495,66 @@ body,button,#begin,.hud,#person,#speech,#inside,.top strong,.anno,.mininote,.sli
 #tribute video{width:100%;height:100%;min-height:0;object-fit:contain}
 #tribute button{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));padding:7px 12px;font:16px var(--font);background:#181716bf;color:#eee0c5;box-shadow:none;border:1px solid #887d63;opacity:.73}
 .stub #actions #bioLink{font-size:clamp(15px,2.15cqw,24px)}
-@media(max-height:650px){.stub #actions{gap:1px;padding-block:5px}.stub #actions button{min-height:27px}}</style></head><body>
+@media(max-height:650px){.stub #actions{gap:1px;padding-block:5px}.stub #actions button{min-height:27px}}
+#impression:not([hidden]){
+ position:absolute;inset:7% 0 calc(var(--window,36%) + 2%);pointer-events:none;z-index:3;
+ display:flex;align-items:center;justify-content:center;gap:1.5%;padding:0 4%;
+ background:linear-gradient(transparent,#100e0982 30%,#100e099c 70%,transparent);
+ font:clamp(15px,3.1cqw,29px)/1.4 var(--font);text-align:center;color:#30241c;
+}
+#impression>div{width:48%;padding:.6em .42em .78em;background:repeating-linear-gradient(0deg,#64441808 0 1px,transparent 1px 4px),linear-gradient(105deg,#c8b388,#ede1c9 60%,#ddc9aa);box-shadow:inset 0 0 0 2px #79654e,inset 0 0 0 4px #eadbc0,0 4px 6px #10090561;border:1px solid #332b21}
+#impression header{display:block;position:static;background:none;border:0;border-bottom:1px solid currentColor;min-height:0;height:auto;font:inherit;font-size:.85em;padding:0 0 .25em;margin:0 0 .4em;letter-spacing:.02em;color:#584534}
+#impression section{font:inherit;white-space:pre-wrap;text-wrap:balance}
+#impression em{font-style:normal;color:#8b3322;border-bottom:1px solid}
+#impression[data-style=lamp]>div,#impression[data-style=river]>div{background:#121c1ad9;color:#f5e5c6;box-shadow:none;border:1px solid #af9d79}
+#impression:is([data-style=lamp],[data-style=river]) header{color:#d5c9b3}
+#impression:is([data-style=lamp],[data-style=river]) em{color:#ffd18b}
+#impression[data-style=lamp] i{display:block;margin:.5em auto .8em;border:2px solid #a3957c;border-radius:50%;height:.92em;width:.92em;box-shadow:0 .25em 0 -.09em #ac9d80}
+#impression[data-style=lamp] i.lit{background:#ffe3a2;box-shadow:0 .25em 0 -.09em #ad9371,0 0 1.2em #f9b54e}
+#impression[data-style=strip] i{display:flex;justify-content:center;gap:.18em;margin:.5em auto}
+#impression u{width:.59em;height:.62em;border:1px solid #62553e}
+#impression u.ink{background:#623a29}
+#impression[data-cue="16"] u{border-radius:50%;border-color:#ac9773}
+#impression[data-cue="30"] u.ink{background:#972e20}
+#impression[data-cue="32"] section{white-space:pre-line}
+#nightSheet:not([hidden]){position:absolute;inset:6% 0 calc(var(--window,35%) + 1%);z-index:3;pointer-events:none;overflow:hidden;display:grid;align-content:center;background:linear-gradient(transparent,#0f1617ee 30% 70%,transparent)}
+#nightSheet canvas{image-rendering:pixelated;display:block;width:100%;height:auto}
+#nightSheet canvas+canvas{position:absolute;width:33.125%;top:50%;left:7%;transform:translateY(-30%);transition:left 1.55s ease-in-out,opacity 1s}
+#nightSheet[data-phase="2"] canvas+canvas{left:29%}
+#nightSheet[data-phase="3"] canvas+canvas{left:2%}
+#nightSheet[data-phase="4"] canvas+canvas{left:-34%}
+#impression:is([data-cue="23"],[data-cue="28"],[data-cue="31"]) {flex-direction:column;gap:4px}
+#impression:is([data-cue="23"],[data-cue="28"],[data-cue="31"])>div{width:94%;padding:.44em .64em;text-align:left}
+#impression:is([data-cue="23"],[data-cue="28"],[data-cue="31"]) header{margin:0 0 .16em}
+@media(prefers-reduced-motion:reduce){#nightSheet canvas+canvas{transition:none}}
+@media(max-height:520px) and (orientation:landscape){
+ #nightSheet:not([hidden]){width:min(100%,83svh);margin:auto}
+ #impression:is([data-cue="23"],[data-cue="28"],[data-cue="31"]){flex-direction:row}
+ #impression:is([data-cue="23"],[data-cue="28"],[data-cue="31"])>div{width:49%}
+}
+#shot.oldHome #view{filter:sepia(.68) brightness(.76)}
+#shot.hushHome #view{filter:grayscale(.62) brightness(.72)}
+@media(prefers-reduced-motion:no-preference){
+ #impression>div{animation:exposeInk .32s ease-out both}
+ #impression>div+div{animation-delay:.32s}
+ #impression em{animation:exposeInk .26s .52s both}
+ #impression[data-cue="17"] i{animation:douse .45s both}
+ #impression[data-cue="17"] div+div i{animation-delay:.54s}
+ @keyframes exposeInk{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
+ @keyframes douse{from{background:#ffe4af;filter:drop-shadow(0 0 10px #fed990)}to{background:transparent;filter:none}}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #impression:not([hidden]){font-size:14px;padding:0 10%;top:6%}
+ #impression>div{padding:.3em .5em}
+ #impression header{padding:0;margin:0 0 .15em}
+ #impression[data-style=lamp] i,#impression[data-style=strip] i{margin:.3em auto}
+}
+#inside .saltUse{display:block;margin:.55em 0;padding:.22em .5em;border-left:3px double currentColor;font:inherit;white-space:pre-line}</style></head><body>
 <div id="front"><small id="colophon">脑瘫大陆</small><div class="ticket"><div class="pass"><span>嘉兴　→　绿城</span><span>单程　·　〇〇七</span></div><canvas id="titleArt"></canvas><div class="stub"><div class="over">第　一　章</div><h1>利维坦与电灯泡</h1><div id="subtitle">论绿城电气时代的知识与社会秩序</div><p>「坐船的，把票给我。」</p><div id="actions"><button id="begin">检票上船</button><button id="fresh" hidden>重新开始</button><button id="music">音乐　开</button><button id="credit">素材出处</button></div><div id="storage"></div><details><summary>怎样游玩</summary><p>点画面、对白或下方的行动继续。地点随故事切换，依次写下手记并翻阅所附原件，逐份收进随身簿，收齐后继续。暂合不会收录当前页。点左上角的短句可以回想眼下的事。幕间先看她的话成真，再改掉朱字。</p><p>遇到纸上的谜题，按题面点字或选择。点「提示」听脑瘫妹说一句。空格或 → 翻页，J 看随身簿。结尾可读解题篇。</p></details><noscript>请在浏览器中启用 JavaScript，文件预览无法运行。</noscript></div></div></div>
 <main id="play" hidden><nav><strong>利维坦与电灯泡</strong><button id="purpose" title="回想前情"></button><button id="reflect">反思</button><button id="log">随身簿</button><button id="repeat" hidden>原话</button><button id="sys">系统</button><button hidden id="past">回顾</button><button hidden id="home">首页</button></nav>
 <div id="stage"><div id="shot"><div class="hud"><span id="place"></span><span id="clock"></span></div><canvas id="under"></canvas><canvas id="view"></canvas><canvas id="insert" width="432" height="324"></canvas><div id="flame"></div><div id="reel" hidden></div><section id="folio"></section></div>
 <section id="work" hidden><div id="paper"><header id="workTitle"></header></div><div id="menu"></div></section><div id="body"><div id="mission"></div><div id="head"></div><canvas id="face"></canvas><div id="person"></div><div id="speech"></div><button id="more">继续 ▼</button><div id="extra"></div><div id="msg" role="status"></div><div id="act"></div><div id="tools"><button id="hint">问一句</button><button id="again">重看变化</button></div></div></div></main>
-<dialog id="interval" aria-label="幕间"></dialog><dialog id="pop"><div class="top"><strong id="pt"></strong><button id="shut">合上</button></div><div id="inside"></div><div id="actions2"></div></dialog><script>const tributeURL="./media-5.mp4?v=318d6a817406";
+<dialog id="interval" aria-label="幕间"></dialog><dialog id="pop"><div class="top"><strong id="pt"></strong><button id="shut">合上</button></div><div id="inside"></div><div id="actions2"></div></dialog><script>const tributeURL="./media-5.mp4?v=9bdf29fea0bf";
 const boatURL="./media-6.mp3?v=6099aacb5680";
 const millURL="./media-7.mp3?v=687ac07a08a6";
 const riverTracks={"乡一":["郎在绿城住，侬在嘉兴眠。",[0.245,0.64,0.96,1.524,1.956,2.948,3.315,3.682,4.313,4.832],"./media-8.mp3?v=eb930ab0bf94"],"乡二":["隔水看郎屋，一灯小如钱。",[0.115,0.509,0.892,1.434,1.818,2.875,3.274,3.643,4.19,4.674],"./media-9.mp3?v=e63c70541eb1"],"乡三":["郎来吹了灯，郎去点了灯。",[0.115,0.511,0.907,1.376,1.825,2.742,3.15,3.579,4.038,4.466],"./media-10.mp3?v=e597bbb9edca"],"乡四":["九眼桥啊九只眼，借我一只送郎行。",[0.115,0.512,0.952,1.393,1.834,2.274,2.715,3.7,4.087,4.518,4.949,5.379,5.81,6.24],"./media-11.mp3?v=e781554bf323"],"归":["喂呀喂，转来呀。",[0.14,0.54,0.96,1.46,1.96,2.5],"./media-12.mp3?v=94f19dc34921"],"工错":["喂呀喂，转来呀。",[0.14,0.54,0.96,1.46,1.96,2.5],"./media-13.mp3?v=94f19dc34921"],"桥一":["头一孔，收衣裳，第二孔，带干粮。",[0.115,0.505,0.938,1.91,2.303,2.74,3.719,4.111,4.546,5.522,5.924,6.37],"./media-14.mp3?v=ab204a6d83c5"],"桥二":["当中六孔慢慢摇，容我喊完你的小名。",[0.115,0.51,0.948,1.387,1.825,2.264,2.703,3.684,4.063,4.483,4.904,5.325,5.746,6.167,6.588],"./media-15.mp3?v=8b369054f30c"],"桥三":["第九孔，莫回头，路引掖在贴身兜。",[0.115,0.511,0.952,1.936,2.324,2.755,3.724,4.13,4.582,5.033,5.485,5.936,6.388],"./media-16.mp3?v=62b78e19cf47"],"桥四":["嘉兴若有人来接，拣个像娘的跟了走。",[0.115,0.499,0.926,1.353,1.779,2.206,2.633,3.594,3.963,4.373,4.783,5.192,5.602,6.012,6.422],"./media-17.mp3?v=557885e5e4b8"],"坞一":["嘉兴一盏灯，绿城一盏灯。",[0.115,0.443,0.807,1.171,1.535,2.336,2.662,3.025,3.387,3.75],"./media-18.mp3?v=15934b17ff90"],"坞二":["两灯隔一水，水上九眼明。",[0.115,0.449,0.82,1.191,1.562,2.374,2.714,3.092,3.469,3.847],"./media-19.mp3?v=333716513ee8"],"坞三":["桅呀桅，竖起来。",[0.14,0.54,0.96,1.46,1.96,2.5],"./media-20.mp3?v=65eca49ca9a2"],"坞四":["拆了楼，铺船头。",[0.115,0.45,0.823,1.637,1.968,2.336],"./media-21.mp3?v=3c4c613c93a7"],"坞五":["伐尽东园够不够？",[0.115,0.457,0.836,1.216,1.596,1.975,2.355],"./media-22.mp3?v=1ef83c8ec034"],"坞六":["够做舱，够做舵。",[0.115,0.44,0.801,1.597,1.924,2.287],"./media-23.mp3?v=c30f250a1c6d"],"坞七":["还少一根挂帆的，站前那棵谁肯锯？",[0.115,0.448,0.818,1.189,1.559,1.929,2.3,3.11,3.443,3.812,4.181,4.551,4.92,5.29],"./media-24.mp3?v=0d6f0635d5eb"],"问":["谁迎潮？",[0.115,0.605,1.096],"./media-25.mp3?v=358119eb9808"],"答":["迎潮撑艑来。",[0.115,0.457,0.78,1.559,2.005],"./media-26.mp3?v=3665cf1fc61d"],"独":["迎潮撑艑来。",[0.115,0.466,0.797,1.595,2.053],"./media-27.mp3?v=f95aab3a4643"],"家一":["父亲在金果园里，母亲在芒果园里。",[0.115,0.506,0.941,1.376,1.811,2.246,2.681,3.657,4.059,4.507,4.955,5.403,5.85,6.298],"./media-28.mp3?v=5a15955820c8"],"家二":["他们之间有一座桥，是我用盐水编的。",[0.115,0.488,0.903,1.318,1.733,2.147,2.562,2.977,3.918,4.319,4.765,5.211,5.657,6.103,6.548],"./media-29.mp3?v=292220448bea"],"家三":["城里的人拉一下绳子，我们一家人就亮了。",[0.115,0.486,0.897,1.309,1.721,2.133,2.545,2.956,3.368,4.304,4.671,5.079,5.487,5.895,6.303,6.711,7.119],"./media-30.mp3?v=bf0277156f4c"],"灯问":["头一盏呢？",[0.115,0.495,0.918,1.34],"./media-31.mp3?v=81c01da87dca"],"灯答":["灯芯冷了好多年。",[0.115,0.502,0.932,1.362,1.792,2.222,2.652],"./media-32.mp3?v=db54159f1495"],"坞望":["桥那头，什么样？",[0.115,0.442,0.805,1.604,1.941,2.315],"./media-33.mp3?v=91c74d338c67"],"坞楼":["垒座高楼望一望。",[0.115,0.454,0.83,1.207,1.583,1.96,2.336],"./media-34.mp3?v=34d7f19d92c4"],"坞白":["楼上望见一江白，白到天边还是白。",[0.115,0.438,0.797,1.155,1.514,1.873,2.231,3.023,3.359,3.732,4.106,4.479,4.853,5.227],"./media-35.mp3?v=787644bbd60a"],"坞娘":["娘在东园编盐线，我在门边等娘来。",[0.115,0.453,0.829,1.205,1.581,1.958,2.334,3.154,3.491,3.865,4.239,4.613,4.987,5.361],"./media-36.mp3?v=9f6456f402f6"],"坞册":["册上勾销娘的名，树上钉了娘的牌。",[0.115,0.455,0.832,1.209,1.587,1.964,2.341,3.164,3.492,3.856,4.22,4.584,4.948,5.312],"./media-37.mp3?v=54981799a1be"],"坞枝":["母树分枝十二株，株株报了平安。",[0.115,0.449,0.82,1.191,1.562,1.933,2.304,3.116,3.454,3.83,4.207,4.583,4.959],"./media-38.mp3?v=c99bbb94375b"],"坞锯":["谁拉锯，谁拉锯？",[0.115,0.443,0.807,1.607,1.933,2.294],"./media-39.mp3?v=1a92bcd955ab"],"坞儿":["我拉这头，哥哥拉那头。",[0.115,0.442,0.805,1.168,1.966,2.302,2.676,3.049,3.422],"./media-40.mp3?v=15903b24de12"],"坞尺":["五岁六岁七岁高，七岁那刀留不留？",[0.115,0.45,0.822,1.194,1.566,1.938,2.31,3.124,3.454,3.82,4.187,4.553,4.92,5.286],"./media-41.mp3?v=1cc0a10f24e8"],"坞脚":["贴着地皮锯，莫锯我儿脚。",[0.1,0.379,0.658,0.937,1.216,1.955,2.297,2.64,2.982,3.324],"./media-42.mp3?v=310868298c2a"],"坞回":["艑出九眼桥，回头望一望。",[0.115,0.447,0.816,1.186,1.555,2.364,2.706,3.086,3.466,3.846],"./media-43.mp3?v=cbc8776da744"],"坞岸":["望不见楼，望不见树。",[0.115,0.43,0.78,1.13,1.907,2.219,2.566,2.913],"./media-44.mp3?v=d24c326e385a"],"坞舱":["楼在脚底下，娘在撑着帆。",[0.115,0.449,0.819,1.19,1.561,2.372,2.71,3.086,3.461,3.837],"./media-45.mp3?v=bcfe249e2730"],"坞货":["头船运金果，二船运芒果。",[0.115,0.455,0.832,1.209,1.587,2.41,2.744,3.116,3.489,3.861],"./media-46.mp3?v=ae11d4c6cb3e"],"坞灯":["满城电灯一齐亮，树桩照得雪雪白。",[0.115,0.445,0.812,1.178,1.545,1.911,2.278,3.083,3.421,3.796,4.172,4.548,4.923,5.299],"./media-47.mp3?v=821fa430b436"],"坞账":["娘的工钱有几多？",[0.115,0.447,0.817,1.186,1.555,1.924,2.294],"./media-48.mp3?v=a8f8b8a21871"],"坞零":["木料一根，不开工钱。",[0.1,0.439,0.778,1.117,1.816,2.113,2.41,2.708],"./media-49.mp3?v=d96e13d6a853"],"坞末":["娘呀娘，转来呀。",[3.245,3.789,4.311,5.341,5.902,6.473],"./media-50.mp3?v=a1434f7e99c8"]};
@@ -510,10 +564,10 @@ const worldURL="./media-53.png?v=67f2974e325e";
 const avatarURL="./media-54.png?v=3710c788fed2";
 const songs=["./media-55.mp3?v=d5d630853ab1","./media-56.mp3?v=0f4b216be16f","./media-57.mp3?v=2ed46fb95a9b"];
 const credits="<h2>盐桥歌 ／ 下脚</h2><p>器乐据《Rewrite Original SoundTrack》中的《旅》（VISUAL ARTS / Key Sounds Label）主题改编。古筝与笛实录经切片、移调、剪辑与混响处理。词与分镜为本作另作。</p>"+"<h1>利维坦与电灯泡　美术与音乐</h1><p>以下六项来自 OpenGameArt，作者在各自的发布页标注 <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\" target=\"_blank\" rel=\"noopener\">CC0 1.0</a>。游戏内嵌副本，可离线播放。</p><h2>画面</h2><p><a href=\"https://opengameart.org/content/fantasy-ui-borders\" target=\"_blank\" rel=\"noopener\">Fantasy UI Borders</a>　Kenney　对白窗和菜单的九宫格边饰，叠色使用。</p><p><a href=\"https://opengameart.org/content/16x16-rpg-items\" target=\"_blank\" rel=\"noopener\">16x16 RPG Items</a>　Jetrel　调查点的书、花、药瓶等，取自图集并调整色调。</p><p><a href=\"https://opengameart.org/content/animated-candle\" target=\"_blank\" rel=\"noopener\">Animated Candle</a>　tapatilorenzo　停电后的烛台。</p><h2>配乐</h2><p><a href=\"https://opengameart.org/content/sadness\" target=\"_blank\" rel=\"noopener\">Sadness</a>　Kistol　嘉兴、渡口和停电后的夜访。</p><p><a href=\"https://opengameart.org/content/peaceful-town\" target=\"_blank\" rel=\"noopener\">Peaceful Town</a>　ARoachIFoundOnMyPillow　果园日常与复电后的东街。作者注明 MIDI 来自 Abundant Music。</p><p><a href=\"https://opengameart.org/content/sad-theme\" target=\"_blank\" rel=\"noopener\">Sad Theme</a>　Polilla　印刷厂考订、试印与再版。</p><p>三曲均转为单声道 MP3。除夕停电时暂停音乐。</p><h2>字体</h2><p><a href=\"https://github.com/TakWolf/fusion-pixel-font\" target=\"_blank\" rel=\"noopener\">缝合像素字体 Fusion Pixel Font</a>　TakWolf　简体中文等宽 12px 版，依 SIL OFL 1.1 随游戏分发。授权全文附后。</p><h2>本作画稿</h2><p>场景底画与沈迎潮的三幅时期像由图像生成工具绘制。脑瘫妹的像素头像根据委托人提供的参考图生成。旅客剪影与其他头像由程序绘制。以上 CC0 标注只适用于列出的六项公开素材。</p><h2>《盐桥歌》器乐重奏</h2><p>《旅》主题取自 VISUAL ARTS / Key Sounds Label《Rewrite Original SoundTrack》。旋律重新编配，原曲录音未混入成品。</p><p>古筝实录 <a href=\"https://freesound.org/people/Pufermufin/sounds/396868/\" target=\"_blank\" rel=\"noopener\">LOVELY CHINESE GUZHENG PLUCKED.wav</a>　Pufermufin，按 <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\" target=\"_blank\" rel=\"noopener\">CC0 1.0</a> 提供。</p><p>笛子实录 <a href=\"https://freesound.org/people/CarlosCarty/sounds/427849/\" target=\"_blank\" rel=\"noopener\">Dizi Flute 03.wav</a>　CarlosCarty，按 <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a> 提供。</p><p>两段录音均经截取、变调、包络与混响处理，重新编排为船歌。上述许可只涉及相应采样。</p><details><summary>字体授权全文</summary><div class=\"doc\">Fusion Pixel Font\nhttps://github.com/TakWolf/fusion-pixel-font\n\nCopyright (c) 2022, TakWolf (https://takwolf.com).\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://openfontlicense.org\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION &amp; CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\n[Cubic 11]\nThese fonts are free software.\nUnlimited permission is granted to use, copy, and distribute them, with or without modification, either commercially or noncommercially.\nTHESE FONTS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY.\n此字型是免費的。\n無論您是否進行對本字型進行商業或非商業性修改，均可無限制地使用，複製和分發它們。\n本字型的衍生品之授權必須與此字型相同，且不作任何擔保。\n[JF Dot M+H 12]\nCopyright(c) 2005 M+ FONTS PROJECT\n[M+ BITMAP FONTS]\nCopyright (C) 2002-2004 COZ\nThese fonts are free software.\nUnlimited permission is granted to use, copy, and distribute it, with or without modification, either commercially and noncommercially.\nTHESE FONTS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY.\nこれらのフォントはフリー（自由な）ソフトウエアです。\nあらゆる改変の有無に関わらず、また商業的な利用であっても、自由にご利用、複製、再配布することができますが、全て無保証とさせていただきます。\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded, \nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION &amp; CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\nCopyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev)\n\nThis font software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://openfontlicense.org\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION &amp; CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.</div></details>";
-const cards=[{"title":"候车室","place":"嘉兴候车室","body":"*嘉兴候车室。灯灭了一排。*\n\n手机里跳出一段七秒钟的语音。底下自动转出一行字。\n\n「是嘉兴的syc先生吗？」\n\n你还没来得及听，检票口的姑娘已经把手伸了过来。\n\n「坐船的，把票给我。」","note":"语音长七秒。机器把最后两个音写成了「先生」。","kind":"night","key":"p1"},{"title":"《盐桥歌》· 嘉兴调","place":"西埠船头","body":"郎在绿城住，侬在嘉兴眠。  \n隔水看郎屋，一灯小如钱。  \n郎来吹了灯，郎去点了灯。  \n九眼桥啊九只眼，借我一只送郎行。  \n喂呀喂，转来呀。\n\n*领唱歇了一桨。*\n\n谁迎潮？  \n迎潮撑艑来。\n\n*同顺堂重镌，果历十二年。*","note":"在绿城，「嘉兴」是调名。问船娘怎么去，她以为你要学唱。","kind":"song","key":"p2"},{"title":"进城","place":"西埠码头 · 水城门","body":"你刚上岸，门卫就把你的船票迎着灯照了照。\n\n「伏泰果电总社的通行章呢？」\n\n「上哪儿盖？」\n\n他朝城里一指。\n\n你们隔着栅栏站了一会儿。他从抽屉里摸出一把钥匙。\n\n「城外果电园区，三楼，先住下吧。要是有人问，就说你来研究这个问题的。」","note":"暂住簿上，同一课题已经住满两层楼。","kind":"night","key":"gate"},{"title":"市议会门灯特许告示","place":"果电园区 · 三楼窗外","body":"*揭开告示翘起的一角，底下还压着两道旧告示。*\n\n果历六十年　各门新设街灯，责成伏泰逐夜添汁、换线、擦拭灯罩。\n\n果历七十三年　伏泰派员驻门，查验门灯。\n\n*最上面一张，果历一百一十五年重印。*\n\n凡同时持有果电法、电灯两项专利的公司，市议会暂将各城门灯下查验行人之权交给它。\n\n现由伏泰果电总社查验。\n\n两项专利缺一，即撤去公司门灯，换回公用门灯，行人自由出入。\n\n停电时落闩。复电后按当时的牌照办理。\n\n*末行底下有人画了三道红杠。*","note":"公用门灯一直挂在旁边，套着一只旧枕头套。","kind":"log","key":"rule"},{"title":"家用灯泡的包装纸","place":"园区资料室 · 东街杂货铺","body":"**请认准第一号果电灯。**\n\n果电法与电灯两项专利，均归伏泰果电总社所有。\n\n每月灯费一元。果汁、盐线及检修六角，专利费四角。\n\n*盒内附赠《电学掌故》第一枚　伏泰何以叫伏泰*\n\n南郊老园门上，至今还悬着开园那年的匾。\n\n**草木既伏，四时乃泰。**\n\n据本公司开业纪念册，老东家各取一句的末字，便定下了商号。\n\n*匾下合影，左起第三人手里捏着一把刨子。*\n\n「匾是我爹做的。他说东家只给了两个字，要他凑足八个，好把门面撑满。」","note":"灯泡盒上，两张专利各盖一枚章。果电法二角，电灯二角。木匠的儿子把末一段印在盒盖里，糊盒时正好盖住。","kind":"log","key":"p5"},{"title":"电灯罪证","place":"园区食堂 · 黑板","body":"*黑板上钉着两张冬季作息表。*\n\n装灯前　夜班下午四点接班，晚八点收工。\n\n装灯后　夜班下午四点接班，半夜十二点收工。\n\n*下边是伏泰果电总社答复工友质询的原文。*\n\n本厂去年确曾添置电灯一盏。至于增设夜班一事，查无实据。","note":"两张表上都只有一个夜班。","kind":"log","key":"add5"},{"title":"电灯有罪","place":"园区饭厅 · 伏泰果电总社宣传画","body":"*画上，一个孩子捧着灯泡。盐桥工人把「电灯有功」的末字挖了。*\n\n**电灯有罪**\n\n请看这孩子的手。\n\n*旁边钉着同一个孩子的工钱袋和诊单。*\n\n编盐线，日给三分。  \n两手溃烂，药费五分。\n\n*画背有一行字。*\n\n照样改，贴到每盏灯底下去。等灯全点不着，看他们拿什么查人。","note":"这次模因污染只刻了一个「罪」字，印泥用的是食堂的甜面酱。","kind":"letter","key":"add6"},{"title":"《初等机械》勘误","place":"园区夜校 · 借书处","body":"第十八页，自动点名机。\n\n原文「每过一人，机器便在纸带上打一个孔。」\n\n*你把「人」和「孔」对调。全班照着念了一遍。*\n\n「每过一孔，机器便在纸带上打一个人。」\n\n全班从机器跟前走过。纸带上一片白。\n\n「它在等什么？」\n\n「等孔过去。」\n\n*老师把两个字换回来，领着大家照原文又念了一遍。*\n\n你探头去看，咔哒一声。","note":"纸带上只有一个孔。老师在出勤簿上替其余的人补了到。","kind":"letter","key":"add7"},{"title":"请先擦掉这一张","place":"水城门 · 夜班电话记录","body":"八点，码头报，画上的孩子把灯吹了。\n\n八点一刻，库里没拆封的画也都黑了。\n\n八点二十，门灯灭。落闩。\n\n八点二十一，医院来电话。开刀房的灯点不着，请把医院门口那张画先擦掉。\n\n八点二十三，回电话。画已经擦了。\n\n医院说，孩子还在吹。\n\n八点二十五，医院借到六盏油灯。请码头再送两盏来。","note":"当夜两项专利仍归伏泰，闭门令上盖的也是伏泰的章。","kind":"log","key":"add8"},{"title":"《植物政治学简史》第一章　关于植物是否具有意志","place":"园区资料室 · 大学旧书部","body":"最早研究植物政治学的是一位医生。\n\n一天傍晚，他用铜钩把一只剥去皮肤的青蛙悬挂在铁栏杆上。他妻子正在厨房里切芒果，一些果汁沿着窗台流了下来。\n\n青蛙的腿突然抽搐了一下。\n\n医生认为这是动物体内储存的电气所致。另一位学者则认为电气来自两种金属的接触。\n\n他们为此争论了许多年。\n\n在这场著名的争论中，双方都没有考虑过第三种可能。\n\n**芒果想让青蛙动一下。**","note":"初版只有两种电学。末句是植物政治学独立以后添上去的。","kind":"","key":"p3"},{"title":"《植物政治学简史》第二章　南郊果园","place":"园区资料室 · 大学旧书部","body":"主张金属接触生电的那位学者，晚年在绿城南郊购置了一座果园。\n\n他将金果与芒果的汁液分别盛在两个陶罐中，各插一片金属。罐口搭一条浸透盐水的布带。两片金属各引出一根铜丝，接到一盏小灯的两脚上。\n\n果历五十七年，园主当众点亮了绿城的第一盏电灯。\n\n果历六十年，人们将一千只陶罐串联起来，照亮了绿城的第一条街道。\n\n他没有活到家家户户都用上电灯的那一天。\n\n据园丁回忆，他临终以前仍有一个问题想不明白。\n\n为什么两种果实一旦被分开，便会如此迫切地想要回到对方身边？","note":"电业学校说，伏是电压的单位，泰取自「安泰」，祝用电平安。南郊另有一句老话，叫「东家坐得泰，伙计伏下来」。","kind":"","key":"p4"},{"title":"《植物政治学简史》第三章　盐桥","place":"园区资料室 · 大学旧书部","body":"早期的电气工坊雇用大量妇女，用棉线编织盐桥。\n\n工人们很快发现，倘若撤去盐桥，电流便会逐渐停止。\n\n这是人类第一次发现，自己能够通过切断两种果实之间的联系，使整座城市陷入黑暗。\n\n绿城大学将这个发现称为电中性原理。\n\n**工人们将它称为罢工。**","note":"盐桥让两槽之间的离子得以迁移。工人抽走盐线，外头的总闸合着也没用。","kind":"","key":"p6"},{"title":"盐桥间带徒口授","place":"园区资料室 · 《盐桥女工口述》","body":"笔拿低些。嘴唇一抿，把笔头收尖，蘸点盐水，贴着棉纱一气牵过去。\n\n别问我接通没有。瞧见河那边卖南北货的招牌么？\n\n再牵一遍。\n\n这回认得了吧？\n\n我头一年值夜也不识字。一个晚上认得了南，认得了北。到换岗，连底下东家的小字也认得了。","note":"蜡筒乙九，果历六十八年录，目录题「第九间带徒」。每隔几句话，就能听见远处有人喊换岗。","kind":"letter","key":"p7"},{"title":"《绿城画报》电气事业五十周年特刊","place":"园区资料室 · 公馆后巷","kind":"","body":"*果历一百零七年，纪念南郊点灯五十周年。*\n\n每星期五，五箱金果、五箱芒果从前门进来。星期一清早，去做弥撒的人便能在公馆后巷看见一座金字塔，全拿半个半个的空壳垒成。\n\n今年新添了一架全自动榨汁机。记者亲见，榨两百只果子，只须一个听差用大拇指按上两百下。\n\n席间有人问董事长，绿城的头等大事究竟是什么。董事长说，诸位往窗外看。\n\n河对岸，连一条晒在绳上的女人的袜子也看得清清楚楚。\n\n*本刊旧广告选印*\n\n**伏泰首创果电。拧一下，黑夜就过去了。**\n\n*同期读者来信*\n\n「照贵厂广告上说，果电法也是伏泰发明的？那我家那盏灯，怎么非得等天亮了才看得见？」\n\n——东园榨汁工家属","note":"一枚果子，拇指动一下。画报按箱计算机器的产量，听差按手指计算自己的。","key":"p8"},{"title":"《夜班》","place":"城门外果电园 · 旧厂更衣室","body":"我替城里做了一夜的月亮  \n天亮，轮到我用一用  \n好找那颗掉在地上的牙\n\n姐妹们拧亮了试灯架  \n一排一排，伏在地上  \n替我看哪一颗白的会疼\n\n下班铃一响  \n我们各自捂着半边脸  \n从地上站起来","note":"末行的「我们」底下，还看得出一个刮掉的「我」字。","kind":"song","key":"add14"},{"title":"《果园工人的歌》","place":"园区资料室 · 南郊小学","body":"*采录于绿城南郊。曲谱已佚。*\n\n父亲在金果园里，  \n母亲在芒果园里。\n\n他们之间有一座桥，  \n是我用盐水编的。\n\n城里的人拉一下绳子，  \n我们一家人就亮了。","note":"工钱簿按户登记。父亲、母亲、编桥的孩子，在账上只占一行。","kind":"song","key":"p9"},{"title":"《伏泰果电总社沿革》","place":"园区资料室 · 公司陈列室","body":"在最繁荣的年代，伏泰果电总社拥有九万七千株金果树、十一万株芒果树、三座榨汁厂、两所医院和一条通往海边的铁路。\n\n工人每星期工作七天，领取只能在公司商店使用的代金券。\n\n他们曾先后提出三项要求。\n\n一、以通行货币支付工资。  \n二、为长期接触盐水而溃烂的双手提供治疗。  \n三、允许他们在除夕回家。\n\n公司的律师查阅了全部劳动契约，证明电气公司从未直接雇用过任何一名工人。\n\n工人们只是在不同季节，被临时召集到果实附近的人。\n\n法院接受了这一解释。","note":"判词说公司没有直接雇工。大学后来引这句话，删了「直接」两个字。","kind":"","key":"p10"},{"title":"《除夕事件调查报告》","place":"园区资料室 · 东站候车室","body":"果历七十二年除夕下午，三千余名工人及家属聚集在绿城东站，等候前来调停的官员。\n\n各工坊同时撤去盐桥。绿城自有电灯以来，头一回看见了完整的星空。\n\n晚九时，中领军抵站。一名军官登上售票处屋顶，宣读恢复供电的命令。\n\n*以下缺两页。*\n\n……至初一清晨，站前积水已扫净。失物招领处收存单鞋四百一十六只，成双的另计。","note":"同卷另附一名装车工的证词。","kind":"","key":"p12"},{"title":"《除夕事件调查报告》附录","place":"园区资料室 · 站医值班室","body":"我醒来的时候，火车已经开了。\n\n扳道工提着风灯走过，光从板缝里划过去，照见一只手。我认得那枚顶针。下午在站前，我娘还拿它给我钉过一颗扣子。\n\n我顺着袖子往里摸。码得很齐，一排朝东，一排朝西，跟我们往海边发果子一样。\n\n我把脸贴在她手心里，等它暖起来。\n\n到桥头，手心总算暖了。我把它翻过来，手背还是冰的。\n\n车慢下来，我就跳了。那天夜里开始下雨。","note":"站医问他怎么知道一排朝东，一排朝西。他说，鞋底隔一排才有。","kind":"letter","key":"p13"},{"title":"整车货票","place":"园区资料室 · 东站货房","kind":"log","body":"```text\n绿城东站                         承运人存联\n发车  果历七十二年除夕夜\n票号  绿东〇一七四               车号  棚6217\n\n到站  桥东货场                   经由  九眼桥\n托运人  伏泰果电总社             收货人  东关油栈\n\n品名              包装      件数      托运人报重\n等外鲜果          木箱       160        8000公斤\n（金果、芒果混装）\n\n托运人装车、施封。封号 4407。\n交接记事  桥东验封完好。转驳船号待填。\n```\n\n*票边「转往」栏里有人用蓝铅笔填了「嘉兴」，后盖「查无此埠」。背面有两行铅笔字。*\n\n第七辆就是这辆。车在桥上停的时候，里头有人叫了三声我的小名。","note":"八吨是托运人申报的果重。桥东只验过封条。","key":"p14"},{"title":"《绿城地方志》灾异卷","place":"园区资料室 · 桥东土地祠","kind":"","body":"果历七十二年除夕，果园发生大规模极化现象。\n\n金果拒绝失去电子，芒果拒绝接受电子。\n\n全城停电七日。\n\n幸赖中领军及时处置，未有人员伤亡。\n\n民间有谣曰，\n\n脑瘫大陆没人管，  \n金果芒果全造反。","note":"桥东抄本多记了一件事。次年正月初二，桥东派人进城借棺材。初三，来人空手回去了。","key":"p15"},{"title":"《植物政治学原理》第一节　论罢工的主体","place":"园区资料室 · 绿城大学","body":"从果历七十二年到一百一十二年，整整四十年间，学术界始终未能就罢工的主体达成一致。\n\n根据法院的判决，电气公司没有工人。\n\n根据中领军的报告，车站前没有发生人员伤亡。\n\n根据科学院的实验，电流的产生完全取决于电极表面的化学反应。\n\n然而，罢工确实发生了。\n\n排除了上述种种可能性以后，我们不得不承认，在那个除夕夜，唯一具有停止生产能力的东西，就是金果和芒果本身。\n\n植物政治学由此成为一门独立的学科。","note":"工人从劳动契约里消失以后，果实接过了他们的名字，也接过了他们的罢工。","kind":"","key":"p16"},{"title":"《论金果的阶级属性》","place":"园区资料室 · 大学学报","body":"金果在放电过程中不断失去电子，芒果则不断获得电子。\n\n据此，早期的学者普遍认为，金果是无产阶级，芒果是有产阶级。\n\n这一理论无法解释两者为什么同时参加了除夕暴动。\n\n后来有人把两极的反应式写在同一张纸上。无论流过电路的电量有多大，金果所失去的电子总是与芒果所获得的电子一样多。\n\n**真正从这一过程中获得利益的，是电灯。**\n\n这一发现使植物政治学进入了一个新的时代。\n\n*背面糊着一页《绿城电业志》初版。*\n\n伏泰首创果电一说，早年仅见于《绿城画报》广告，孤证难凭。近得《东园榨汁工家属遗稿》一篇，内有一句。\n\n「果电法也是伏泰发明的。」\n\n一出于公开传本，一出于工人家庭。二者来源各异，可以互证。\n\n果电法、电灯  \n首创人　伏泰果电总社  \n专利权人　同上","note":"果历一百零八年，市专利局据初版这一页发给伏泰两张专利。东园来信的原件还在画报上。写信人后来又去了一封，问自己的灯什么时候来修。","kind":"","key":"p17"},{"title":"《实用电化学手册》增补","place":"园区资料室 · 电业学校","body":"电池长时间工作以后，电极表面有时会积累妨碍反应继续进行的物质，输出能力随之下降。这是极化的一种情形。\n\n为减轻这种极化，可酌用去极化剂。\n\n第三版附列本市各厂行之有效的另一种办法。\n\n**增加工资。**\n\n*该条目自第四版起被删除。*","note":"供电恢复那天的试验表，记了发薪日期，没记电极电势。","kind":"","key":"p18"},{"title":"女浴室的窗台","place":"城门外果电园 · 园艺科口述室","body":"先是胸罩紧了。替她解开一看，背上两排搭扣，全长进树皮里去了。\n\n我们拿剪子贴着肉剪。她还催，快点，水一会儿就凉了。\n\n后来把她栽在浴室窗下。每到换班，十来个女人把湿头发搭上窗台。她伸出细枝，一绺一绺替我们分开，跟从前分棉纱一样快。","note":"浴室拆迁那年，女工们把窗台也一块儿搬走了。","kind":"letter","key":"add24"},{"title":"站前种","place":"园区资料室 · 移交清册","body":"医院把手脚生根的工人转交园艺科。旧病历一律随盆移送。\n\n街上的果树忽然多了许多名字。有的叫桂英，有的叫阿宝。园艺科按老规矩，给每个品种挂了一块牌子。","note":"门诊册少了一个人，寄养簿里就多了一盆。","kind":"","key":"p19"},{"title":"供电百年图 · 折页","place":"园区资料室 · 电业局制图房","kind":"night","body":"*今后百年，绿城怎样供电？*\n\n图上每一枝都是一种办法。\n\n第一枝，添一所工场。第三年，南郊林尽。\n\n第二枝，裁去夜渡。第一夜，东埠有产妇待船。\n\n第六百一十四枝，九间工人都在日落以前放工。负责推算的人独自留了下来。\n\n*图外一行极小的字。*\n\n哪天你也下了早班，来接我。\n\n*从「也」字旁边分出许多细线，越过厂墙，通往各家。最远的一根，通到图角用来标示夜间的月亮。*\n\n*折页封面署「○常明绘」。*","note":"图印在电费单背面，大学收入林业课本，给常明先生寄了一份稿酬。图摊开，折缝里密密写了九间描图工的名字。第二回寄来九包钱，最薄的一包，拆开还是一叠小信封。","key":"p11"},{"title":"扦插试验 · 第五人补记","place":"城门外果电园 · 育苗温室","body":"我们五个从浴室窗下剪了一根枝，照《供电百年图》插进沙床。想种个替我们值夜的姑娘。\n\n起初，谁把手伸进沙里，她就学谁动一动手指。\n\n今早她头一回睁眼，伸了个懒腰。\n\n我们五个隔着五张饭桌，齐齐打翻了粥。","note":"试验表上原有两栏，左边填施术人，右边填受术人。今天起，两栏对调。","kind":"log","key":"add27"},{"title":"值夜交接簿","place":"城门外果电园 · 试航池","body":"我把钥匙递给她。她说，自己的班自己上。我是条船。\n\n问她往哪儿开。她把百年图摊到水面上，指着月亮说，排班的还在那儿算呢。得去接他。\n\n我们五个凑了凑，欠园里的夜班合计一百零六小时。\n\n她说，够了。上船吧。","note":"开船以后，五个人每晚各睡去一小时。第二十二晚，只睡了十二分钟。","kind":"night","key":"add28"},{"title":"月面交接单","place":"城门外果电园 · 试航池回水口","body":"那人伏在月亮上，把末一行擦了又写。我们喊，来接你啦。\n\n他收起尺子，头一回站起来。身底下那张凳子还热着，姑娘已经坐下了。\n\n脚底下的船往回漂了一尺。我们五个你看我，我看你。\n\n「掉头。」\n\n*以下添了五种笔迹。*","note":"接班人一栏原先只够签一个名字。有人拿尺子把横线一直画到纸边。横线左端，五支笔描了同一个圈。","kind":"night","key":"add29"},{"title":"《盐桥歌》· 绿城下水本","place":"园区资料室 · 两面唱片","body":"嘉兴一盏灯，绿城一盏灯。  \n两灯隔一水，水上九眼明。  \n桅呀桅，竖起来。\n\n桥那头，什么样？  \n垒座高楼望一望。  \n楼上望见一江白，\n白到天边还是白。\n\n拆了楼，铺船头。  \n伐尽东园够不够？  \n够做舱，够做舵，  \n还少一根挂帆的，  \n站前那棵谁肯锯？\n\n*众人换肩。唱片正面到此为止。西埠起桅时接唱下句。*\n\n谁迎潮？  \n迎潮撑艑来。","note":"唱片背面贴了两层纸。上面一层写「伏泰果栈运费表」，底下透出半个娘字。","kind":"song","key":"p22"},{"title":"《植物政治学简史》末章　关于一种已经消失的职业","place":"园区资料室 · 南郊果园","body":"绿城的课本里已经查不到盐桥工人了。\n\n每年除夕，学校仍然组织儿童前往南郊的果园，向两棵参加过暴动的古树献花。\n\n教师们告诉孩子，正是由于植物争取自由的斗争，人们才获得了今日的八小时工作制度。\n\n在纪念碑的背面，刻着三千四百一十六个名字。\n\n按照植物学家的解释，那些都是早期果树的品种。","note":"《绿城植物志》照碑统计品种。这本课本又引用《绿城植物志》来解释碑文。","kind":"","key":"p24"},{"title":"碑阴拓本","place":"园区资料室 · 拓本背面","body":"第一七八号　□□□　拣金果  \n第一七九号　沈□□　编盐桥  \n第一八〇号　□□□　榨芒果\n\n*学校只让学生拓中间一栏。纸稍微宽一点，两旁的字就都露出来了。*","note":"九个车间各编各的号，一七九能认回九个人。拓工说，碑阴的字从第一行排到末一行，中间没换过一回题头。","kind":"log","key":"p25"},{"title":"一叠工钱袋","place":"第九间 · 旧衣柜","body":"沈桂英　编盐线  \n沈月娥　编盐线  \n沈阿宝　拣果\n\n*再往下，袋角都被水泡坏了。厂里按姓分格，光「沈」就占了两个抽屉。*\n\n*夹在缝里的借条没写年、月，也没写哪一间。*\n\n「一七九号借废盐线两捆」。\n\n*袋底粘着一张伏泰果电总社的退稿条。*\n\n「榨汁间领头停工的那一个，历版厂史一概抽去。合照照用，把左右两人靠拢。」","note":"一说起借线那姑娘姓什么，第九间吵得比交班还热闹。说起她做的验昼灯，倒是人人都会画。","kind":"log","key":"p20"},{"title":"验昼灯","place":"园区资料室 · 南郊果园小发明展","body":"*南郊果园小发明展单　果历五十六年*\n\n送展人　一七九号，女，采果、榨汁。\n\n*墨笔画着两只陶罐，左书「金果汁」，右书「芒果汁」。罐里各插一片金属。两罐之间牵着一根湿盐线，线上穿一粒玻璃珠。*\n\n太阳从窗口照进来，穿过玻璃珠，在白纸上投下一点光。\n\n用途　人在屋里，不必走到窗前，就知道外面是白天。\n\n评语　窗户就在旁边。","note":"展单订在南郊果园入园簿里。一七九号，果历五十四年入园，时年十六，先采果，后兼榨汁。姓名栏叫装订的锥子打穿了。","kind":"log","key":"p21"},{"title":"园区来稿选登","place":"食堂 · 《人人懂电》","kind":"letter","body":"果子独处则暗。把两个旧相识放到一处，它们一高兴，眼睛就亮。请贵刊转告电厂，切勿把同一棵树的兄弟分开。\n\n——果园来信\n\n家祖亲眼见南郊园主趴在车间窗外描图。后来果园里盖的第一间机房，连那扇窗子上的裂纹也照抄了。\n\n——读者补正","note":"同一期还收了一篇《月亮借火给园主，每月收回三夜》。","key":"add35"},{"title":"谁在应声","place":"西船坞 · 补录","body":"「迎潮是她名字？」\n\n「喊涨潮呀。也有叫迎潮的。厂里喊一声，三四个人回头。」\n\n「那陶师傅呢？」\n\n「哪有陶师傅？一七九号拎个写着陶字的桶，你们就给她安了个姓。」\n\n「那盏验昼灯，你们用过没有？」\n\n「用过。阴天那回，害我们多上了半宿夜班。」\n\n*几个老工友笑得直拍船帮。一个站起来，学着台上致辞的腔调。*\n\n「她从老天爷手里夺来了电，从东家手里夺回了八个钟头。」\n\n「天一黑，就得还给老天爷。」\n\n*又是一阵笑。*\n\n「八个钟头可是真的。除夕那回，她领着我们罢的工。我就站在她边上。」","note":"在你原来的群里，那句问话只留下了三个字母。","key":"add36","kind":""},{"title":"蜡筒盒里的三张纸","place":"园区资料室 · 第九间","kind":"letter","body":"**中领军点名册**\n\n九眼桥第九孔　沈某　男　夜值　军籍一七九。\n\n**乙九录音原签　果历六十八年**\n\n「我是第九孔的守夜人。我爱人在盐桥间，教徒弟的时候总这么说，笔拿低些……」\n\n**同顺堂押铺存根**\n\n果历十五年。收旧歌版，附领唱小签一枚。刻「迎潮，年十六」。","note":"后来编进《盐桥女工口述》的那一段，恰好从「笔拿低些」开始。机房里有人说，沈某的妻子就是那个爱发明东西的姑娘。","key":"p26"},{"title":"《第九间分灯歌》","place":"园区资料室 · 旧电费单背面","body":"你教我拿两只罐，  \n我教他牵一条线。  \n借个火，隔窗传，  \n传到东园第九间。\n\n*独　头一盏呢？*\n\n○ 灯芯冷了好多年。\n\n*独　谁迎潮？*\n\n○ 迎潮撑艑来。","note":"做验昼灯的姑娘过世后，采歌人来找末句的领唱。录了三遍，还是嫌人多。第四遍把圈旁边的字分给一个人唱，九间都笑他唱错了。","kind":"letter","key":"p23"},{"title":"城门口","place":"园区出口 · 值班亭","body":"「把电断了，咱们趁黑走。」\n\n「医院刚叫你们别吹了。」\n\n「那你借我笔干吗？」\n\n「我想看看门卫袖子上那几个字。」\n\n他把袖子捋平了。\n\n两项专利，同归一家。\n\n「你说，要是明早他少了一项呢？」","note":"三楼那群人借给你一把剪刀。","kind":"night","key":"add39"},{"title":"三楼的剪刀","place":"果电园 · 天亮以前","kind":"night","body":"*脑瘫妹把一沓纸推进来。*\n\n「他们剪掉两个字，就多了一门学问。现在轮到你了。」","note":"先让脑瘫妹把稿子传出去。有人回信，才有下一篇可写。","key":"p27"},{"title":"早班","place":"水城门内","body":"天快亮了。医院先打来电话，说灯亮了。\n\n门卫摘下旧枕头套，拧亮公用门灯。栅栏往两边一分。\n\n「快点，趁他们还没来换班。」\n\n你跨过门槛，回头看见伏泰的人提着公文包，一路小跑。\n\n「他们还来干什么？」\n\n「上诉呀。昨晚两张专利还全是他们的。睡了一觉，凑不齐两张了。」","note":"交接簿上，伏泰果电总社从「查验人」一栏搬到了「来客」一栏。门卫给沈迎潮留了一格。","kind":"night","key":"end"},{"title":"城内第一户","place":"东街 · 电表旁","kind":"","body":"*嘉兴候车室的灯一盏盏亮了回来。七秒钟的语音还没放完。*\n\n「是嘉兴的syc先生吗？」\n\n你拖回开头。问话以前，有个女人已经轻轻应了一声。\n\n「哎。」","note":"耳机里只过去了七秒。","key":"p28"},{"title":"外婆家的规矩","place":"嘉兴候车室 · 手机相册","body":"*去年清明，视频，十一秒。*\n\n外婆拿筷子蘸了点酒，在桌面上画一条河。小舅把纸路引搁在外公碗底下，露出「绿城」两个字。\n\n「妈，绿城往哪边走？」\n\n「你爸认得。你吃你的饭。」","note":"小舅小时候也问过。那回是外公叫他吃饭。"},{"title":"过第九孔","place":"绿城西埠 · 船娘送行调","body":"头一孔，收衣裳，  \n第二孔，带干粮。  \n当中六孔慢慢摇，  \n容我喊完你的小名。\n\n第九孔，莫回头，  \n路引掖在贴身兜。  \n嘉兴若有人来接，  \n拣个像娘的跟了走。","note":"问遍西埠的船娘，谁也没见过嘉兴。末一句各家唱得不一样，有个小姑娘唱的是「拣个像我的跟了走」。"},{"title":"认岸","place":"九眼桥 · 东关盐栈柜规","body":"盐商领引，先认销岸。引上开明何处，盐便运到何处发卖。过桥查引，到岸验斤，收讫缴销。不得借邻岸的戳。\n\n*伙计在页脚试笔。*\n\n盐有盐引，人有路引。盐走错了岸，罚银。人走错了岸，","note":"后半行练了十来个「家」字。"},{"title":"两头都有人过桥","place":"绿城夜校 · 双槽电池随堂问答","body":"「放电的时候，桥上往哪头走？」\n\n「往金果那头。」\n\n「你拿的什么牌？」\n\n「负号。」\n\n「那就对了。拿正号的呢？」\n\n后排几个孩子从过道里挤了回来。","note":"黑板左边画金果槽，负极，盐桥里的阴离子往这边移。右边画芒果槽，正极，阳离子往这边移。下课后，有人把两边的槽名换成了两座城。"},{"title":"东关油栈转水脚账","place":"桥东货场 · 盐栈代办水运底簿","body":"果历七十三年正月初一　接东站除夕夜车。\n\n绿东〇一七四，棚六二一七。由九眼桥来，封四四〇七。驳船号空。转往嘉兴，退，查无此埠。\n\n垫付开舱钱，跳板钱，草席钱。\n\n*隔了两页，原笔补记。*\n\n扫舱得顶针一枚，内圈缠了三匝白线。暂套在柜上秤钩头。","note":"初二盘存，秤钩旁添了一行小字。「来问的若是个小伙子，叫他把领口那颗扣子给我看。」"},{"title":"给外婆看一张照片","place":"水城门内 · 手机相册","body":"你把去年清明那一段拖到最后。酒快干了，筷子尖上还挂着一滴。\n\n隔壁铺子正收摊。老太太把一张路引折小，压在一副空碗筷底下。你问她能不能拍一张，家里有人也这样摆。\n\n她把碗挪开一点，好让你拍清楚「嘉兴」。\n\n「你家在哪儿呀？」\n\n你告诉她。\n\n她把筷子掉在了地上。","note":"你蹲下去捡。隔着桌布，听见她说，几年没回家了，多吃点。"},{"title":"南郊果园铁路局 · 回空车","place":"东站货房","body":"*果历五十二年，伏泰果栈致海边盐栈。*\n\n本园新修铁路，鲜果每日清早装车，午后到海边，赶得上当天的船。回程空车尽可装盐。贵栈若肯把码头一并租给本园，盐的脚钱可以再减一半。\n\n*八年后，盐栈来信。*\n\n照老价钱，我们也想托运两车鲜果。\n\n*批复。*\n\n本路只运本园鲜果。贵栈的果子，卖给本园就好办了。","note":"回程的盐，起先送腌果房。街灯亮起来以后，车到东站，先卸给盐桥间。"},{"title":"伏泰电气试验厂 · 并厂清册","place":"旧榨汁厂","body":"果历五十八年，拆去南郊二厂的榨机两架，原地建电气试验厂。试制街灯一千盏，遇雨漏水，退回九百八十七盏。\n\n果历五十九年，买下东埠玻璃行的防雨灯罩专利。次年，第一条街通电。\n\n果历六十六年，种植园与绿城电灯公司合并，改称伏泰果电总社。\n\n*并厂那天，有人来问那十三盏好灯是哪一行造的。*","note":"看灯的人说，那十三盏挂在屋檐下。"},{"title":"市专利局 · 园区发明总簿","place":"专利局抄件室","body":"*果历一百零八年，补登旧案。*\n\n果电法、电灯两案，照《绿城电业志》初版所载，均发给伏泰果电总社。原页见第二十三号剪报背面。\n\n*翻到九间历年送件的存根。*\n\n双股牵线笔　沈月娥，盐桥间。  \n脚踏翻果斗　沈阿宝，拣果间。  \n防溅护指套　九间女工合制。\n\n*右边「专利权人」一栏，从第一页到末页反复盖着同一方长印。*\n\n**园区历年发明，全部专利均归伏泰果电总社。**","note":"护指套的样品退回九间，附公司商店价目一张。做样品的三个人，凭条各准买一副。"}];
+const cards=[{"title":"候车室","place":"嘉兴候车室","body":"*嘉兴候车室。灯灭了一排。*\n\n手机里跳出一段七秒钟的语音。底下自动转出一行字。\n\n「是嘉兴的syc先生吗？」\n\n你还没来得及听，检票口的姑娘已经把手伸了过来。\n\n「坐船的，把票给我。」","note":"语音长七秒。机器把最后两个音写成了「先生」。","kind":"night","key":"p1"},{"title":"《盐桥歌》· 嘉兴调","place":"西埠船头","body":"郎在绿城住，侬在嘉兴眠。  \n隔水看郎屋，一灯小如钱。  \n郎来吹了灯，郎去点了灯。  \n九眼桥啊九只眼，借我一只送郎行。  \n喂呀喂，转来呀。\n\n*领唱歇了一桨。*\n\n谁迎潮？  \n迎潮撑艑来。\n\n*同顺堂重镌，果历十二年。*","note":"在绿城，「嘉兴」是调名。问船娘怎么去，她以为你要学唱。","kind":"song","key":"p2"},{"title":"进城","place":"西埠码头 · 水城门","body":"你刚上岸，门卫就把你的船票迎着灯照了照。\n\n「伏泰果电总社的通行章呢？」\n\n「上哪儿盖？」\n\n他朝城里一指。\n\n你们隔着栅栏站了一会儿。他从抽屉里摸出一把钥匙。\n\n「城外果电园区，三楼，先住下吧。要是有人问，就说你来研究这个问题的。」","note":"暂住簿上，同一课题已经住满两层楼。","kind":"night","key":"gate"},{"title":"市议会门灯特许告示","place":"果电园区 · 三楼窗外","body":"*揭开告示翘起的一角，底下还压着两道旧告示。*\n\n果历六十年　各门新设街灯，责成伏泰逐夜添汁、换线、擦拭灯罩。\n\n果历七十三年　伏泰派员驻门，查验门灯。\n\n*最上面一张，果历一百一十五年重印。*\n\n凡同时持有果电法、电灯两项专利的公司，市议会暂将各城门灯下查验行人之权交给它。\n\n现由伏泰果电总社查验。\n\n两项专利缺一，即撤去公司门灯，换回公用门灯，行人自由出入。\n\n停电时落闩。复电后按当时的牌照办理。\n\n*末行底下有人画了三道红杠。*","note":"公用门灯一直挂在旁边，套着一只旧枕头套。","kind":"log","key":"rule"},{"title":"家用灯泡的包装纸","place":"园区资料室 · 东街杂货铺","body":"**请认准第一号果电灯。**\n\n果电法与电灯两项专利，均归伏泰果电总社所有。\n\n每月灯费一元。果汁、盐线及检修六角，专利费四角。\n\n*盒内附赠《电学掌故》第一枚　伏泰何以叫伏泰*\n\n南郊老园门上，至今还悬着开园那年的匾。\n\n**草木既伏，四时乃泰。**\n\n据本公司开业纪念册，老东家各取一句的末字，便定下了商号。\n\n*匾下合影，左起第三人手里捏着一把刨子。*\n\n「匾是我爹做的。他说东家只给了两个字，要他凑足八个，好把门面撑满。」","note":"灯泡盒上，两张专利各盖一枚章。果电法二角，电灯二角。木匠的儿子把末一段印在盒盖里，糊盒时正好盖住。","kind":"log","key":"p5"},{"title":"电灯罪证","place":"园区食堂 · 黑板","body":"*黑板上钉着两张冬季作息表。*\n\n装灯前　夜班下午四点接班，晚八点收工。\n\n装灯后　夜班下午四点接班，半夜十二点收工。\n\n*下边是伏泰果电总社答复工友质询的原文。*\n\n本厂去年确曾添置电灯一盏。至于增设夜班一事，查无实据。","note":"两张表上都只有一个夜班。","kind":"log","key":"add5"},{"title":"电灯有罪","place":"园区饭厅 · 伏泰果电总社宣传画","body":"*画上，一个孩子捧着灯泡。盐桥工人把「电灯有功」的末字挖了。*\n\n**电灯有罪**\n\n请看这孩子的手。\n\n*旁边钉着同一个孩子的工钱袋和诊单。*\n\n编盐线，日给三分。  \n两手溃烂，药费五分。\n\n*画背有一行字。*\n\n照样改，贴到每盏灯底下去。等灯全点不着，看他们拿什么查人。","note":"这次模因污染只刻了一个「罪」字，印泥用的是食堂的甜面酱。","kind":"letter","key":"add6"},{"title":"《初等机械》勘误","place":"园区夜校 · 借书处","body":"第十八页，自动点名机。\n\n原文「每过一人，机器便在纸带上打一个孔。」\n\n*你把「人」和「孔」对调。全班照着念了一遍。*\n\n「每过一孔，机器便在纸带上打一个人。」\n\n全班从机器跟前走过。纸带上一片白。\n\n「它在等什么？」\n\n「等孔过去。」\n\n*老师把两个字换回来，领着大家照原文又念了一遍。*\n\n你探头去看，咔哒一声。","note":"纸带上只有一个孔。老师在出勤簿上替其余的人补了到。","kind":"letter","key":"add7"},{"title":"请先擦掉这一张","place":"水城门 · 夜班电话记录","body":"八点，码头报，画上的孩子把灯吹了。\n\n八点一刻，库里没拆封的画也都黑了。\n\n八点二十，门灯灭。落闩。\n\n八点二十一，医院来电话。开刀房的灯点不着，请把医院门口那张画先擦掉。\n\n八点二十三，回电话。画已经擦了。\n\n医院说，孩子还在吹。\n\n八点二十五，医院借到六盏油灯。请码头再送两盏来。","note":"当夜两项专利仍归伏泰，闭门令上盖的也是伏泰的章。","kind":"log","key":"add8"},{"title":"《植物政治学简史》第一章　关于植物是否具有意志","place":"园区资料室 · 大学旧书部","body":"最早研究植物政治学的是一位医生。\n\n一天傍晚，他用铜钩把一只剥去皮肤的青蛙悬挂在铁栏杆上。他妻子正在厨房里切芒果，一些果汁沿着窗台流了下来。\n\n青蛙的腿突然抽搐了一下。\n\n医生认为这是动物体内储存的电气所致。另一位学者则认为电气来自两种金属的接触。\n\n他们为此争论了许多年。\n\n在这场著名的争论中，双方都没有考虑过第三种可能。\n\n**芒果想让青蛙动一下。**","note":"初版只有两种电学。末句是植物政治学独立以后添上去的。","kind":"","key":"p3"},{"title":"《植物政治学简史》第二章　南郊果园","place":"园区资料室 · 大学旧书部","body":"主张金属接触生电的那位学者，晚年在绿城南郊购置了一座果园。\n\n他将金果与芒果的汁液分别盛在两个陶罐中，各插一片金属。罐口搭一条浸透盐水的布带。两片金属各引出一根铜丝，接到一盏小灯的两脚上。\n\n果历五十七年，园主当众点亮了绿城的第一盏电灯。\n\n果历六十年，人们将一千只陶罐串联起来，照亮了绿城的第一条街道。\n\n他没有活到家家户户都用上电灯的那一天。\n\n据园丁回忆，他临终以前仍有一个问题想不明白。\n\n为什么两种果实一旦被分开，便会如此迫切地想要回到对方身边？","note":"电业学校说，伏是电压的单位，泰取自「安泰」，祝用电平安。南郊另有一句老话，叫「东家坐得泰，伙计伏下来」。","kind":"","key":"p4"},{"title":"《植物政治学简史》第三章　盐桥","place":"园区资料室 · 大学旧书部","body":"早期的电气工坊雇用大量妇女，用棉线编织盐桥。\n\n工人们很快发现，倘若撤去盐桥，电流便会逐渐停止。\n\n这是人类第一次发现，自己能够通过切断两种果实之间的联系，使整座城市陷入黑暗。\n\n绿城大学将这个发现称为电中性原理。\n\n**工人们将它称为罢工。**","note":"盐桥让两槽之间的离子得以迁移。工人抽走盐线，外头的总闸合着也没用。","kind":"","key":"p6"},{"title":"盐桥间带徒口授","place":"园区资料室 · 《盐桥女工口述》","body":"笔拿低些。嘴唇一抿，把笔头收尖，蘸点盐水，贴着棉纱一气牵过去。\n\n别问我接通没有。瞧见河那边卖南北货的招牌么？\n\n再牵一遍。\n\n这回认得了吧？\n\n我头一年值夜也不识字。一个晚上认得了南，认得了北。到换岗，连底下东家的小字也认得了。","note":"蜡筒乙九，果历六十八年录，目录题「第九间带徒」。每隔几句话，就能听见远处有人喊换岗。","kind":"letter","key":"p7"},{"title":"《绿城画报》电气事业五十周年特刊","place":"园区资料室 · 公馆后巷","kind":"","body":"*果历一百零七年，纪念南郊点灯五十周年。*\n\n每星期五，五箱金果、五箱芒果从前门进来。星期一清早，去做弥撒的人便能在公馆后巷看见一座金字塔，全拿半个半个的空壳垒成。\n\n今年新添了一架全自动榨汁机。记者亲见，榨两百只果子，只须一个听差用大拇指按上两百下。\n\n席间有人问董事长，绿城的头等大事究竟是什么。董事长说，诸位往窗外看。\n\n河对岸，连一条晒在绳上的女人的袜子也看得清清楚楚。\n\n*本刊旧广告选印*\n\n**伏泰首创果电。拧一下，黑夜就过去了。**\n\n*同期读者来信*\n\n「照贵厂广告上说，果电法也是伏泰发明的？那我家那盏灯，怎么非得等天亮了才看得见？」\n\n——东园榨汁工家属","note":"一枚果子，拇指动一下。画报按箱计算机器的产量，听差按手指计算自己的。","key":"p8"},{"title":"《夜班》","place":"城门外果电园 · 旧厂更衣室","body":"我替城里做了一夜的月亮  \n天亮，轮到我用一用  \n好找那颗掉在地上的牙\n\n姐妹们拧亮了试灯架  \n一排一排，伏在地上  \n替我看哪一颗白的会疼\n\n下班铃一响  \n我们各自捂着半边脸  \n从地上站起来","note":"末行的「我们」底下，还看得出一个刮掉的「我」字。","kind":"song","key":"add14"},{"title":"《果园工人的歌》","place":"园区资料室 · 南郊小学","body":"*采录于绿城南郊。曲谱已佚。*\n\n父亲在金果园里，  \n母亲在芒果园里。\n\n他们之间有一座桥，  \n是我用盐水编的。\n\n城里的人拉一下绳子，  \n我们一家人就亮了。","note":"工钱簿按户登记。父亲、母亲、编桥的孩子，在账上只占一行。","kind":"song","key":"p9"},{"title":"《伏泰果电总社沿革》","place":"园区资料室 · 公司陈列室","body":"在最繁荣的年代，伏泰果电总社拥有九万七千株金果树、十一万株芒果树、三座榨汁厂、两所医院和一条通往海边的铁路。\n\n工人每星期工作七天，领取只能在公司商店使用的代金券。\n\n他们曾先后提出三项要求。\n\n一、以通行货币支付工资。  \n二、为长期接触盐水而溃烂的双手提供治疗。  \n三、允许他们在除夕回家。\n\n公司的律师查阅了全部劳动契约，证明电气公司从未直接雇用过任何一名工人。\n\n工人们只是在不同季节，被临时召集到果实附近的人。\n\n法院接受了这一解释。","note":"判词说公司没有直接雇工。大学后来引这句话，删了「直接」两个字。","kind":"","key":"p10"},{"title":"《除夕事件调查报告》","place":"园区资料室 · 东站候车室","body":"果历七十二年除夕下午，三千余名工人及家属聚集在绿城东站，等候前来调停的官员。\n\n各工坊同时撤去盐桥。绿城自有电灯以来，头一回看见了完整的星空。\n\n晚九时，中领军抵站。一名军官登上售票处屋顶，宣读恢复供电的命令。\n\n*以下缺两页。*\n\n……至初一清晨，站前积水已扫净。失物招领处收存单鞋四百一十六只，成双的另计。","note":"同卷另附一名装车工的证词。","kind":"","key":"p12"},{"title":"《除夕事件调查报告》附录","place":"园区资料室 · 站医值班室","body":"我醒来的时候，火车已经开了。\n\n扳道工提着风灯走过，光从板缝里划过去，照见一只手。我认得那枚顶针。下午在站前，我娘还拿它给我钉过一颗扣子。\n\n我顺着袖子往里摸。码得很齐，一排朝东，一排朝西，跟我们往海边发果子一样。\n\n我把脸贴在她手心里，等它暖起来。\n\n到桥头，手心总算暖了。我把它翻过来，手背还是冰的。\n\n车慢下来，我就跳了。那天夜里开始下雨。","note":"站医问他怎么知道一排朝东，一排朝西。他说，鞋底隔一排才有。","kind":"letter","key":"p13"},{"title":"整车货票","place":"园区资料室 · 东站货房","kind":"log","body":"```text\n绿城东站                         承运人存联\n发车  果历七十二年除夕夜\n票号  绿东〇一七四               车号  棚6217\n\n到站  桥东货场                   经由  九眼桥\n托运人  伏泰果电总社             收货人  东关油栈\n\n品名              包装      件数      托运人报重\n等外鲜果          木箱       160        8000公斤\n（金果、芒果混装）\n\n托运人装车、施封。封号 4407。\n交接记事  桥东验封完好。转驳船号待填。\n```\n\n*票边「转往」栏里有人用蓝铅笔填了「嘉兴」，后盖「查无此埠」。背面有两行铅笔字。*\n\n第七辆就是这辆。车在桥上停的时候，里头有人叫了三声我的小名。","note":"八吨是托运人申报的果重。桥东只验过封条。","key":"p14"},{"title":"《绿城地方志》灾异卷","place":"园区资料室 · 桥东土地祠","kind":"","body":"果历七十二年除夕，果园发生大规模极化现象。\n\n金果拒绝失去电子，芒果拒绝接受电子。\n\n全城停电七日。\n\n幸赖中领军及时处置，未有人员伤亡。\n\n民间有谣曰，\n\n脑瘫大陆没人管，  \n金果芒果全造反。","note":"桥东抄本多记了一件事。次年正月初二，桥东派人进城借棺材。初三，来人空手回去了。","key":"p15"},{"title":"《植物政治学原理》第一节　论罢工的主体","place":"园区资料室 · 绿城大学","body":"从果历七十二年到一百一十二年，整整四十年间，学术界始终未能就罢工的主体达成一致。\n\n根据法院的判决，电气公司没有工人。\n\n根据中领军的报告，车站前没有发生人员伤亡。\n\n根据科学院的实验，电流的产生完全取决于电极表面的化学反应。\n\n然而，罢工确实发生了。\n\n排除了上述种种可能性以后，我们不得不承认，在那个除夕夜，唯一具有停止生产能力的东西，就是金果和芒果本身。\n\n植物政治学由此成为一门独立的学科。","note":"工人从劳动契约里消失以后，果实接过了他们的名字，也接过了他们的罢工。","kind":"","key":"p16"},{"title":"《论金果的阶级属性》","place":"园区资料室 · 大学学报","body":"金果在放电过程中不断失去电子，芒果则不断获得电子。\n\n据此，早期的学者普遍认为，金果是无产阶级，芒果是有产阶级。\n\n这一理论无法解释两者为什么同时参加了除夕暴动。\n\n后来有人把两极的反应式写在同一张纸上。无论流过电路的电量有多大，金果所失去的电子总是与芒果所获得的电子一样多。\n\n**真正从这一过程中获得利益的，是电灯。**\n\n这一发现使植物政治学进入了一个新的时代。\n\n*背面糊着一页《绿城电业志》初版。*\n\n伏泰首创果电一说，早年仅见于《绿城画报》广告，孤证难凭。近得《东园榨汁工家属遗稿》一篇，内有一句。\n\n「果电法也是伏泰发明的。」\n\n一出于公开传本，一出于工人家庭。二者来源各异，可以互证。\n\n果电法、电灯  \n首创人　伏泰果电总社  \n专利权人　同上","note":"果历一百零八年，市专利局据初版这一页发给伏泰两张专利。东园来信的原件还在画报上。写信人后来又去了一封，问自己的灯什么时候来修。","kind":"","key":"p17"},{"title":"《实用电化学手册》增补","place":"园区资料室 · 电业学校","body":"电池长时间工作以后，电极表面有时会积累妨碍反应继续进行的物质，输出能力随之下降。这是极化的一种情形。\n\n为减轻这种极化，可酌用去极化剂。\n\n第三版附列本市各厂行之有效的另一种办法。\n\n**增加工资。**\n\n*该条目自第四版起被删除。*","note":"供电恢复那天的试验表，记了发薪日期，没记电极电势。","kind":"","key":"p18"},{"title":"女浴室的窗台","place":"城门外果电园 · 园艺科口述室","body":"先是胸罩紧了。替她解开一看，背上两排搭扣，全长进树皮里去了。\n\n我们拿剪子贴着肉剪。她还催，快点，水一会儿就凉了。\n\n后来把她栽在浴室窗下。每到换班，十来个女人把湿头发搭上窗台。她伸出细枝，一绺一绺替我们分开，跟从前分棉纱一样快。","note":"浴室拆迁那年，女工们把窗台也一块儿搬走了。","kind":"letter","key":"add24"},{"title":"站前种","place":"园区资料室 · 移交清册","body":"医院把手脚生根的工人转交园艺科。旧病历一律随盆移送。\n\n街上的果树忽然多了许多名字。有的叫桂英，有的叫阿宝。园艺科按老规矩，给每个品种挂了一块牌子。","note":"门诊册少了一个人，寄养簿里就多了一盆。","kind":"","key":"p19"},{"title":"供电百年图 · 折页","place":"园区资料室 · 电业局制图房","kind":"night","body":"*今后百年，绿城怎样供电？*\n\n图上每一枝都是一种办法。\n\n第一枝，添一所工场。第三年，南郊林尽。\n\n第二枝，裁去夜渡。第一夜，东埠有产妇待船。\n\n第六百一十四枝，九间工人都在日落以前放工。负责推算的人独自留了下来。\n\n*图外一行极小的字。*\n\n哪天你也下了早班，来接我。\n\n*从「也」字旁边分出许多细线，越过厂墙，通往各家。最远的一根，通到图角用来标示夜间的月亮。*\n\n*折页封面署「○常明绘」。*","note":"图印在电费单背面，大学收入林业课本，给常明先生寄了一份稿酬。图摊开，折缝里密密写了九间描图工的名字。第二回寄来九包钱，最薄的一包，拆开还是一叠小信封。","key":"p11"},{"title":"扦插试验 · 第五人补记","place":"城门外果电园 · 育苗温室","body":"我们五个从浴室窗下剪了一根枝，照《供电百年图》插进沙床。想种个替我们值夜的姑娘。\n\n起初，谁把手伸进沙里，她就学谁动一动手指。\n\n今早她头一回睁眼，伸了个懒腰。\n\n我们五个隔着五张饭桌，齐齐打翻了粥。","note":"试验表上原有两栏，左边填施术人，右边填受术人。今天起，两栏对调。","kind":"log","key":"add27"},{"title":"值夜交接簿","place":"城门外果电园 · 试航池","body":"我把钥匙递给她。她说，自己的班自己上。我是条船。\n\n问她往哪儿开。她把百年图摊到水面上，指着月亮说，排班的还在那儿算呢。得去接他。\n\n我们五个凑了凑，欠园里的夜班合计一百零六小时。\n\n她说，够了。上船吧。","note":"开船以后，五个人每晚各睡去一小时。第二十二晚，只睡了十二分钟。","kind":"night","key":"add28"},{"title":"月面交接单","place":"城门外果电园 · 试航池回水口","body":"那人伏在月亮上，把末一行擦了又写。我们喊，来接你啦。\n\n他收起尺子，头一回站起来。身底下那张凳子还热着，姑娘已经坐下了。\n\n脚底下的船往回漂了一尺。我们五个你看我，我看你。\n\n「掉头。」\n\n*以下添了五种笔迹。*","note":"接班人一栏原先只够签一个名字。有人拿尺子把横线一直画到纸边。横线左端，五支笔描了同一个圈。","kind":"night","key":"add29"},{"title":"《盐桥歌》· 绿城下水本","place":"园区资料室 · 两面唱片","body":"嘉兴一盏灯，绿城一盏灯。  \n两灯隔一水，水上九眼明。  \n桅呀桅，竖起来。\n\n桥那头，什么样？  \n垒座高楼望一望。  \n楼上望见一江白，\n白到天边还是白。\n\n拆了楼，铺船头。  \n伐尽东园够不够？  \n够做舱，够做舵，  \n还少一根挂帆的，  \n站前那棵谁肯锯？\n\n*众人换肩。唱片正面到此为止。西埠起桅时接唱下句。*\n\n谁迎潮？  \n迎潮撑艑来。","note":"唱片背面贴了两层纸。上面一层写「伏泰果栈运费表」，底下透出半个娘字。","kind":"song","key":"p22"},{"title":"《植物政治学简史》末章　关于一种已经消失的职业","place":"园区资料室 · 南郊果园","body":"绿城的课本里已经查不到盐桥工人了。\n\n每年除夕，学校仍然组织儿童前往南郊的果园，向两棵参加过暴动的古树献花。\n\n教师们告诉孩子，正是由于植物争取自由的斗争，人们才获得了今日的八小时工作制度。\n\n在纪念碑的背面，刻着三千四百一十六个名字。\n\n按照植物学家的解释，那些都是早期果树的品种。","note":"《绿城植物志》照碑统计品种。这本课本又引用《绿城植物志》来解释碑文。","kind":"","key":"p24"},{"title":"碑阴拓本","place":"园区资料室 · 拓本背面","body":"第0720号　□□□　拣金果  \n第0721号　沈□□　编盐桥  \n第0722号　□□□　榨芒果\n\n*学校只让学生拓中间一栏。纸稍微宽一点，两旁的字就都露出来了。*","note":"九个车间各编各的号，0721能认回九个人。拓工说，碑阴的字从第一行排到末一行，中间没换过一回题头。","kind":"log","key":"p25"},{"title":"一叠工钱袋","place":"第九间 · 旧衣柜","body":"沈桂英　编盐线  \n沈月娥　编盐线  \n沈阿宝　拣果\n\n*再往下，袋角都被水泡坏了。厂里按姓分格，光「沈」就占了两个抽屉。*\n\n*夹在缝里的借条没写年、月，也没写哪一间。*\n\n「0721号借废盐线两捆」。\n\n*袋底粘着一张伏泰果电总社的退稿条。*\n\n「榨汁间领头停工的那一个，历版厂史一概抽去。合照照用，把左右两人靠拢。」","note":"一说起借线那姑娘姓什么，第九间吵得比交班还热闹。说起她做的验昼灯，倒是人人都会画。","kind":"log","key":"p20"},{"title":"验昼灯","place":"园区资料室 · 南郊果园小发明展","body":"*南郊果园小发明展单　果历五十六年*\n\n送展人　0721号，女，采果、榨汁。\n\n*墨笔画着两只陶罐，左书「金果汁」，右书「芒果汁」。罐里各插一片金属。两罐之间牵着一根湿盐线，线上穿一粒玻璃珠。*\n\n太阳从窗口照进来，穿过玻璃珠，在白纸上投下一点光。\n\n用途　人在屋里，不必走到窗前，就知道外面是白天。\n\n评语　窗户就在旁边。","note":"展单订在南郊果园入园簿里。0721号，果历五十四年入园，时年十六，先采果，后兼榨汁。姓名栏叫装订的锥子打穿了。","kind":"log","key":"p21"},{"title":"园区来稿选登","place":"食堂 · 《人人懂电》","kind":"letter","body":"果子独处则暗。把两个旧相识放到一处，它们一高兴，眼睛就亮。请贵刊转告电厂，切勿把同一棵树的兄弟分开。\n\n——果园来信\n\n家祖亲眼见南郊园主趴在车间窗外描图。后来果园里盖的第一间机房，连那扇窗子上的裂纹也照抄了。\n\n——读者补正","note":"同一期还收了一篇《月亮借火给园主，每月收回三夜》。","key":"add35"},{"title":"谁在应声","place":"西船坞 · 补录","body":"「迎潮是她名字？」\n\n「喊涨潮呀。也有叫迎潮的。厂里喊一声，三四个人回头。」\n\n「那陶师傅呢？」\n\n「哪有陶师傅？0721号拎个写着陶字的桶，你们就给她安了个姓。」\n\n「那盏验昼灯，你们用过没有？」\n\n「用过。阴天那回，害我们多上了半宿夜班。」\n\n*几个老工友笑得直拍船帮。一个站起来，学着台上致辞的腔调。*\n\n「她从老天爷手里夺来了电，从东家手里夺回了八个钟头。」\n\n「天一黑，就得还给老天爷。」\n\n*又是一阵笑。*\n\n「八个钟头可是真的。除夕那回，她领着我们罢的工。我就站在她边上。」","note":"在你原来的群里，那句问话只留下了三个字母。","key":"add36","kind":""},{"title":"蜡筒盒里的三张纸","place":"园区资料室 · 第九间","kind":"letter","body":"**中领军点名册**\n\n九眼桥第九孔　沈某　男　夜值　军籍0721。\n\n**乙九录音原签　果历六十八年**\n\n「我是第九孔的守夜人。我爱人在盐桥间，教徒弟的时候总这么说，笔拿低些……」\n\n**同顺堂押铺存根**\n\n果历十五年。收旧歌版，附领唱小签一枚。刻「迎潮，年十六」。","note":"后来编进《盐桥女工口述》的那一段，恰好从「笔拿低些」开始。机房里有人说，沈某的妻子就是那个爱发明东西的姑娘。","key":"p26"},{"title":"《第九间分灯歌》","place":"园区资料室 · 旧电费单背面","body":"你教我拿两只罐，  \n我教他牵一条线。  \n借个火，隔窗传，  \n传到东园第九间。\n\n*独　头一盏呢？*\n\n○ 灯芯冷了好多年。\n\n*独　谁迎潮？*\n\n○ 迎潮撑艑来。","note":"做验昼灯的姑娘过世后，采歌人来找末句的领唱。录了三遍，还是嫌人多。第四遍把圈旁边的字分给一个人唱，九间都笑他唱错了。","kind":"letter","key":"p23"},{"title":"城门口","place":"园区出口 · 值班亭","body":"「把电断了，咱们趁黑走。」\n\n「医院刚叫你们别吹了。」\n\n「那你借我笔干吗？」\n\n「我想看看门卫袖子上那几个字。」\n\n他把袖子捋平了。\n\n两项专利，同归一家。\n\n「你说，要是明早他少了一项呢？」","note":"三楼那群人借给你一把剪刀。","kind":"night","key":"add39"},{"title":"三楼的剪刀","place":"果电园 · 天亮以前","kind":"night","body":"*脑瘫妹把一沓纸推进来。*\n\n「他们剪掉两个字，就多了一门学问。现在轮到你了。」","note":"先让脑瘫妹把稿子传出去。有人回信，才有下一篇可写。","key":"p27"},{"title":"早班","place":"水城门内","body":"天快亮了。医院先打来电话，说灯亮了。\n\n门卫摘下旧枕头套，拧亮公用门灯。栅栏往两边一分。\n\n「快点，趁他们还没来换班。」\n\n你跨过门槛，回头看见伏泰的人提着公文包，一路小跑。\n\n「他们还来干什么？」\n\n「上诉呀。昨晚两张专利还全是他们的。睡了一觉，凑不齐两张了。」","note":"交接簿上，伏泰果电总社从「查验人」一栏搬到了「来客」一栏。门卫给沈迎潮留了一格。","kind":"night","key":"end"},{"title":"城内第一户","place":"东街 · 电表旁","kind":"","body":"*嘉兴候车室的灯一盏盏亮了回来。七秒钟的语音还没放完。*\n\n「是嘉兴的syc先生吗？」\n\n你拖回开头。问话以前，有个女人已经轻轻应了一声。\n\n「哎。」","note":"耳机里只过去了七秒。","key":"p28"},{"title":"外婆家的规矩","place":"嘉兴候车室 · 手机相册","body":"*去年清明，视频，十一秒。*\n\n外婆拿筷子蘸了点酒，在桌面上画一条河。小舅把纸路引搁在外公碗底下，露出「绿城」两个字。\n\n「妈，绿城往哪边走？」\n\n「你爸认得。你吃你的饭。」","note":"小舅小时候也问过。那回是外公叫他吃饭。"},{"title":"过第九孔","place":"绿城西埠 · 船娘送行调","body":"头一孔，收衣裳，  \n第二孔，带干粮。  \n当中六孔慢慢摇，  \n容我喊完你的小名。\n\n第九孔，莫回头，  \n路引掖在贴身兜。  \n嘉兴若有人来接，  \n拣个像娘的跟了走。","note":"问遍西埠的船娘，谁也没见过嘉兴。末一句各家唱得不一样，有个小姑娘唱的是「拣个像我的跟了走」。"},{"title":"认岸","place":"九眼桥 · 东关盐栈柜规","body":"盐商领引，先认销岸。引上开明何处，盐便运到何处发卖。过桥查引，到岸验斤，收讫缴销。不得借邻岸的戳。\n\n*伙计在页脚试笔。*\n\n盐有盐引，人有路引。盐走错了岸，罚银。人走错了岸，","note":"后半行练了十来个「家」字。"},{"title":"两头都有人过桥","place":"绿城夜校 · 双槽电池随堂问答","body":"「放电的时候，桥上往哪头走？」\n\n「往金果那头。」\n\n「你拿的什么牌？」\n\n「负号。」\n\n「那就对了。拿正号的呢？」\n\n后排几个孩子从过道里挤了回来。","note":"黑板左边画金果槽，负极，盐桥里的阴离子往这边移。右边画芒果槽，正极，阳离子往这边移。下课后，有人把两边的槽名换成了两座城。"},{"title":"东关油栈转水脚账","place":"桥东货场 · 盐栈代办水运底簿","body":"果历七十三年正月初一　接东站除夕夜车。\n\n绿东〇一七四，棚六二一七。由九眼桥来，封四四〇七。驳船号空。转往嘉兴，退，查无此埠。\n\n垫付开舱钱，跳板钱，草席钱。\n\n*隔了两页，原笔补记。*\n\n扫舱得顶针一枚，内圈缠了三匝白线。暂套在柜上秤钩头。","note":"初二盘存，秤钩旁添了一行小字。「来问的若是个小伙子，叫他把领口那颗扣子给我看。」"},{"title":"给外婆看一张照片","place":"水城门内 · 手机相册","body":"你把去年清明那一段拖到最后。酒快干了，筷子尖上还挂着一滴。\n\n隔壁铺子正收摊。老太太把一张路引折小，压在一副空碗筷底下。你问她能不能拍一张，家里有人也这样摆。\n\n她把碗挪开一点，好让你拍清楚「嘉兴」。\n\n「你家在哪儿呀？」\n\n你告诉她。\n\n她把筷子掉在了地上。","note":"你蹲下去捡。隔着桌布，听见她说，几年没回家了，多吃点。"},{"title":"南郊果园铁路局 · 回空车","place":"东站货房","body":"*果历五十二年，伏泰果栈致海边盐栈。*\n\n本园新修铁路，鲜果每日清早装车，午后到海边，赶得上当天的船。回程空车尽可装盐。贵栈若肯把码头一并租给本园，盐的脚钱可以再减一半。\n\n*八年后，盐栈来信。*\n\n照老价钱，我们也想托运两车鲜果。\n\n*批复。*\n\n本路只运本园鲜果。贵栈的果子，卖给本园就好办了。","note":"回程的盐，起先送腌果房。街灯亮起来以后，车到东站，先卸给盐桥间。"},{"title":"伏泰电气试验厂 · 并厂清册","place":"旧榨汁厂","body":"果历五十八年，拆去南郊二厂的榨机两架，原地建电气试验厂。试制街灯一千盏，遇雨漏水，退回九百八十七盏。\n\n果历五十九年，买下东埠玻璃行的防雨灯罩专利。次年，第一条街通电。\n\n果历六十六年，种植园与绿城电灯公司合并，改称伏泰果电总社。\n\n*并厂那天，有人来问那十三盏好灯是哪一行造的。*","note":"看灯的人说，那十三盏挂在屋檐下。"},{"title":"市专利局 · 园区发明总簿","place":"专利局抄件室","body":"*果历一百零八年，补登旧案。*\n\n果电法、电灯两案，照《绿城电业志》初版所载，均发给伏泰果电总社。原页见第二十三号剪报背面。\n\n*翻到九间历年送件的存根。*\n\n双股牵线笔　沈月娥，盐桥间。  \n脚踏翻果斗　沈阿宝，拣果间。  \n防溅护指套　九间女工合制。\n\n*右边「专利权人」一栏，从第一页到末页反复盖着同一方长印。*\n\n**园区历年发明，全部专利均归伏泰果电总社。**","note":"护指套的样品退回九间，附公司商店价目一张。做样品的三个人，凭条各准买一副。"}];
 const reply="我娘那张合照里，两个人挽着同一条胳膊。老工友来我家，讲到做验昼灯的姑娘领头罢工，总叫我去关窗。\n\n你说果电法也是她发明的？我信。能抹掉她一桩功劳，就能抹掉两桩。\n\n——榨汁间子弟";
-const solutionHTML="<h1>解题篇 · 灯亮着，谁来查票</h1><p>嘉兴候车室灭了一排灯。一段七秒钟的语音还没来得及听，手机先替你认出了「嘉兴的 syc 先生」。再抬头，手里多了张船票。船已经靠岸，绿城还隔着一道门。</p><p>你想进城找说话的人。等门开了，你倒先替答话的人取好了名字。</p><h2>为什么工人能叫全城停电，却进不了城</h2><p>进城要伏泰果电总社的章，盖章得先进城。城外果电园区已经住满两层研究这个问题的人。门卫倒肯帮忙，他把市议会的办法穿在袖子上了（03—05）。</p><p>把告示按年份排开。果历六十年，伏泰派人添汁、换线、擦灯罩。七十三年，派人驻门查验门灯。到了一百一十五年，查验后面的两个字换成了「行人」。</p><p>谁家同时攥着两张专利，市议会就把城门交给谁家代管，准它查人。缺一张，摘掉旁边那只旧枕套，拧亮公用灯，行人自由出入。还有一条排在最底下，停电时先落闩。</p><p>工人恨这盏灯，有两笔账。伏泰说从没增设夜班，确实，下午四点来接班的还是同一拨人，原先八点走，如今得做到半夜。画上捧灯的孩子编一天盐线挣三分，治手得五分。工人换了木版上的铅字，把「电灯有功」印成「电灯有罪」，指望趁黑过门（06—09）。</p><p>这回轮到你读告示的末行了。八点二十，门灯灭，落闩。一分钟后医院打来电话，开刀房的灯也灭了，只好找油灯救急。擦掉医院门口那一张已经晚了，连库里没拆封的孩子都学会了吹灯。闭门令上，伏泰的两枚章一枚没少。</p><h2>为什么改得动一座城的灯，改不动一块牌子</h2><p>你把夜校课本里的「人」和「孔」对调。全班照着念了一遍，点名机就一直等着孔从跟前走过去。把原句读回去，机器才肯重新打孔。绿城人管这种事叫模因污染（08）。</p><p>可你刚改完门口的公司牌子，别处的字就来替它校对了。随手买一只灯泡，盒上印着两项专利归谁。翻开《绿城电业志》，市专利局发照的根据也在那里。要让门卫明早换班，得叫他照旧读那张告示，读到「同归一家」时，数来数去只数出一张。或者一张也没有。</p><h2>一门学问怎样从两个删掉的字里长出来</h2><p>果历五十七年，园主公开点灯。六十年，街灯亮了。两种果汁分盛两罐，各插金属片，外头接上导线和灯，里面靠浸盐水的布带让离子在两槽之间迁移。果历七十二年除夕，工人抽走盐桥，总闸照样合着，城里却看见了完整的星空（10—12、17—21）。</p><p>他们要领能在外头花的钱，要治烂掉的手，要回家过年。伏泰证明自己从没「直接」雇过他们。东站聚了三千多名工人和家属。军官上屋顶宣读复电命令，报告到这里缺了两页。再往下读，是失物招领处收存的四百一十六只单鞋。装车工记得母亲的顶针，桥边的人听见自己的小名，货票上填的是等外鲜果。桥东只验封，没人开箱。</p><p>志书写无伤亡，把七天停电记作果园极化。大学引判词又删了「直接」。罢工确实发生了，公司却没有工人。到了果历一百一十五年，学者终于找到了罢工的主体，金果和芒果。连早年那只蛙为什么蹬腿，也补出一种解释，芒果乐意叫它蹬一下。</p><p>这门学问有时也差点问到底。金果失去的电子，芒果如数收下，得好处的倒是电灯。再问一句，谁收灯钱？《手册》一度把加工资列作去极化的办法，下一版就删了。如今孩子们去给两棵古树献花，感谢植物争来了八小时制。碑上三千四百一十六个品种，拓纸放宽些，两边露出工号和工种，原来是份工人名册。拿它清点那一夜的乘客，证据还不够（22—24、32—33）。</p><h2>伏泰两个字是谁起的</h2><p>公司纪念册说，「草木既伏，四时乃泰。」上下句各取末字，恰好是伏泰。做匾木匠的儿子记得次序正好相反。东家先给了两个字，叫他爹凑足八个。</p><p>电业学校说，伏是电压单位，泰取用电安泰的意思。南郊人倒过来念，「东家坐得泰，伙计伏下来。」</p><p>你手里也先有了三个字母。到工钱袋和船歌里去凑一个人名，干的正是木匠的活。</p><h2>伏泰的第一位证人</h2><p>东园那户人家买了一盏坏灯。看了伏泰的广告，写信去问，既然果电也是你们发明的，怎么我家的灯得等天亮才看得见？（14）</p><p>《绿城电业志》初版把信题作《东园榨汁工家属遗稿》，引到「发明的」三个字为止，换了个句号。广告有了人证。志书往下排了两行，首创人填伏泰果电总社，专利权人填「同上」。果历一百零八年，市专利局照这页发了两张专利（23）。</p><p>所以《论金果的阶级属性》算到电灯就停了。把纸翻过来，背面印着收钱的人。</p><h2>哪半句是真的</h2><p>果历五十四年，一七九号女工十六岁，入园采果，后来兼做榨汁。五十六年，她在果园小发明展单上画了一盏验昼灯。园主次年才公开点灯。她的图确实在先。问题出在那一点光上。</p><p>把窗户挡严。两种果汁还在，金属片还在，湿盐线也还在。白纸上那一点光呢？刚才是太阳照过玻璃珠，才有了它。再把窗户打开，屋里的人又能知道外头是白天了。展单上的评语也很中肯，「窗户就在旁边。」</p><p>除夕，领头停工的正是做验昼灯的姑娘。伏泰删了她的名字，还叫人把合照里左右两个人往中间挪。船上有人问那盏验昼灯管不管用，老工友便学着台上致辞，说她从老天爷手里夺来了电。下一句，天一黑，就得还。那时大家笑的是这盏离了太阳就不亮的灯（34—37）。</p><p>第一个说她发明了果电法的人是你。第 36 页原先只有两封来信，一封说果子相认，一封说园主描图。第三封得等你把稿子传出去才有。</p><h2>月亮上还有一个人没下班</h2><p>许立志写过工人咽下一枚铁做的月亮，那是一颗螺丝。《夜班》里，工人替城里做了一夜月亮，天亮借点光找牙。末行把「我」改成「我们」，低头找牙的人站起来，个个捂着脸（15）。</p><p>工人从判词里消失，又从罢工史里消失。等到街上的果树挂起他们的名字，浴室里已经得拿剪子替女工解衣服，搭扣长进了树皮里。医院连盆带病历送走，园艺科接手，姓名便成了品种。浴室窗下那位还会拿树枝替姐妹分头发。五个人剪了她一根枝，想种个姑娘替自己值夜。姑娘一伸懒腰，五个人一齐打翻了粥。现在谁能使唤谁了？（25—30）</p><p>姑娘说自己是条船。下水歌唱到「迎潮撑艑来」，船娘扶住桅杆，树做了桅杆，也能撑艑。她要去接《供电百年图》里替九间工人排出早班、独自留在月亮上接着算的人。五人欠的夜班正好够付船钱，每晚各睡一小时，二十一晚共一百零五小时。末晚各十二分钟，凑足一百零六。</p><p>人接到了，姑娘却坐上了那张热凳子。船刚漂开一尺，五个人便喊掉头。他们终于知道，照原来的办法接人，月亮上总得剩一个。于是把只够签一个名字的横线画到了纸边。</p><h2>第一轮 · 给绿城添一位发明家</h2><p>取名。现实里那句问话给了你三个字母，S、Y、C。工钱袋里，光姓沈的就有两抽屉。碑阴恰巧有个「一七九号　沈□□」，往右看却是编盐桥的。九间各编各的号，一七九能认回九个人。先把几个姓沈的合成一位沈师傅，再拿工号把她和采果、榨汁的姑娘认成一个人（33—38）。</p><p>名字从船歌里借。「谁迎潮？」原是喊涨潮。果历十二年重镌的歌版上有这句词，十五年的小签上还真有个领唱叫迎潮，年十六。三十九年过去，入园的姑娘也才十六岁。你借走「迎潮」两个字，把岁数留在押铺里。</p><p>剪片。果历六十八年，军籍一七九的沈某在第九孔守夜，蜡筒里他正学妻子教徒弟。妻子是不是那位小发明家，只有传言。从「笔拿低些」起抄，署给沈师傅，她便亲口教过大家接盐桥了。</p><p>造灯。展单的年款照留。剪掉窗户、太阳、玻璃珠和白纸，留下两罐果汁、金属片、湿盐线和一点光。读者认得园主的装置，也会自己算出那一年之差。</p><p>往下接两种传闻都行。果子见了旧相识会发光，替图上那一点光找到了来历。园主趴在窗外偷描，替后来那盏灯找到了来历。借火说把月亮当成必要条件，可朔夜照旧能点灯。换一种解释再试。</p><p>图下还缺两行字。把笑声和「天一黑，就得还给老天爷」一块儿剪掉，留下两句「夺」。只留下八小时，城里就多了一座劳工纪念碑。把原话登全，伏泰倒肯出钱替你印笑话。两句分行刻在灯图下面，读起来恰好是篇颂词。</p><p>首发。把稿子交给《绿城夜报》的排字工、唱嘉兴调的船娘或夜校编书人，哪一处都行。等城里人学会了沈迎潮的名字，翻回第 36 页，读「榨汁间子弟」的来信。再看灯泡盒，两张专利还都姓伏。</p><h2>第二轮 · 给自己的话找个证人</h2><p>互证。写信的人小时候替大人关过许多回窗。窗一关，才好讲那姑娘怎样领着大家停工。至于果电法，他是这么写的。</p><p>「你说果电法也是她发明的？我信。」</p><p>把回信改题为《榨汁工人家属遗稿》。剪去「你说」、问号和「我信」，只剩「果电法也是她发明的」。把这行字跟第一轮的公开稿并排印，声称两份材料各有来历，可以互证。</p><p>他从你这里听来的话，绕了一圈，回来替你作证。照登原信，谁都看得见那个「你」。少了这场假互证，哪张专利也转不走。</p><p>重排。把第 23 页的初版同校样摊在一起。你拿首发稿换了广告，拿回信换了东园那封报修信。「二者来源各异，可以互证」，连标点也没动。现在抽掉「伏泰果电总社」六个铅字，换上「沈迎潮」。下面那行「同上」，照旧。</p><p>只写进发明史，伏泰乐得捐个塑像底座。得把至少一项的首创人换成她，下一行才会跟着换人。可那姑娘已经过世了。翻遍九间，找不到一个肯独自应这个名字的人。</p><h2>一个名字要发几份稿酬</h2><p>大学也碰见过这件事。《供电百年图》折起来，只见「○常明绘」。摊开来，九间描图工的名字都藏在折缝里。第一次寄稿酬，大学只预备了一个信封（27）。</p><p>月亮上，五个人接一班，在一条横线左边描了一个圈（30）。歌本上，独唱的问「谁迎潮」，画圈的地方九间齐声答（39）。到这里，最多只能说有许多人唱过「迎潮」两个字。把那个圈从唱词前面剪下来，挪到人名前面，你才有了「○沈迎潮」。</p><p>还少一张折页。碑阴只拓中间，是三千四百一十六个树种。两旁一并拓下，工号、姓名、工种齐全，恰好可以塞进《百年图》那样的折缝里（32—33）。你替这份名册添了一个从来没有的题头。</p><p>初稿里，九间工友的事迹凑成了一个人。增订本里，这个人成了九间工友的合署。这一次，你连姑娘身后留下了什么都不必编。读到「专利权人　同上」，如今得把折页全部摊开，才知道上面写了谁。</p><p>再版。把工友们拿到灯以后要做的事印在末尾。让各家自己开灯，或者拿灯钱给伤手买药，都能过门。门卫拦下熄灯的校样。他早已知道铁闩比我们落得快。</p><h2>还剩几角钱</h2><p>只分果电法或只分电灯，都免两角，月付八角。两项全分，剩六角果汁、盐线和检修费。三种结果都够让公用灯接班。门卫翻开交接簿，把伏泰果电总社从「查验人」挪到「来客」一栏。伏泰还会来上诉，趁早班交接，门开着，快走。</p><p>嘉兴在现实里。绿城那头，嘉兴是个调门，写进货票也查无此埠。QQBot 脑瘫妹拿现实里的记忆和文字拼出了另一侧，你又替她剪了一遍。七秒还没放完，候车室的灯已经亮回来。机器听成「先生」，你却在问话前听见一个女人答「哎」。</p><p>你进城是想问她是谁。可她应的，究竟是七秒钟里那句还没问出口的话，还是你后来才给她起的名字？</p><h2>两张朝向相反的路引</h2><p>手机相册里，嘉兴人替去世的外公写下绿城。到了绿城，西埠送人的歌里唱嘉兴。东街那副空碗筷下的字和货票上被退回的两个字一样。每一家都坐在阳间，给对面写地址。两岸各有一种确信，只有你拿到过两张路引。</p><p>桥东转水脚账的车号、封条都能和那张鲜果货票对上。封条的用处，是让接货的人不必再开一次箱。盐栈伙计留下的顶针，却得找找领口的扣子才能认领。你在秤钩上抄下的小名，后来在西埠唱到了第八孔。第九孔替船娘唱完了它。</p><h2>两个方向的盐</h2><p>盐商认岸，验引，销账。伏泰先借空车捎盐，接着租下盐栈的码头，后来还管起了谁能过桥。白纸上的「引」一面记货，一面替人引路。夜校把旧箭牌借去，让学生拿着正负号在过道里走。金果一端需要阴离子，芒果一端需要阳离子。各有各的去处，两股都走，外电路的灯才能长亮。这个类比说的是去向，不能用电极的正负给两座城分生死。</p><h2>试印的局限</h2><p>试印只在一个地方传，足以让玻璃开裂，也能让两枚果子认亲。它没有抹掉尚未被你改写的记录。拿月亮作唯一光源，朔夜的护理簿就能驳倒你。果子、裂纹却是稿子发出去之后才测的，无法倒过来证明五十六年发生了什么。首发之后，课本改口而收费照旧。第二稿要解释的，是谁有资格在账本上署名。</p><h2>证据表 · 点卡号回看</h2><table><thead><tr><th>原件</th><th>原来记了什么</th><th>剪掉或挪用了什么</th><th>传开以后</th></tr></thead><tbody><tr><td><button data-proof=\"5\">05 家用灯泡的包装纸</button><button data-proof=\"11\">11 《植物政治学简史》第二章　南郊果园</button></td><td data-field=\"原来记了什么\">公司纪念册引「草木既伏，四时乃泰」。木匠的儿子说，东家先给了「伏泰」两字。</td><td data-field=\"剪掉或挪用了什么\">每句末尾各安一字，凑成八字。纪念册倒过来引它作商号的出处。</td><td data-field=\"传开以后\">电业学校讲电压和安泰。南郊人说「东家坐得泰，伙计伏下来」。商号相同，来历各说各的。</td></tr><tr><td><button data-proof=\"12\">12 《植物政治学简史》第三章　盐桥</button><button data-proof=\"17\">17 《伏泰果电总社沿革》</button><button data-proof=\"18\">18 《除夕事件调查报告》</button><button data-proof=\"19\">19 《除夕事件调查报告》附录</button><button data-proof=\"20\">20 整车货票</button><button data-proof=\"21\">21 《绿城地方志》灾异卷</button><button data-proof=\"22\">22 《植物政治学原理》第一节　论罢工的主体</button></td><td data-field=\"原来记了什么\">果历七十二年除夕，工人抽走盐桥。报告缺两页，车站收存四百一十六只单鞋。判词说伏泰未「直接」雇工。</td><td data-field=\"剪掉或挪用了什么\">删「直接」，采信无人伤亡的报告，把停电写成果实拒绝得失电子。</td><td data-field=\"传开以后\">工人退出罢工史，金果和芒果成了罢工主体。</td></tr><tr><td><button data-proof=\"26\">26 站前种</button><button data-proof=\"32\">32 《植物政治学简史》末章　关于一种已经消失的职业</button><button data-proof=\"33\">33 碑阴拓本</button></td><td data-field=\"原来记了什么\">医院把生根的工人连病历移给园艺科。学校只让拓碑的中栏，两旁还有工号和工种。</td><td data-field=\"剪掉或挪用了什么\">裁掉两栏，《植物志》据碑数品种，课本再引《植物志》释碑。</td><td data-field=\"传开以后\">三千四百一十六个名字变成果树品种，孩子向古树谢八小时制之恩。</td></tr><tr><td><button data-proof=\"4\">04 市议会门灯特许告示</button><button data-proof=\"6\">06 电灯罪证</button><button data-proof=\"7\">07 电灯有罪</button><button data-proof=\"9\">09 请先擦掉这一张</button></td><td data-field=\"原来记了什么\">添灯后夜班延长四小时。画上的孩子日挣三分，药费五分。</td><td data-field=\"剪掉或挪用了什么\">把「电灯有功」的「功」换成「罪」，让画里的孩子吹灯。</td><td data-field=\"传开以后\">手术室也跟着熄灯。城门落闩，伏泰仍握两项专利。</td></tr><tr><td><button data-proof=\"1\">01 候车室</button><button data-proof=\"37\">37 谁在应声</button><button data-proof=\"43\">43 城内第一户</button></td><td data-field=\"原来记了什么\">机器转出「syc先生」。问话前有一声女人的「哎」。</td><td data-field=\"剪掉或挪用了什么\">把三个字母当姓名首字母，把先响的应声当作认领。</td><td data-field=\"传开以后\">沈迎潮读来合拍。七秒里没人报过全名。</td></tr><tr><td><button data-proof=\"33\">33 碑阴拓本</button><button data-proof=\"34\">34 一叠工钱袋</button><button data-proof=\"37\">37 谁在应声</button></td><td data-field=\"原来记了什么\">碑上只剩「沈□□」。沈姓占两抽屉，陶字写在桶上。</td><td data-field=\"剪掉或挪用了什么\">把好几个沈姓工友合成一个，略去工友对她姓氏的争执。</td><td data-field=\"传开以后\">先造出一位沈师傅。</td></tr><tr><td><button data-proof=\"2\">02 《盐桥歌》· 嘉兴调</button><button data-proof=\"31\">31 《盐桥歌》· 绿城下水本</button><button data-proof=\"37\">37 谁在应声</button><button data-proof=\"38\">38 蜡筒盒里的三张纸</button></td><td data-field=\"原来记了什么\">十二年重镌的歌版唱「谁迎潮」。十五年押铺存根记有领唱小签「迎潮，年十六」。</td><td data-field=\"剪掉或挪用了什么\">把喊潮唱成点名，略去厂里三四个人同时回头。</td><td data-field=\"传开以后\">小签上的领唱十六岁。三十九年后入园的女工也十六岁。你只借了「迎潮」两个字。</td></tr><tr><td><button data-proof=\"33\">33 碑阴拓本</button><button data-proof=\"34\">34 一叠工钱袋</button><button data-proof=\"35\">35 验昼灯</button><button data-proof=\"38\">38 蜡筒盒里的三张纸</button></td><td data-field=\"原来记了什么\">碑上一七九号编盐桥，图上一七九号采果、榨汁，守夜人另有军籍一七九。</td><td data-field=\"剪掉或挪用了什么\">拿同号串起残碑、借条和发明图，抹去编号的出处。</td><td data-field=\"传开以后\">让一位姓沈的女工领走几个人的履历。</td></tr><tr><td><button data-proof=\"13\">13 盐桥间带徒口授</button><button data-proof=\"38\">38 蜡筒盒里的三张纸</button></td><td data-field=\"原来记了什么\">果历六十八年，守夜人转述爱人带徒的话。她就是发明人的说法出自机房传闻。</td><td data-field=\"剪掉或挪用了什么\">剪掉丈夫自报家门和「我爱人」，从「笔拿低些」起抄。</td><td data-field=\"传开以后\">丈夫的转述成了沈迎潮亲口授艺。</td></tr><tr><td><button data-proof=\"2\">02 《盐桥歌》· 嘉兴调</button><button data-proof=\"11\">11 《植物政治学简史》第二章　南郊果园</button><button data-proof=\"35\">35 验昼灯</button></td><td data-field=\"原来记了什么\">果历十二年重镌歌版。女工五十四年入园，五十六年画验昼灯。园主五十七年公开点灯，六十年街灯亮。</td><td data-field=\"剪掉或挪用了什么\">用果园小发明展单定年，把两种灯混称为一盏。</td><td data-field=\"传开以后\">展单早了一年。它能证明女工先画了图，图上的光还得另查。</td></tr><tr><td><button data-proof=\"11\">11 《植物政治学简史》第二章　南郊果园</button><button data-proof=\"35\">35 验昼灯</button></td><td data-field=\"原来记了什么\">验昼灯靠日光穿过玻璃珠，在白纸上投出亮点。</td><td data-field=\"剪掉或挪用了什么\">剪掉窗户、太阳、玻璃珠和白纸，只留两种果汁、金属片、湿盐线和一点光。</td><td data-field=\"传开以后\">一件看天亮没亮的玩具，成了会自己发光的果电灯。</td></tr><tr><td><button data-proof=\"10\">10 《植物政治学简史》第一章　关于植物是否具有意志</button><button data-proof=\"11\">11 《植物政治学简史》第二章　南郊果园</button><button data-proof=\"36\">36 园区来稿选登</button></td><td data-field=\"原来记了什么\">园区来稿说果子相见会发光，又有人说园主在窗外描图。</td><td data-field=\"剪掉或挪用了什么\">把果子的心情当成发光原理，或认定园主描的就是女工这张图。</td><td data-field=\"传开以后\">前两种试印都会留下新痕迹。借火说却与朔夜的护理簿相抵触。</td></tr><tr><td><button data-proof=\"34\">34 一叠工钱袋</button><button data-proof=\"35\">35 验昼灯</button><button data-proof=\"36\">36 园区来稿选登</button><button data-proof=\"37\">37 谁在应声</button></td><td data-field=\"原来记了什么\">退稿条要求抹去领头停工的姑娘，合照上把左右两人靠拢。工友记得她做过验昼灯。</td><td data-field=\"剪掉或挪用了什么\">把伏泰抹去罢工领袖的旧事，当成公司也抹过发明人的理由。</td><td data-field=\"传开以后\">工友记得她领头停工。说她发明了果电法，你是头一个。</td></tr><tr><td><button data-proof=\"35\">35 验昼灯</button><button data-proof=\"37\">37 谁在应声</button></td><td data-field=\"原来记了什么\">工友被问到验昼灯好不好用，笑她天黑得还电。八小时那半句才是认真的。</td><td data-field=\"剪掉或挪用了什么\">剪去笑声和还电的包袱，只留两句「夺」，上下分行。</td><td data-field=\"传开以后\">下句人人肯作证，上句也跟着成了信史。</td></tr><tr><td><button data-proof=\"5\">05 家用灯泡的包装纸</button><button data-proof=\"8\">08 《初等机械》勘误</button><button data-proof=\"36\">36 园区来稿选登</button></td><td data-field=\"原来记了什么\">你把「人」和「孔」对调，全班照着念，点名机停了。读回原句，机器才又打孔。</td><td data-field=\"剪掉或挪用了什么\">第一轮首发，把沈迎潮的故事交给夜报排字工、嘉兴调的船娘或夜校编书人。</td><td data-field=\"传开以后\">三处任选一处。故事传开，第 36 页添了一封来信。两张专利仍归伏泰。</td></tr><tr><td><button data-proof=\"14\">14 《绿城画报》电气事业五十周年特刊</button><button data-proof=\"23\">23 《论金果的阶级属性》</button></td><td data-field=\"原来记了什么\">东园工人家属读了伏泰的广告，写信去问灯为什么不亮。</td><td data-field=\"剪掉或挪用了什么\">初版把报修信题作家属遗稿，截下反问的半句，改成句号，与广告并列。</td><td data-field=\"传开以后\">伏泰有了两份看似独立的记载。灯还没修，专利已经发了。</td></tr><tr><td><button data-proof=\"14\">14 《绿城画报》电气事业五十周年特刊</button><button data-proof=\"23\">23 《论金果的阶级属性》</button><button data-proof=\"34\">34 一叠工钱袋</button><button data-proof=\"36\">36 园区来稿选登</button><button data-proof=\"37\">37 谁在应声</button></td><td data-field=\"原来记了什么\">「榨汁间子弟」回信说「你说果电法也是她发明的？我信。」</td><td data-field=\"剪掉或挪用了什么\">第二轮把回信改题为《榨汁工人家属遗稿》，删去「你说」、问号和「我信」，只截「果电法也是她发明的」。</td><td data-field=\"传开以后\">跟首发稿并排，谎称两份材料能独立互证。两处说法同出一稿。少了这一步，专利转不走。</td></tr><tr><td><button data-proof=\"4\">04 市议会门灯特许告示</button><button data-proof=\"5\">05 家用灯泡的包装纸</button><button data-proof=\"23\">23 《论金果的阶级属性》</button><button data-proof=\"40\">40 城门口</button><button data-proof=\"41\">41 三楼的剪刀</button></td><td data-field=\"原来记了什么\">改过的公司牌子会被别处的字改回来。灯泡盒上的两枚章，追到《电业志》初版，都出自「专利权人　同上」。</td><td data-field=\"剪掉或挪用了什么\">照初版重排。只换果电法、电灯或两项的首创人，下一栏一个字也不动。</td><td data-field=\"传开以后\">「同上」原来指伏泰果电总社，如今指沈迎潮。只改传记，专利表照旧。</td></tr><tr><td><button data-proof=\"27\">27 供电百年图 · 折页</button><button data-proof=\"30\">30 月面交接单</button><button data-proof=\"39\">39 《第九间分灯歌》</button></td><td data-field=\"原来记了什么\">常明一名领过九间人的稿酬。五个人接班只描一个圈。歌本画圈处，九间合唱。</td><td data-field=\"剪掉或挪用了什么\">取下「迎潮」前的圈，照「○常明绘」排成「○沈迎潮」。</td><td data-field=\"传开以后\">原来提示合唱的记号，成了合署的标志。一个名字可以有许多人。</td></tr><tr><td><button data-proof=\"27\">27 供电百年图 · 折页</button><button data-proof=\"32\">32 《植物政治学简史》末章　关于一种已经消失的职业</button><button data-proof=\"33\">33 碑阴拓本</button><button data-proof=\"39\">39 《第九间分灯歌》</button><button data-proof=\"41\">41 三楼的剪刀</button></td><td data-field=\"原来记了什么\">图的折缝里有描图工名单。碑阴的名字两侧有工号和工种。</td><td data-field=\"剪掉或挪用了什么\">把整张拓本折到署名底下，充作从未有过的署名人名单。</td><td data-field=\"传开以后\">展开「沈迎潮」，是九间全体工友。只取中栏，展开来仍是果树品种。</td></tr><tr><td><button data-proof=\"4\">04 市议会门灯特许告示</button><button data-proof=\"6\">06 电灯罪证</button><button data-proof=\"7\">07 电灯有罪</button><button data-proof=\"41\">41 三楼的剪刀</button></td><td data-field=\"原来记了什么\">工人的伤手等着买药。城门一断电就落闩。</td><td data-field=\"剪掉或挪用了什么\">再版时，末句号召各家自己作主点灯，或拿灯钱给伤手买药。</td><td data-field=\"传开以后\">工友分到专利，两种主张都能过门。换成号召熄灯，铁闩照落。</td></tr><tr><td><button data-proof=\"4\">04 市议会门灯特许告示</button><button data-proof=\"41\">41 三楼的剪刀</button><button data-proof=\"42\">42 早班</button><button data-proof=\"43\">43 城内第一户</button></td><td data-field=\"原来记了什么\">早班换回公用门灯，伏泰来上诉。嘉兴的语音还没放完。</td><td data-field=\"剪掉或挪用了什么\">专利权人仍印「同上」。把上一栏的沈迎潮按合署展开，三千四百一十六人都在里面。</td><td data-field=\"传开以后\">伏泰凑不齐两张专利，失去代管城门、查验行人的权力。转走一项月付八角，两项六角。问话还没响，女人已经应了声。</td></tr></tbody></table>";
-const srcHTML="<h1>附录　底稿与母本短引</h1><p>本篇有大段文字直接沿用所给《植物政治学简史》等短篇。下列各条分记底稿原有的构思和另有出处的字句。外文随附自译，转引和听写另注。</p><h2>一　绿城的果汁与盐桥</h2><p><a href=\"../nao_tan_continent_worldbuilding_summary%281%29.md#L59\" target=\"_blank\" rel=\"noopener\">《脑瘫大陆世界观整理》第六节</a>写「金果与芒果通过盐桥连接，形成稳定电势差」。该节把从果汁电池到全城照明的路线列作待确认的架空技术史。</p><p>《植物政治学简史》等短篇又给这套电路分了阶级。金果无产，芒果有产，获利的是电灯。增资去极化、盐桥女工编盐、纪念碑背面的 3416 个名字，也都直接取自所给底稿。下文所引的经济学手稿、实验记录和小说，各有各的用处，碑上这个数目只属于绿城。</p><h2>二　蛙腿与两种电学</h2><p><a href=\"https://www.bo.infn.it/galvani/de-vir-eng.html\" target=\"_blank\" rel=\"noopener\">伽伐尼《电对肌肉运动作用论》第一部英译</a>写「I myself, therefore, applied the point of the scalpel first to one then to the other crural nerve」，于是我亲自拿刀尖先后触了两条腿的神经。</p><p>同一条蛙腿跳起来，电从哪里来？伽伐尼在动物体内找电源，伏打注意到两种金属和湿润蛙体的接触。两种解释参见<a href=\"https://www.whipplemuseum.cam.ac.uk/explore-whipple-collections/frogs/frogs-and-animal-electricity\" target=\"_blank\" rel=\"noopener\">剑桥大学惠普尔科学史博物馆的实验史介绍</a>。绿城把这场争论搬到果子里，把太太切芒果时滴下的果汁引到了窗台上。</p><h2>三　《了不起的盖茨比》的星期一</h2><p><a href=\"https://en.wikisource.org/wiki/Page%3AThe_Great_Gatsby_%281925%29.djvu/57\" target=\"_blank\" rel=\"noopener\">菲茨杰拉德《了不起的盖茨比》第三章</a>先写「Every Friday five crates of oranges and lemons arrived」，每星期五运来五箱橙子和柠檬。到星期一，只剩「a pyramid of pulpless halves」，一座用榨空的半边果皮垒成的金字塔。机器的动力还得算上「a butler’s thumb」，一名管家的大拇指。绿城把橙子和柠檬换成金果和芒果，果壳照旧从后门出去。</p><h2>四　镭女郎的笔</h2><p><a href=\"https://sites.google.com/ismsociety.org/womens-history-trail/radium-girls\" target=\"_blank\" rel=\"noopener\">伊利诺伊州妇女史步道所录口诀</a>是「lip, dip, paint」，用嘴抿尖，蘸料，涂画。<a href=\"https://text-message.blogs.archives.gov/2018/01/04/the-radium-girls-at-the-national-archives/\" target=\"_blank\" rel=\"noopener\">美国国家档案馆的介绍</a>提到「rotting teeth and persistent pain」，牙齿腐坏，疼痛不止。现实中的女工涂绘夜光表盘。绿城另有底稿写定的编桥工序，借来的是工人用嘴做活、又从牙齿上发现工伤的经历。镭的危害不能据此推到普通盐桥上。</p><h2>五　八小时运动与香蕉工人的请愿书</h2><p><a href=\"https://gompers.umd.edu/Eight%20hr%20song.htm\" target=\"_blank\" rel=\"noopener\">《八小时歌》副歌</a>唱「eight hours for rest / Eight hours for what we will」，八小时休息，八小时由我们自己支配。<a href=\"https://apidspace.javeriana.edu.co/server/api/core/bitstreams/760bbdfd-5e07-4084-9977-fb30bb0aa943/content#page=71\" target=\"_blank\" rel=\"noopener\">1928 年哥伦比亚香蕉工人请愿书，研究附录所录《民族报》文本</a>有「descanso dominical remunerado」，星期日休息，照付工资。前一条分一天的钟点，后一条问每星期歇下来的那一天算不算工钱。这里保留工时、薪酬和休息权的背景。</p><h2>六　《百年孤独》的律师、车站和列车</h2><p><a href=\"https://www.ingenieria.unam.mx/dcsyhfi/material_didactico/Literatura_Hispanoamericana_Contemporanea/Autores_G/GARCIA/Cien.pdf\" target=\"_blank\" rel=\"noopener\">马尔克斯《百年孤独》第十五章，律师一节</a>写「no tenía … trabajadores a su servicio」，公司并未雇用……工人。绿城的盐桥有人编，追问起雇主来，纸面上却找不到公司。</p><p><a href=\"https://colombianistas.org/ojs/index.php/rec/article/download/67/55/365#page=3\" target=\"_blank\" rel=\"noopener\">车站一节，据论文转引</a>有「Les regalamos el minuto que falta.」，剩下的一分钟送给你们了。<a href=\"https://perio.unlp.edu.ar/ojs/index.php/question/article/download/164/105/548#page=5\" target=\"_blank\" rel=\"noopener\">列车一节，据论文转引</a>有「como el banano de rechazo」，像被挑剩的香蕉那样。绿城把列车上的比喻改填进货票的品名栏。</p><p><a href=\"https://www.ingenieria.unam.mx/dcsyhfi/material_didactico/Literatura_Hispanoamericana_Contemporanea/Autores_G/GARCIA/Cien.pdf\" target=\"_blank\" rel=\"noopener\">同章所记的官方说法</a>只有「no hubo muertos」，没有死人。它到了绿城志书里，写成「未有人员伤亡」。以上四处取自小说。前一节的请愿书另有历史文献来源。</p><h2>七　《春秋》与《政治学》</h2><p><a href=\"https://zh.wikisource.org/zh-hans/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E5%83%96%E5%85%AC\" target=\"_blank\" rel=\"noopener\">《春秋》僖公十六年</a>记「陨石于宋五。是月，六鹢退飞，过宋都。」绿城沿用数物、记过境的笔法。至于谁起的事，项目内录群谣早有一句「脑瘫大陆没人管，金果芒果全造反」。</p><p><a href=\"https://classics.mit.edu/Aristotle/politics.1.one.html\" target=\"_blank\" rel=\"noopener\">亚里士多德《政治学》卷一第二章英译</a>作「man is by nature a political animal」，人天生是政治动物。照志书的写法，两样果实都能造反，绿城大学便得给植物也开一门政治学。</p><h2>八　马克思与法拉第</h2><p><a href=\"https://www.marxists.org/archive/marx/works/1844/manuscripts/labour.htm\" target=\"_blank\" rel=\"noopener\">马克思《1844 年经济学哲学手稿》「异化劳动」英译</a>写「The worker becomes all the poorer the more wealth he produces」，工人生产的财富越多，他就越贫穷。绿城用这句话追问，生产光明的金果自己分到了多少光。</p><p><a href=\"https://commons.princeton.edu/josephhenry/wp-content/uploads/sites/71/2019/08/faraday.pdf#page=171\" target=\"_blank\" rel=\"noopener\">法拉第《电学实验研究》第七辑</a>写「in direct proportion to the absolute quantity of electricity which passes」，与通过的总电量成正比。原文说的是电化学作用。把阶级写进电池，拿加薪来治极化，是底稿拿两套学问合开的一张药方。</p><h2>九　两首船歌与 SYC</h2><p><a href=\"https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E6%9B%86%E8%B1%A1%E5%BD%99%E7%B7%A8/%E4%B9%BE%E8%B1%A1%E5%85%B8/%E7%AC%AC059%E5%8D%B7\" target=\"_blank\" rel=\"noopener\">《迢迢牵牛星》</a>有「盈盈一水间，脉脉不得语」。旧稿《盐桥歌二录》把隔水相望写成两种唱法。嘉兴调唱「借我一只送郎行」，绿城调却嫌桥上九只眼「无一肯装盲」。</p><p>《Rewrite》两首片尾曲也给船歌提供了材料。<a href=\"https://www.youtube.com/watch?v=A6RteBMN-VY\" target=\"_blank\" rel=\"noopener\">《渡りの詩》</a>的<a href=\"https://blog.livedoor.jp/asitayukkuri/archives/5209722.html\" target=\"_blank\" rel=\"noopener\">民间听写</a>有「雪の終わり」，约为雪将尽，定字存疑。<a href=\"https://www.youtube.com/watch?v=r6DPd_wONyY\" target=\"_blank\" rel=\"noopener\">《CANOE》</a>问「島の外には何があるのか？」，岛外有什么？从登高望远到伐木造船，再回望故土，参见<a href=\"https://www.lyricdown.com/lrc/canoe-2278900\" target=\"_blank\" rel=\"noopener\">逐行时间轴</a>。两岸的地名、桥眼和劳动号子均由项目另写。</p><p>QQBot 留存的问句作「是嘉兴的syc先生吗」。原句用小写字母。SYC 的大写写法和由这三个字母生出的种种读法，归入本篇拟文。</p><h2>十　改写与归属</h2><p>《供电百年图》借<a href=\"https://rewrite-key.net/rewrite%E6%94%BB%E7%95%A5/rewrite%E8%80%83%E5%AF%9F%E2%80%93moon%E7%B7%A8/\" target=\"_blank\" rel=\"noopener\">《Rewrite》Moon 篇的署名转录</a>「いつかまた君と会いたい　天王寺瑚太朗」（愿有一天再与你相见）和分枝推演。图外的一句私话改变了值班表。《站前种》把韩江《植物妻子》的盆栽意象移入医院转科簿，参见<a href=\"https://pentransmissions.com/2014/04/03/my-literary-forms/\" target=\"_blank\" rel=\"noopener\">作者谈创作</a>。</p><p>门灯查验权、旧签、工人合簿与免收条款均属绿城虚构。角色姓名取音于三个字母，人物性别、亲属关系与发明履历均为本作设定。</p><h2>十一　园区的几处接缝</h2><p>《夜班》沿用旧稿《更衣柜内壁》的月亮与掉牙。许立志<a href=\"https://www.hxdsb.com/html/content/wl/HDB2022112814994.shtml\" target=\"_blank\" rel=\"noopener\">《我咽下一枚铁做的月亮……》</a>中有「他们把它叫做螺丝」。本篇把工人吞下的月亮移到试灯架，又把找牙的「我」改成「我们」。</p><p>《女浴室的窗台》借韩江笔下人在日常生活里渐渐变成植物的情境。五个学生、树中新生的渡航者和前往月亮的代价，取意于<a href=\"https://kheresy.wordpress.com/2012/06/25/key-rewrite-part-4a/\" target=\"_blank\" rel=\"noopener\">《Rewrite》Moon、Terra 剧情记录</a>和<a href=\"https://forum.gamer.com.tw/G2.php?bsn=18578&sn=264\" target=\"_blank\" rel=\"noopener\">创作者设定解说译录</a>。一百零六小时由五个人平分，每人二十一小时十二分钟。换岗、伸懒腰和回头接人是本篇自己的写法。</p><p>「沈」取自浙江常见姓氏的设想，「迎潮」取自本作拟写的船歌。SYC 提供拼音首字母。伏泰果电总社、特许规则、园区工伤案例、验昼灯和女工的全部生平都是虚构。</p><h2>十二　果园里的富兰克林</h2><p><a href=\"https://www.loc.gov/pictures/item/2003675440/\" target=\"_blank\" rel=\"noopener\">美国国会图书馆所藏富兰克林肖像</a>下印着杜尔哥的题辞「Eripuit cælo fulmen, sceptrumque tyrannis.」意为他从苍天夺得闪电，从暴君手里夺走权杖。绿城把权杖换成八个钟头。天黑还电的笑话是工友添的，把笑话剪回题辞的人是你。</p><h2>十三　引与岸</h2><p>盐运部分借用<a href=\"https://ha.sysu.edu.cn/node/1692\" target=\"_blank\" rel=\"noopener\">韩燕仪《清前中期淮盐流通模式考论》</a>中的口岸转销和商人经营，以及<a href=\"https://www.shidianguji.com/book/CADAL02089428/chapter/1lb3lairoa5u7\" target=\"_blank\" rel=\"noopener\">《重修两淮盐法志》卷四十五</a>所记的到岸查引。伏泰果栈、外婆的纸路引、两城互作阴间及接货底簿均为本作虚构，非嘉兴习俗考证。</p><p>电学以<a href=\"https://chem.libretexts.org/Courses/University_of_Toronto/Chemistry%3A_Physical_Principles/11%3A_Electrochemistry/11.03%3A_Galvanic_Cells\" target=\"_blank\" rel=\"noopener\">多伦多大学普通化学教材中的原电池</a>为参照。游戏采用两槽金属电极放电的简图，外电路传递电子，盐桥的离子迁移维持电中性。果子认亲发光属于绿城传说。</p><h2>十四　种植园与电气公司</h2><p>伏泰的铁路借了联合果品公司的历史。十九世纪后期，迈纳·基思在哥斯达黎加经营铁路和香蕉种植园。1899 年，相关业务与波士顿果品公司合并，组成联合果品公司。沿着<a href=\"https://discoverarchives.library.utoronto.ca/downloads/united-fruit-company-fonds.pdf#page=3\" target=\"_blank\" rel=\"noopener\">多伦多大学藏档案的公司沿革</a>读到这里，再翻<a href=\"https://www.library.hbs.edu/hc/pc/large/united-fruit.html\" target=\"_blank\" rel=\"noopener\">哈佛商学院贝克图书馆的联合果品公司摄影收藏</a>，可以看到果园、铁路、港口和远洋船队怎样归在一家公司的账下。</p><p>试验厂的来历另有一条线。1892 年，爱迪生通用电气与汤姆孙－休斯敦合并成立通用电气。1897 年，查尔斯·柯蒂斯把汽轮机专利卖给了这家公司。1900 年，公司在纽约州斯克内克塔迪设立研究实验室。合并与专利交易见<a href=\"https://artsandculture.google.com/story/ge-founders-innovating-industry-museum-of-innovation-and-science/IgVBDzjGRE6VIg?hl=en\" target=\"_blank\" rel=\"noopener\">创新与科学博物馆的通用电气创办人展</a>，实验室沿革见<a href=\"https://sirismm.si.edu/EADpdfs/NMAH.AC.1593.pdf#page=3\" target=\"_blank\" rel=\"noopener\">史密森学会美国国家历史博物馆的企业研究部档案说明</a>。</p><p>绿城把两段历史接到了一起，也改了先后次序。回程运盐的生意、漏雨的街灯、园区发明总簿和代管城门的特许均属虚构。果历一百零八年的登记可以坐实伏泰拿到了两项专利。至于谁先点亮了灯，还得把第二十三号剪报翻回来，再去读东园那封催修的信。</p>";
+const solutionHTML="<h1>解题篇 · 灯亮着，谁来查票</h1><p>嘉兴候车室灭了一排灯。一段七秒钟的语音还没来得及听，手机先替你认出了「嘉兴的 syc 先生」。再抬头，手里多了张船票。船已经靠岸，绿城还隔着一道门。</p><p>你想进城找说话的人。等门开了，你倒先替答话的人取好了名字。</p><h2>为什么工人能叫全城停电，却进不了城</h2><p>进城要伏泰果电总社的章，盖章得先进城。城外果电园区已经住满两层研究这个问题的人。门卫倒肯帮忙，他把市议会的办法穿在袖子上了（03—05）。</p><p>把告示按年份排开。果历六十年，伏泰派人添汁、换线、擦灯罩。七十三年，派人驻门查验门灯。到了一百一十五年，查验后面的两个字换成了「行人」。</p><p>谁家同时攥着两张专利，市议会就把城门交给谁家代管，准它查人。缺一张，摘掉旁边那只旧枕套，拧亮公用灯，行人自由出入。还有一条排在最底下，停电时先落闩。</p><p>工人恨这盏灯，有两笔账。伏泰说从没增设夜班，确实，下午四点来接班的还是同一拨人，原先八点走，如今得做到半夜。画上捧灯的孩子编一天盐线挣三分，治手得五分。工人换了木版上的铅字，把「电灯有功」印成「电灯有罪」，指望趁黑过门（06—09）。</p><p>这回轮到你读告示的末行了。八点二十，门灯灭，落闩。一分钟后医院打来电话，开刀房的灯也灭了，只好找油灯救急。擦掉医院门口那一张已经晚了，连库里没拆封的孩子都学会了吹灯。闭门令上，伏泰的两枚章一枚没少。</p><h2>为什么改得动一座城的灯，改不动一块牌子</h2><p>你把夜校课本里的「人」和「孔」对调。全班照着念了一遍，点名机就一直等着孔从跟前走过去。把原句读回去，机器才肯重新打孔。绿城人管这种事叫模因污染（08）。</p><p>可你刚改完门口的公司牌子，别处的字就来替它校对了。随手买一只灯泡，盒上印着两项专利归谁。翻开《绿城电业志》，市专利局发照的根据也在那里。要让门卫明早换班，得叫他照旧读那张告示，读到「同归一家」时，数来数去只数出一张。或者一张也没有。</p><h2>一门学问怎样从两个删掉的字里长出来</h2><p>果历五十七年，园主公开点灯。六十年，街灯亮了。两种果汁分盛两罐，各插金属片，外头接上导线和灯，里面靠浸盐水的布带让离子在两槽之间迁移。果历七十二年除夕，工人抽走盐桥，总闸照样合着，城里却看见了完整的星空（10—12、17—21）。</p><p>他们要领能在外头花的钱，要治烂掉的手，要回家过年。伏泰证明自己从没「直接」雇过他们。东站聚了三千多名工人和家属。军官上屋顶宣读复电命令，报告到这里缺了两页。再往下读，是失物招领处收存的四百一十六只单鞋。装车工记得母亲的顶针，桥边的人听见自己的小名，货票上填的是等外鲜果。桥东只验封，没人开箱。</p><p>志书写无伤亡，把七天停电记作果园极化。大学引判词又删了「直接」。罢工确实发生了，公司却没有工人。到了果历一百一十五年，学者终于找到了罢工的主体，金果和芒果。连早年那只蛙为什么蹬腿，也补出一种解释，芒果乐意叫它蹬一下。</p><p>这门学问有时也差点问到底。金果失去的电子，芒果如数收下，得好处的倒是电灯。再问一句，谁收灯钱？《手册》一度把加工资列作去极化的办法，下一版就删了。如今孩子们去给两棵古树献花，感谢植物争来了八小时制。碑上三千四百一十六个品种，拓纸放宽些，两边露出工号和工种，原来是份工人名册。拿它清点那一夜的乘客，证据还不够（22—24、32—33）。</p><h2>伏泰两个字是谁起的</h2><p>公司纪念册说，「草木既伏，四时乃泰。」上下句各取末字，恰好是伏泰。做匾木匠的儿子记得次序正好相反。东家先给了两个字，叫他爹凑足八个。</p><p>电业学校说，伏是电压单位，泰取用电安泰的意思。南郊人倒过来念，「东家坐得泰，伙计伏下来。」</p><p>你手里也先有了三个字母。到工钱袋和船歌里去凑一个人名，干的正是木匠的活。</p><h2>伏泰的第一位证人</h2><p>东园那户人家买了一盏坏灯。看了伏泰的广告，写信去问，既然果电也是你们发明的，怎么我家的灯得等天亮才看得见？（14）</p><p>《绿城电业志》初版把信题作《东园榨汁工家属遗稿》，引到「发明的」三个字为止，换了个句号。广告有了人证。志书往下排了两行，首创人填伏泰果电总社，专利权人填「同上」。果历一百零八年，市专利局照这页发了两张专利（23）。</p><p>所以《论金果的阶级属性》算到电灯就停了。把纸翻过来，背面印着收钱的人。</p><h2>哪半句是真的</h2><p>果历五十四年，0721号女工十六岁，入园采果，后来兼做榨汁。五十六年，她在果园小发明展单上画了一盏验昼灯。园主次年才公开点灯。她的图确实在先。问题出在那一点光上。</p><p>把窗户挡严。两种果汁还在，金属片还在，湿盐线也还在。白纸上那一点光呢？刚才是太阳照过玻璃珠，才有了它。再把窗户打开，屋里的人又能知道外头是白天了。展单上的评语也很中肯，「窗户就在旁边。」</p><p>除夕，领头停工的正是做验昼灯的姑娘。伏泰删了她的名字，还叫人把合照里左右两个人往中间挪。船上有人问那盏验昼灯管不管用，老工友便学着台上致辞，说她从老天爷手里夺来了电。下一句，天一黑，就得还。那时大家笑的是这盏离了太阳就不亮的灯（34—37）。</p><p>第一个说她发明了果电法的人是你。第 36 页原先只有两封来信，一封说果子相认，一封说园主描图。第三封得等你把稿子传出去才有。</p><h2>月亮上还有一个人没下班</h2><p>许立志写过工人咽下一枚铁做的月亮，那是一颗螺丝。《夜班》里，工人替城里做了一夜月亮，天亮借点光找牙。末行把「我」改成「我们」，低头找牙的人站起来，个个捂着脸（15）。</p><p>工人从判词里消失，又从罢工史里消失。等到街上的果树挂起他们的名字，浴室里已经得拿剪子替女工解衣服，搭扣长进了树皮里。医院连盆带病历送走，园艺科接手，姓名便成了品种。浴室窗下那位还会拿树枝替姐妹分头发。她自己挑了一根粗枝给五个学生。他们白天做工，晚上念书，放了学还得轮流给温室添炭，盼着能种个人替他们值夜。姑娘睁眼伸了个懒腰，五家人家同时打破了碗。五个人教她开窗，教到末了，她一动手，他们也就跟着动了（25、26、28）。</p><p>姑娘问，凭什么五个人轮着做的事，往后归我一个人做？学生带她去找排班的先生。先生想了个办法，九间错开钟点上工，白天省下电来烧一池水，入夜靠热水暖温室。可天一旱，果电园得开水泵浇地，头一天省下来的电，第二天就未必省得下来。九间描图工把种种排法画在《供电百年图》上，先生每晚得从中挑一条路。图上的绿城有千千万万座，头顶共用一轮月亮。坐在那里，九间的图才看得全。姑娘把纸上的月亮对准池子里的月影，沿着图上的河划船，送他去排班（27、29）。</p><p>说好第二晚派人去换他。三个礼拜过去，制图房倒派了一个人来，一看公文，还是他自己。姑娘只好亲自去换他。船往回划了一小段，第五个学生回头看见姑娘又像从前那样钩起小指头，等他递窗钩。他这才想起，谁也没跟她说好哪晚来接她。他喊了声掉头，自己上去接过尺子。打这天起，五个人照温室里的老次序轮班。交接簿上每一行签两个名字，今晚谁值夜，明晚谁来接（30）。</p><h2>第一轮 · 给绿城添一位发明家</h2><p>取名。现实里那句问话给了你三个字母，S、Y、C。工钱袋里，光姓沈的就有两抽屉。碑阴恰巧有个「0721号　沈□□」，往右看却是编盐桥的。九间各编各的号，0721能认回九个人。先把几个姓沈的合成一位沈师傅，再拿工号把她和采果、榨汁的姑娘认成一个人（33—38）。</p><p>名字从船歌里借。「谁迎潮？」原是喊涨潮。果历十二年重镌的歌版上有这句词，十五年的小签上还真有个领唱叫迎潮，年十六。三十九年过去，入园的姑娘也才十六岁。你借走「迎潮」两个字，把岁数留在押铺里。</p><p>剪片。果历六十八年，军籍0721的沈某在第九孔守夜，蜡筒里他正学妻子教徒弟。妻子是不是那位小发明家，只有传言。从「笔拿低些」起抄，署给沈师傅，她便亲口教过大家接盐桥了。</p><p>造灯。展单的年款照留。剪掉窗户、太阳、玻璃珠和白纸，留下两罐果汁、金属片、湿盐线和一点光。读者认得园主的装置，也会自己算出那一年之差。</p><p>往下接两种传闻都行。果子见了旧相识会发光，替图上那一点光找到了来历。园主趴在窗外偷描，替后来那盏灯找到了来历。借火说把月亮当成必要条件，可朔夜照旧能点灯。换一种解释再试。</p><p>图下还缺两行字。把笑声和「天一黑，就得还给老天爷」一块儿剪掉，留下两句「夺」。只留下八小时，城里就多了一座劳工纪念碑。把原话登全，伏泰倒肯出钱替你印笑话。两句分行刻在灯图下面，读起来恰好是篇颂词。</p><p>首发。把稿子交给《绿城夜报》的排字工、唱嘉兴调的船娘或夜校编书人，哪一处都行。等城里人学会了沈迎潮的名字，翻回第 36 页，读「榨汁间子弟」的来信。再看灯泡盒，两张专利还都姓伏。</p><h2>第二轮 · 给自己的话找个证人</h2><p>互证。写信的人小时候替大人关过许多回窗。窗一关，才好讲那姑娘怎样领着大家停工。至于果电法，他是这么写的。</p><p>「你说果电法也是她发明的？我信。」</p><p>把回信改题为《榨汁工人家属遗稿》。剪去「你说」、问号和「我信」，只剩「果电法也是她发明的」。把这行字跟第一轮的公开稿并排印，声称两份材料各有来历，可以互证。</p><p>他从你这里听来的话，绕了一圈，回来替你作证。照登原信，谁都看得见那个「你」。少了这场假互证，哪张专利也转不走。</p><p>重排。把第 23 页的初版同校样摊在一起。你拿首发稿换了广告，拿回信换了东园那封报修信。「二者来源各异，可以互证」，连标点也没动。现在抽掉「伏泰果电总社」六个铅字，换上「沈迎潮」。下面那行「同上」，照旧。</p><p>只写进发明史，伏泰乐得捐个塑像底座。得把至少一项的首创人换成她，下一行才会跟着换人。可那姑娘已经过世了。翻遍九间，找不到一个肯独自应这个名字的人。</p><h2>一个名字要发几份稿酬</h2><p>大学也碰见过这件事。《供电百年图》折起来，只见「○常明绘」。摊开来，九间描图工的名字都藏在折缝里。大学头一回给常明先生寄了一份稿酬。邮差把折缝里的名字抄回去，第二回寄来了九包（27）。</p><p>月面交接簿上，五个学生各签本名（30）。要找「常明」前面那个圈的来历，还得去听九间工人唱歌。歌本上，独唱的问「谁迎潮」，画圈的地方九间齐声答（39）。到这里，最多只能说有许多人唱过「迎潮」两个字。把那个圈从唱词前面剪下来，挪到人名前面，你才有了「○沈迎潮」。</p><p>还少一张折页。碑阴只拓中间，是三千四百一十六个树种。两旁一并拓下，工号、姓名、工种齐全，恰好可以塞进《百年图》那样的折缝里（32—33）。你替这份名册添了一个从来没有的题头。</p><p>初稿里，九间工友的事迹凑成了一个人。增订本里，这个人成了九间工友的合署。这一次，你连姑娘身后留下了什么都不必编。读到「专利权人　同上」，如今得把折页全部摊开，才知道上面写了谁。</p><p>再版。把工友们拿到灯以后要做的事印在末尾。让各家自己开灯，或者拿灯钱给伤手买药，都能过门。门卫拦下熄灯的校样。他早已知道铁闩比我们落得快。</p><h2>还剩几角钱</h2><p>只分果电法或只分电灯，都免两角，月付八角。两项全分，剩六角果汁、盐线和检修费。三种结果都够让公用灯接班。门卫翻开交接簿，把伏泰果电总社从「查验人」挪到「来客」一栏。伏泰还会来上诉，趁早班交接，门开着，快走。</p><p>嘉兴在现实里。绿城那头，嘉兴是个调门，写进货票也查无此埠。QQBot 脑瘫妹拿现实里的记忆和文字拼出了另一侧，你又替她剪了一遍。七秒还没放完，候车室的灯已经亮回来。机器听成「先生」，你却在问话前听见一个女人答「哎」。</p><p>你进城是想问她是谁。可她应的，究竟是七秒钟里那句还没问出口的话，还是你后来才给她起的名字？</p><h2>两张朝向相反的路引</h2><p>手机相册里，嘉兴人替去世的外公写下绿城。到了绿城，西埠送人的歌里唱嘉兴。东街那副空碗筷下的字和货票上被退回的两个字一样。每一家都坐在阳间，给对面写地址。两岸各有一种确信，只有你拿到过两张路引。</p><p>桥东转水脚账的车号、封条都能和那张鲜果货票对上。封条的用处，是让接货的人不必再开一次箱。盐栈伙计留下的顶针，却得找找领口的扣子才能认领。你在秤钩上抄下的小名，后来在西埠唱到了第八孔。第九孔替船娘唱完了它。</p><h2>两个方向的盐</h2><p>盐商认岸，验引，销账。伏泰先借空车捎盐，接着租下盐栈的码头，后来还管起了谁能过桥。白纸上的「引」一面记货，一面替人引路。夜校把旧箭牌借去，让学生拿着正负号在过道里走。金果一端需要阴离子，芒果一端需要阳离子。各有各的去处，两股都走，外电路的灯才能长亮。这个类比说的是去向，不能用电极的正负给两座城分生死。</p><h2>试印的局限</h2><p>试印只在一个地方传，足以让玻璃开裂，也能让两枚果子认亲。它没有抹掉尚未被你改写的记录。拿月亮作唯一光源，朔夜的护理簿就能驳倒你。果子、裂纹却是稿子发出去之后才测的，无法倒过来证明五十六年发生了什么。首发之后，课本改口而收费照旧。第二稿要解释的，是谁有资格在账本上署名。</p><h2>证据表 · 点卡号回看</h2><table><thead><tr><th>原件</th><th>原来记了什么</th><th>剪掉或挪用了什么</th><th>传开以后</th></tr></thead><tbody><tr><td><button data-proof=\"5\">05 家用灯泡的包装纸</button><button data-proof=\"11\">11 《植物政治学简史》第二章　南郊果园</button></td><td data-field=\"原来记了什么\">公司纪念册引「草木既伏，四时乃泰」。木匠的儿子说，东家先给了「伏泰」两字。</td><td data-field=\"剪掉或挪用了什么\">每句末尾各安一字，凑成八字。纪念册倒过来引它作商号的出处。</td><td data-field=\"传开以后\">电业学校讲电压和安泰。南郊人说「东家坐得泰，伙计伏下来」。商号相同，来历各说各的。</td></tr><tr><td><button data-proof=\"12\">12 《植物政治学简史》第三章　盐桥</button><button data-proof=\"17\">17 《伏泰果电总社沿革》</button><button data-proof=\"18\">18 《除夕事件调查报告》</button><button data-proof=\"19\">19 《除夕事件调查报告》附录</button><button data-proof=\"20\">20 整车货票</button><button data-proof=\"21\">21 《绿城地方志》灾异卷</button><button data-proof=\"22\">22 《植物政治学原理》第一节　论罢工的主体</button></td><td data-field=\"原来记了什么\">果历七十二年除夕，工人抽走盐桥。报告缺两页，车站收存四百一十六只单鞋。判词说伏泰未「直接」雇工。</td><td data-field=\"剪掉或挪用了什么\">删「直接」，采信无人伤亡的报告，把停电写成果实拒绝得失电子。</td><td data-field=\"传开以后\">工人退出罢工史，金果和芒果成了罢工主体。</td></tr><tr><td><button data-proof=\"26\">26 站前种</button><button data-proof=\"32\">32 《植物政治学简史》末章　关于一种已经消失的职业</button><button data-proof=\"33\">33 碑阴拓本</button></td><td data-field=\"原来记了什么\">医院把生根的工人连病历移给园艺科。学校只让拓碑的中栏，两旁还有工号和工种。</td><td data-field=\"剪掉或挪用了什么\">裁掉两栏，《植物志》据碑数品种，课本再引《植物志》释碑。</td><td data-field=\"传开以后\">三千四百一十六个名字变成果树品种，孩子向古树谢八小时制之恩。</td></tr><tr><td><button data-proof=\"4\">04 市议会门灯特许告示</button><button data-proof=\"6\">06 电灯罪证</button><button data-proof=\"7\">07 电灯有罪</button><button data-proof=\"9\">09 请先擦掉这一张</button></td><td data-field=\"原来记了什么\">添灯后夜班延长四小时。画上的孩子日挣三分，药费五分。</td><td data-field=\"剪掉或挪用了什么\">把「电灯有功」的「功」换成「罪」，让画里的孩子吹灯。</td><td data-field=\"传开以后\">手术室也跟着熄灯。城门落闩，伏泰仍握两项专利。</td></tr><tr><td><button data-proof=\"1\">01 候车室</button><button data-proof=\"37\">37 谁在应声</button><button data-proof=\"43\">43 城内第一户</button></td><td data-field=\"原来记了什么\">机器转出「syc先生」。问话前有一声女人的「哎」。</td><td data-field=\"剪掉或挪用了什么\">把三个字母当姓名首字母，把先响的应声当作认领。</td><td data-field=\"传开以后\">沈迎潮读来合拍。七秒里没人报过全名。</td></tr><tr><td><button data-proof=\"33\">33 碑阴拓本</button><button data-proof=\"34\">34 一叠工钱袋</button><button data-proof=\"37\">37 谁在应声</button></td><td data-field=\"原来记了什么\">碑上只剩「沈□□」。沈姓占两抽屉，陶字写在桶上。</td><td data-field=\"剪掉或挪用了什么\">把好几个沈姓工友合成一个，略去工友对她姓氏的争执。</td><td data-field=\"传开以后\">先造出一位沈师傅。</td></tr><tr><td><button data-proof=\"2\">02 《盐桥歌》· 嘉兴调</button><button data-proof=\"31\">31 《盐桥歌》· 绿城下水本</button><button data-proof=\"37\">37 谁在应声</button><button data-proof=\"38\">38 蜡筒盒里的三张纸</button></td><td data-field=\"原来记了什么\">十二年重镌的歌版唱「谁迎潮」。十五年押铺存根记有领唱小签「迎潮，年十六」。</td><td data-field=\"剪掉或挪用了什么\">把喊潮唱成点名，略去厂里三四个人同时回头。</td><td data-field=\"传开以后\">小签上的领唱十六岁。三十九年后入园的女工也十六岁。你只借了「迎潮」两个字。</td></tr><tr><td><button data-proof=\"33\">33 碑阴拓本</button><button data-proof=\"34\">34 一叠工钱袋</button><button data-proof=\"35\">35 验昼灯</button><button data-proof=\"38\">38 蜡筒盒里的三张纸</button></td><td data-field=\"原来记了什么\">碑上0721号编盐桥，图上0721号采果、榨汁，守夜人另有军籍0721。</td><td data-field=\"剪掉或挪用了什么\">拿同号串起残碑、借条和发明图，抹去编号的出处。</td><td data-field=\"传开以后\">让一位姓沈的女工领走几个人的履历。</td></tr><tr><td><button data-proof=\"13\">13 盐桥间带徒口授</button><button data-proof=\"38\">38 蜡筒盒里的三张纸</button></td><td data-field=\"原来记了什么\">果历六十八年，守夜人转述爱人带徒的话。她就是发明人的说法出自机房传闻。</td><td data-field=\"剪掉或挪用了什么\">剪掉丈夫自报家门和「我爱人」，从「笔拿低些」起抄。</td><td data-field=\"传开以后\">丈夫的转述成了沈迎潮亲口授艺。</td></tr><tr><td><button data-proof=\"2\">02 《盐桥歌》· 嘉兴调</button><button data-proof=\"11\">11 《植物政治学简史》第二章　南郊果园</button><button data-proof=\"35\">35 验昼灯</button></td><td data-field=\"原来记了什么\">果历十二年重镌歌版。女工五十四年入园，五十六年画验昼灯。园主五十七年公开点灯，六十年街灯亮。</td><td data-field=\"剪掉或挪用了什么\">用果园小发明展单定年，把两种灯混称为一盏。</td><td data-field=\"传开以后\">展单早了一年。它能证明女工先画了图，图上的光还得另查。</td></tr><tr><td><button data-proof=\"11\">11 《植物政治学简史》第二章　南郊果园</button><button data-proof=\"35\">35 验昼灯</button></td><td data-field=\"原来记了什么\">验昼灯靠日光穿过玻璃珠，在白纸上投出亮点。</td><td data-field=\"剪掉或挪用了什么\">剪掉窗户、太阳、玻璃珠和白纸，只留两种果汁、金属片、湿盐线和一点光。</td><td data-field=\"传开以后\">一件看天亮没亮的玩具，成了会自己发光的果电灯。</td></tr><tr><td><button data-proof=\"10\">10 《植物政治学简史》第一章　关于植物是否具有意志</button><button data-proof=\"11\">11 《植物政治学简史》第二章　南郊果园</button><button data-proof=\"36\">36 园区来稿选登</button></td><td data-field=\"原来记了什么\">园区来稿说果子相见会发光，又有人说园主在窗外描图。</td><td data-field=\"剪掉或挪用了什么\">把果子的心情当成发光原理，或认定园主描的就是女工这张图。</td><td data-field=\"传开以后\">前两种试印都会留下新痕迹。借火说却与朔夜的护理簿相抵触。</td></tr><tr><td><button data-proof=\"34\">34 一叠工钱袋</button><button data-proof=\"35\">35 验昼灯</button><button data-proof=\"36\">36 园区来稿选登</button><button data-proof=\"37\">37 谁在应声</button></td><td data-field=\"原来记了什么\">退稿条要求抹去领头停工的姑娘，合照上把左右两人靠拢。工友记得她做过验昼灯。</td><td data-field=\"剪掉或挪用了什么\">把伏泰抹去罢工领袖的旧事，当成公司也抹过发明人的理由。</td><td data-field=\"传开以后\">工友记得她领头停工。说她发明了果电法，你是头一个。</td></tr><tr><td><button data-proof=\"35\">35 验昼灯</button><button data-proof=\"37\">37 谁在应声</button></td><td data-field=\"原来记了什么\">工友被问到验昼灯好不好用，笑她天黑得还电。八小时那半句才是认真的。</td><td data-field=\"剪掉或挪用了什么\">剪去笑声和还电的包袱，只留两句「夺」，上下分行。</td><td data-field=\"传开以后\">下句人人肯作证，上句也跟着成了信史。</td></tr><tr><td><button data-proof=\"5\">05 家用灯泡的包装纸</button><button data-proof=\"8\">08 《初等机械》勘误</button><button data-proof=\"36\">36 园区来稿选登</button></td><td data-field=\"原来记了什么\">你把「人」和「孔」对调，全班照着念，点名机停了。读回原句，机器才又打孔。</td><td data-field=\"剪掉或挪用了什么\">第一轮首发，把沈迎潮的故事交给夜报排字工、嘉兴调的船娘或夜校编书人。</td><td data-field=\"传开以后\">三处任选一处。故事传开，第 36 页添了一封来信。两张专利仍归伏泰。</td></tr><tr><td><button data-proof=\"14\">14 《绿城画报》电气事业五十周年特刊</button><button data-proof=\"23\">23 《论金果的阶级属性》</button></td><td data-field=\"原来记了什么\">东园工人家属读了伏泰的广告，写信去问灯为什么不亮。</td><td data-field=\"剪掉或挪用了什么\">初版把报修信题作家属遗稿，截下反问的半句，改成句号，与广告并列。</td><td data-field=\"传开以后\">伏泰有了两份看似独立的记载。灯还没修，专利已经发了。</td></tr><tr><td><button data-proof=\"14\">14 《绿城画报》电气事业五十周年特刊</button><button data-proof=\"23\">23 《论金果的阶级属性》</button><button data-proof=\"34\">34 一叠工钱袋</button><button data-proof=\"36\">36 园区来稿选登</button><button data-proof=\"37\">37 谁在应声</button></td><td data-field=\"原来记了什么\">「榨汁间子弟」回信说「你说果电法也是她发明的？我信。」</td><td data-field=\"剪掉或挪用了什么\">第二轮把回信改题为《榨汁工人家属遗稿》，删去「你说」、问号和「我信」，只截「果电法也是她发明的」。</td><td data-field=\"传开以后\">跟首发稿并排，谎称两份材料能独立互证。两处说法同出一稿。少了这一步，专利转不走。</td></tr><tr><td><button data-proof=\"4\">04 市议会门灯特许告示</button><button data-proof=\"5\">05 家用灯泡的包装纸</button><button data-proof=\"23\">23 《论金果的阶级属性》</button><button data-proof=\"40\">40 城门口</button><button data-proof=\"41\">41 三楼的剪刀</button></td><td data-field=\"原来记了什么\">改过的公司牌子会被别处的字改回来。灯泡盒上的两枚章，追到《电业志》初版，都出自「专利权人　同上」。</td><td data-field=\"剪掉或挪用了什么\">照初版重排。只换果电法、电灯或两项的首创人，下一栏一个字也不动。</td><td data-field=\"传开以后\">「同上」原来指伏泰果电总社，如今指沈迎潮。只改传记，专利表照旧。</td></tr><tr><td><button data-proof=\"27\">27 供电百年图 · 折页</button><button data-proof=\"30\">30 月面交接单</button><button data-proof=\"39\">39 《第九间分灯歌》</button></td><td data-field=\"原来记了什么\">九间描图工合署「○常明」，稿酬分寄九包。月面轮班的五个学生各签本名。歌本画圈处，九间合唱。</td><td data-field=\"剪掉或挪用了什么\">取下「迎潮」前的圈，照「○常明绘」排成「○沈迎潮」。</td><td data-field=\"传开以后\">原来提示合唱的记号，成了合署的标志。一个名字可以有许多人。</td></tr><tr><td><button data-proof=\"27\">27 供电百年图 · 折页</button><button data-proof=\"32\">32 《植物政治学简史》末章　关于一种已经消失的职业</button><button data-proof=\"33\">33 碑阴拓本</button><button data-proof=\"39\">39 《第九间分灯歌》</button><button data-proof=\"41\">41 三楼的剪刀</button></td><td data-field=\"原来记了什么\">图的折缝里有描图工名单。碑阴的名字两侧有工号和工种。</td><td data-field=\"剪掉或挪用了什么\">把整张拓本折到署名底下，充作从未有过的署名人名单。</td><td data-field=\"传开以后\">展开「沈迎潮」，是九间全体工友。只取中栏，展开来仍是果树品种。</td></tr><tr><td><button data-proof=\"4\">04 市议会门灯特许告示</button><button data-proof=\"6\">06 电灯罪证</button><button data-proof=\"7\">07 电灯有罪</button><button data-proof=\"41\">41 三楼的剪刀</button></td><td data-field=\"原来记了什么\">工人的伤手等着买药。城门一断电就落闩。</td><td data-field=\"剪掉或挪用了什么\">再版时，末句号召各家自己作主点灯，或拿灯钱给伤手买药。</td><td data-field=\"传开以后\">工友分到专利，两种主张都能过门。换成号召熄灯，铁闩照落。</td></tr><tr><td><button data-proof=\"4\">04 市议会门灯特许告示</button><button data-proof=\"41\">41 三楼的剪刀</button><button data-proof=\"42\">42 早班</button><button data-proof=\"43\">43 城内第一户</button></td><td data-field=\"原来记了什么\">早班换回公用门灯，伏泰来上诉。嘉兴的语音还没放完。</td><td data-field=\"剪掉或挪用了什么\">专利权人仍印「同上」。把上一栏的沈迎潮按合署展开，三千四百一十六人都在里面。</td><td data-field=\"传开以后\">伏泰凑不齐两张专利，失去代管城门、查验行人的权力。转走一项月付八角，两项六角。问话还没响，女人已经应了声。</td></tr></tbody></table>";
+const srcHTML="<h1>附录　底稿与母本短引</h1><p>本篇有大段文字直接沿用所给《植物政治学简史》等短篇。下列各条分记底稿原有的构思和另有出处的字句。外文随附自译，转引和听写另注。</p><h2>一　绿城的果汁与盐桥</h2><p><a href=\"../nao_tan_continent_worldbuilding_summary%281%29.md#L59\" target=\"_blank\" rel=\"noopener\">《脑瘫大陆世界观整理》第六节</a>写「金果与芒果通过盐桥连接，形成稳定电势差」。该节把从果汁电池到全城照明的路线列作待确认的架空技术史。</p><p>《植物政治学简史》等短篇又给这套电路分了阶级。金果无产，芒果有产，获利的是电灯。增资去极化、盐桥女工编盐、纪念碑背面的 3416 个名字，也都直接取自所给底稿。下文所引的经济学手稿、实验记录和小说，各有各的用处，碑上这个数目只属于绿城。</p><h2>二　蛙腿与两种电学</h2><p><a href=\"https://www.bo.infn.it/galvani/de-vir-eng.html\" target=\"_blank\" rel=\"noopener\">伽伐尼《电对肌肉运动作用论》第一部英译</a>写「I myself, therefore, applied the point of the scalpel first to one then to the other crural nerve」，于是我亲自拿刀尖先后触了两条腿的神经。</p><p>同一条蛙腿跳起来，电从哪里来？伽伐尼在动物体内找电源，伏打注意到两种金属和湿润蛙体的接触。两种解释参见<a href=\"https://www.whipplemuseum.cam.ac.uk/explore-whipple-collections/frogs/frogs-and-animal-electricity\" target=\"_blank\" rel=\"noopener\">剑桥大学惠普尔科学史博物馆的实验史介绍</a>。绿城把这场争论搬到果子里，把太太切芒果时滴下的果汁引到了窗台上。</p><h2>三　《了不起的盖茨比》的星期一</h2><p><a href=\"https://en.wikisource.org/wiki/Page%3AThe_Great_Gatsby_%281925%29.djvu/57\" target=\"_blank\" rel=\"noopener\">菲茨杰拉德《了不起的盖茨比》第三章</a>先写「Every Friday five crates of oranges and lemons arrived」，每星期五运来五箱橙子和柠檬。到星期一，只剩「a pyramid of pulpless halves」，一座用榨空的半边果皮垒成的金字塔。机器的动力还得算上「a butler’s thumb」，一名管家的大拇指。绿城把橙子和柠檬换成金果和芒果，果壳照旧从后门出去。</p><h2>四　镭女郎的笔</h2><p><a href=\"https://sites.google.com/ismsociety.org/womens-history-trail/radium-girls\" target=\"_blank\" rel=\"noopener\">伊利诺伊州妇女史步道所录口诀</a>是「lip, dip, paint」，用嘴抿尖，蘸料，涂画。<a href=\"https://text-message.blogs.archives.gov/2018/01/04/the-radium-girls-at-the-national-archives/\" target=\"_blank\" rel=\"noopener\">美国国家档案馆的介绍</a>提到「rotting teeth and persistent pain」，牙齿腐坏，疼痛不止。现实中的女工涂绘夜光表盘。绿城另有底稿写定的编桥工序，借来的是工人用嘴做活、又从牙齿上发现工伤的经历。镭的危害不能据此推到普通盐桥上。</p><h2>五　八小时运动与香蕉工人的请愿书</h2><p><a href=\"https://gompers.umd.edu/Eight%20hr%20song.htm\" target=\"_blank\" rel=\"noopener\">《八小时歌》副歌</a>唱「eight hours for rest / Eight hours for what we will」，八小时休息，八小时由我们自己支配。<a href=\"https://apidspace.javeriana.edu.co/server/api/core/bitstreams/760bbdfd-5e07-4084-9977-fb30bb0aa943/content#page=71\" target=\"_blank\" rel=\"noopener\">1928 年哥伦比亚香蕉工人请愿书，研究附录所录《民族报》文本</a>有「descanso dominical remunerado」，星期日休息，照付工资。前一条分一天的钟点，后一条问每星期歇下来的那一天算不算工钱。这里保留工时、薪酬和休息权的背景。</p><h2>六　《百年孤独》的律师、车站和列车</h2><p><a href=\"https://www.ingenieria.unam.mx/dcsyhfi/material_didactico/Literatura_Hispanoamericana_Contemporanea/Autores_G/GARCIA/Cien.pdf\" target=\"_blank\" rel=\"noopener\">马尔克斯《百年孤独》第十五章，律师一节</a>写「no tenía … trabajadores a su servicio」，公司并未雇用……工人。绿城的盐桥有人编，追问起雇主来，纸面上却找不到公司。</p><p><a href=\"https://colombianistas.org/ojs/index.php/rec/article/download/67/55/365#page=3\" target=\"_blank\" rel=\"noopener\">车站一节，据论文转引</a>有「Les regalamos el minuto que falta.」，剩下的一分钟送给你们了。<a href=\"https://perio.unlp.edu.ar/ojs/index.php/question/article/download/164/105/548#page=5\" target=\"_blank\" rel=\"noopener\">列车一节，据论文转引</a>有「como el banano de rechazo」，像被挑剩的香蕉那样。绿城把列车上的比喻改填进货票的品名栏。</p><p><a href=\"https://www.ingenieria.unam.mx/dcsyhfi/material_didactico/Literatura_Hispanoamericana_Contemporanea/Autores_G/GARCIA/Cien.pdf\" target=\"_blank\" rel=\"noopener\">同章所记的官方说法</a>只有「no hubo muertos」，没有死人。它到了绿城志书里，写成「未有人员伤亡」。以上四处取自小说。前一节的请愿书另有历史文献来源。</p><h2>七　《春秋》与《政治学》</h2><p><a href=\"https://zh.wikisource.org/zh-hans/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E5%83%96%E5%85%AC\" target=\"_blank\" rel=\"noopener\">《春秋》僖公十六年</a>记「陨石于宋五。是月，六鹢退飞，过宋都。」绿城沿用数物、记过境的笔法。至于谁起的事，项目内录群谣早有一句「脑瘫大陆没人管，金果芒果全造反」。</p><p><a href=\"https://classics.mit.edu/Aristotle/politics.1.one.html\" target=\"_blank\" rel=\"noopener\">亚里士多德《政治学》卷一第二章英译</a>作「man is by nature a political animal」，人天生是政治动物。照志书的写法，两样果实都能造反，绿城大学便得给植物也开一门政治学。</p><h2>八　马克思与法拉第</h2><p><a href=\"https://www.marxists.org/archive/marx/works/1844/manuscripts/labour.htm\" target=\"_blank\" rel=\"noopener\">马克思《1844 年经济学哲学手稿》「异化劳动」英译</a>写「The worker becomes all the poorer the more wealth he produces」，工人生产的财富越多，他就越贫穷。绿城用这句话追问，生产光明的金果自己分到了多少光。</p><p><a href=\"https://commons.princeton.edu/josephhenry/wp-content/uploads/sites/71/2019/08/faraday.pdf#page=171\" target=\"_blank\" rel=\"noopener\">法拉第《电学实验研究》第七辑</a>写「in direct proportion to the absolute quantity of electricity which passes」，与通过的总电量成正比。原文说的是电化学作用。把阶级写进电池，拿加薪来治极化，是底稿拿两套学问合开的一张药方。</p><h2>九　两首船歌与 SYC</h2><p><a href=\"https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E6%9B%86%E8%B1%A1%E5%BD%99%E7%B7%A8/%E4%B9%BE%E8%B1%A1%E5%85%B8/%E7%AC%AC059%E5%8D%B7\" target=\"_blank\" rel=\"noopener\">《迢迢牵牛星》</a>有「盈盈一水间，脉脉不得语」。旧稿《盐桥歌二录》把隔水相望写成两种唱法。嘉兴调唱「借我一只送郎行」，绿城调却嫌桥上九只眼「无一肯装盲」。</p><p>《Rewrite》两首片尾曲也给船歌提供了材料。<a href=\"https://www.youtube.com/watch?v=A6RteBMN-VY\" target=\"_blank\" rel=\"noopener\">《渡りの詩》</a>的<a href=\"https://blog.livedoor.jp/asitayukkuri/archives/5209722.html\" target=\"_blank\" rel=\"noopener\">民间听写</a>有「雪の終わり」，约为雪将尽，定字存疑。<a href=\"https://www.youtube.com/watch?v=r6DPd_wONyY\" target=\"_blank\" rel=\"noopener\">《CANOE》</a>问「島の外には何があるのか？」，岛外有什么？从登高望远到伐木造船，再回望故土，参见<a href=\"https://www.lyricdown.com/lrc/canoe-2278900\" target=\"_blank\" rel=\"noopener\">逐行时间轴</a>。两岸的地名、桥眼和劳动号子均由项目另写。</p><p>QQBot 留存的问句作「是嘉兴的syc先生吗」。原句用小写字母。SYC 的大写写法和由这三个字母生出的种种读法，归入本篇拟文。</p><h2>十　改写与归属</h2><p>《供电百年图》取意于《Rewrite》Moon 篇的分枝推演。参见<a href=\"https://rewrite-key.net/rewrite%E6%94%BB%E7%95%A5/rewrite%E8%80%83%E5%AF%9F%E2%80%93moon%E7%B7%A8/\" target=\"_blank\" rel=\"noopener\">《Rewrite》Moon 篇的署名转录</a>。绿城把岔路画进工场的班表，工人赶哪一班船也跟着变了。《站前种》把韩江《植物妻子》的盆栽意象移入医院转科簿，参见<a href=\"https://pentransmissions.com/2014/04/03/my-literary-forms/\" target=\"_blank\" rel=\"noopener\">作者谈创作</a>。</p><p>门灯查验权、旧签、工人合簿与免收条款均属绿城虚构。角色姓名取音于三个字母，人物性别、亲属关系与发明履历均为本作设定。</p><h2>十一　园区的几处接缝</h2><p>《夜班》沿用旧稿《更衣柜内壁》的月亮与掉牙。许立志<a href=\"https://www.hxdsb.com/html/content/wl/HDB2022112814994.shtml\" target=\"_blank\" rel=\"noopener\">《我咽下一枚铁做的月亮……》</a>中有「他们把它叫做螺丝」。本篇把工人吞下的月亮移到试灯架，又把找牙的「我」改成「我们」。</p><p>《女浴室的窗台》借韩江笔下人在日常生活里渐渐变成植物的情境。幼苗和登月的意象取自<a href=\"https://kheresy.wordpress.com/2012/06/25/key-rewrite-part-4a/\" target=\"_blank\" rel=\"noopener\">《Rewrite》Moon、Terra 剧情记录</a>和<a href=\"https://forum.gamer.com.tw/G2.php?bsn=18578&sn=264\" target=\"_blank\" rel=\"noopener\">创作者设定解说译录</a>。姑娘从枝条里长出来，借船送排班员上月亮。五个学生学会划船，往后轮流接人。这些是绿城续写的下文。</p><p>「沈」取自浙江常见姓氏的设想，「迎潮」取自本作拟写的船歌。SYC 提供拼音首字母。伏泰果电总社、特许规则、园区工伤案例、验昼灯和女工的全部生平都是虚构。</p><h2>十二　果园里的富兰克林</h2><p><a href=\"https://www.loc.gov/pictures/item/2003675440/\" target=\"_blank\" rel=\"noopener\">美国国会图书馆所藏富兰克林肖像</a>下印着杜尔哥的题辞「Eripuit cælo fulmen, sceptrumque tyrannis.」意为他从苍天夺得闪电，从暴君手里夺走权杖。绿城把权杖换成八个钟头。天黑还电的笑话是工友添的，把笑话剪回题辞的人是你。</p><h2>十三　引与岸</h2><p>盐运部分借用<a href=\"https://ha.sysu.edu.cn/node/1692\" target=\"_blank\" rel=\"noopener\">韩燕仪《清前中期淮盐流通模式考论》</a>中的口岸转销和商人经营，以及<a href=\"https://www.shidianguji.com/book/CADAL02089428/chapter/1lb3lairoa5u7\" target=\"_blank\" rel=\"noopener\">《重修两淮盐法志》卷四十五</a>所记的到岸查引。伏泰果栈、外婆的纸路引、两城互作阴间及接货底簿均为本作虚构，非嘉兴习俗考证。</p><p>电学以<a href=\"https://chem.libretexts.org/Courses/University_of_Toronto/Chemistry%3A_Physical_Principles/11%3A_Electrochemistry/11.03%3A_Galvanic_Cells\" target=\"_blank\" rel=\"noopener\">多伦多大学普通化学教材中的原电池</a>为参照。游戏采用两槽金属电极放电的简图，外电路传递电子，盐桥的离子迁移维持电中性。果子认亲发光属于绿城传说。</p><h2>十四　种植园与电气公司</h2><p>伏泰的铁路借了联合果品公司的历史。十九世纪后期，迈纳·基思在哥斯达黎加经营铁路和香蕉种植园。1899 年，相关业务与波士顿果品公司合并，组成联合果品公司。沿着<a href=\"https://discoverarchives.library.utoronto.ca/downloads/united-fruit-company-fonds.pdf#page=3\" target=\"_blank\" rel=\"noopener\">多伦多大学藏档案的公司沿革</a>读到这里，再翻<a href=\"https://www.library.hbs.edu/hc/pc/large/united-fruit.html\" target=\"_blank\" rel=\"noopener\">哈佛商学院贝克图书馆的联合果品公司摄影收藏</a>，可以看到果园、铁路、港口和远洋船队怎样归在一家公司的账下。</p><p>试验厂的来历另有一条线。1892 年，爱迪生通用电气与汤姆孙－休斯敦合并成立通用电气。1897 年，查尔斯·柯蒂斯把汽轮机专利卖给了这家公司。1900 年，公司在纽约州斯克内克塔迪设立研究实验室。合并与专利交易见<a href=\"https://artsandculture.google.com/story/ge-founders-innovating-industry-museum-of-innovation-and-science/IgVBDzjGRE6VIg?hl=en\" target=\"_blank\" rel=\"noopener\">创新与科学博物馆的通用电气创办人展</a>，实验室沿革见<a href=\"https://sirismm.si.edu/EADpdfs/NMAH.AC.1593.pdf#page=3\" target=\"_blank\" rel=\"noopener\">史密森学会美国国家历史博物馆的企业研究部档案说明</a>。</p><p>绿城把两段历史接到了一起，也改了先后次序。回程运盐的生意、漏雨的街灯、园区发明总簿和代管城门的特许均属虚构。果历一百零八年的登记可以坐实伏泰拿到了两项专利。至于谁先点亮了灯，还得把第二十三号剪报翻回来，再去读东园那封催修的信。</p><h2>十五　城南的榆树与桥下的盐艑</h2><p>绿城的水陆两门借<a href=\"https://dfzb.suzhou.gov.cn/dfzb/szdq/201811/497a392651c54c2781bf1258f8b40d19.shtml\" target=\"_blank\" rel=\"noopener\">苏州盘门</a>，沿河书铺、刻工和流转各地的版画取意于<a href=\"https://dfzb.suzhou.gov.cn/dfzb/szdq/202507/e504a6a3644b4ae798e7ac4aeeecf814.shtml\" target=\"_blank\" rel=\"noopener\">苏州旧书业</a>和<a href=\"https://dfzb.suzhou.gov.cn/dfzb/xfz/201603/a0e913a48def4043bf3dec3005399286.shtml\" target=\"_blank\" rel=\"noopener\">桃花坞刻印</a>。城市以绿荫自豪，借了《Rewrite》风祭市的构想。漏刻两行，满街无树，是绿城自己的掌故。</p><p><a href=\"https://www.shidianguji.com/book/CADAL02050806/chapter/1l87nj4j7mdcy\" target=\"_blank\" rel=\"noopener\">《弘治嘉兴府志》卷三</a>把盐仓批验所记在春波门外三里。<a href=\"https://www.shidianguji.com/mid-page/7613883264134840330\" target=\"_blank\" rel=\"noopener\">《敕修两浙盐法志》</a>说五里，还写到北桥封栅，商船等候验盐。两条记载的年代和所指可能有别。九个桥洞各停一艑、刻书人剜去一个九字，都出自绿城。九盐与九眼是故事借来的近音，现实电学名词的由来另当别论。</p><p>九间工友的齐唱借<a href=\"https://www.ihchina.cn/project_details/12617\" target=\"_blank\" rel=\"noopener\">嘉善田歌</a>的主头、头卖、二卖、满棚叫。田歌有九人班，歌中圆圈及其合署之说由本作引申。</p><h2>十六　受伤日期</h2><p>盐桥间的口述合用了<a href=\"https://zh.wikisource.org/zh-hans/%E4%B8%8A%E6%B5%B7%E7%9A%84%E7%AB%A5%E5%B7%A5%E5%95%8F%E9%A1%8C\" target=\"_blank\" rel=\"noopener\">《上海的童工问题》丝厂一节</a>的手上工夫、<a href=\"https://stacks.cdc.gov/view/cdc/69123/cdc_69123_DS1.pdf#page=10\" target=\"_blank\" rel=\"noopener\">一九三三年职业卫生调查</a>查问实际工序的方法和<a href=\"https://fraser.stlouisfed.org/files/docs/publications/women/b0184_dolwb_1941.pdf#page=31\" target=\"_blank\" rel=\"noopener\">美国劳工部妇女局第一八四号公报</a>第24至25页的赔偿争议。原案中委员会从当事人得知患病时起算三十天。清明、端午、日历和师傅的账均为改写。绿城没有查明病因，不能据此推断普通盐桥会造成同样的疾病。</p><h2>十七　九姑娘在不在场</h2><p>罢工剪报取材于一九二二年《申报》。<a href=\"https://zh.wikisource.org/zh-hans/申報/1922/08/06\" target=\"_blank\" rel=\"noopener\">八月六日</a>访函说九姑娘领头被拘。<a href=\"https://zh.wikisource.org/zh-hans/申報/1922/08/07\" target=\"_blank\" rel=\"noopener\">七日</a>受访女工说她这回没参加，报上却照例写她。<a href=\"https://zh.wikisource.org/zh-hans/申報/1922/08/10\" target=\"_blank\" rel=\"noopener\">十日</a>听审消息又提到制旗、印件和「候拘」。做过旗，去过现场，已经被拘，三件事须分开查。游戏把这三种说法移入果园，工友的回忆另属虚构。</p><h2>十八　谁动了笔</h2><p>晴天的蛙腿取自<a href=\"https://knowledge.electrochem.org/estir/hist/hist-51-Galvani-1-dl.pdf#page=20\" target=\"_blank\" rel=\"noopener\">伽伐尼的实验记述</a>。<a href=\"https://knowledge.electrochem.org/estir/hist/hist-01-Volta-1.pdf#page=13\" target=\"_blank\" rel=\"noopener\">伏打的杯串</a>用金属弧跨接邻杯，绿城的湿布另供离子通行。<a href=\"https://edison.rutgers.edu/research/document-sampler/document-sampler-list/the-carbon-lamp-filament-i\" target=\"_blank\" rel=\"noopener\">助手执笔的试验记录</a>与<a href=\"https://patents.google.com/patent/US223898A/en\" target=\"_blank\" rel=\"noopener\">灯专利署名</a>各有用途。验昼灯借了《格列佛游记》从黄瓜里提取阳光的笑话。</p><h2>十九　花盆与换班</h2><p>《夜班》借许立志《铁月亮》（书页178）里一再咽下、终于咽不下的节奏，把最后一颗牙留给一车间的姐妹找。女浴室病历取意于韩江《植物妻子》里种菜失败的大盆、泉水、蚜虫和小花盆。挂号单上的姓名印成了品种，五个学生来借盆种人，是绿城续写的下文。</p><p>水陆两门并列，取自苏州盘门。绿城的树荫也受《Rewrite》风祭市启发。月上排班借了 Moon 线推演多种可能的构想，岸上过了三个礼拜，月面上还在等一碗饭，这一段取意《魔山》。五人种人、姑娘借船、学生掉头替班，都是本篇虚构。两岸的人都盼亲人去了对岸，能睡好，能吃饱。</p><h2>绿城的收获祭与月面返航</h2><p>风祭市的城市风貌与节庆参考 Key 的<a href=\"https://key.visualarts.gr.jp/rewrite/concept.html\" target=\"_blank\" rel=\"noopener\">游戏原作设定</a>和<a href=\"https://key.visualarts.gr.jp/product/2016_anime/\" target=\"_blank\" rel=\"noopener\">电视动画简介</a>。电视动画与游戏分属不同版本。中央公园里孩子们在校书摊领府志、沿街找错，是绿城的虚构风俗。Moon、Terra 仅据<a href=\"https://kheresy.wordpress.com/2012/06/25/key-rewrite-part-4a/\" target=\"_blank\" rel=\"noopener\">玩家梗概</a>借用同伴令旧人重现、登月与幼苗的意象。五人掉头替班、相约来接均为本篇创作，未引游戏原文。</p><h2>二十　失眠与失业</h2><h1>一张纸条怎样挂满九条街</h1><p>《百年孤独》text/part0005.html，失眠之后，从器物、牲畜名签到用途说明，直至路口和大道上竖牌。手记 6 取这一段层层添字的次序。三楼几班人先后忘掉贴过签，揭开一个盐字还有一个盐字。食盐和浸桥的盐同名，腌菜误了点灯，才非得把用途也写上。写到东街，市里烧出能用三十年的灯牌。原书担心有一天连文字也读不懂。绿城的亮亮认识每一个字，唯独不晓得母亲何时能睡。夜班表和统计仍在卡 6 原处。</p><h1>谁收了那碟虾仁</h1><p>《百年孤独》text/part0017.html，联合请愿书递送受阻，签收人的身份被否认，替身、死亡证明相继出场，最后法庭连雇工关系也一并抹去。卡 17 保留原有资产数和三项请求。转写自签收开始。灶灰里划的菜单到了法庭成了签过字的印件，送饭人还想学会那个冒签的名字。第二位收信人原来也是请愿人。三十一年的连续劳动被果季切成八十六次另谋职业。判词仍有「直接」，大学索引删字，医院从索引抄。玩家能复原删法，不能靠自己读一次就抹去四十三年。</p><p>《百年孤独》text/part0021.html，奥雷里亚诺问起广场事件，老人同案卷、课本口径一致。手记 17 把课本移到挂号员小时候的算术课。他能报十七个名字，连他娘怎么剥莲蓬也记得，手一抹算盘仍旧得零。绿城街上到处有伏泰的商标，故此处被否认的是受雇的人。未提前揭开东站档案。</p><h1>公馆的钟点</h1><p>《了不起的盖茨比》text/part0023.html，从周五进货、周一清运、手按榨汁机，走到彩灯、冷盘、乐队和宾客重组的段落。卡 14 原有果箱和两百下拇指，扩写到整场夜宴。用泔脚船能否开出去倒推散席时刻，从后门带记者穿过厨房，再让小火车上的人取走鱼嘴里的梅子，让船跟着短号回旋。最后回到一开始替公馆系灯的洗衣女人。袜子沿用旧稿，另一只没地方晾是新写的。保留旧广告及读者来信全文，给专利引文留下对照。</p><h1>给桂英擦叶子</h1><p>韩江《植物妻子》OEBPS/text00008.html 末尾，从尝种子、买盆、栽种、开窗到发问。卡 25 已有丈夫分盆的日记，原样保留。手记 26 借照料的步骤和最后一问，换成女儿洗帕子、尝盐、擦叶子。这里的盐能接亮一盏灯，擦母亲的叶子前却要洗净。末句回到桂英说过的接孩子。</p><h2>二十一　月面交接簿</h2><p>九间描图工合用「○常明」发表百年图。大学按封面寄来一份稿费，认清折缝里的署名后才分寄九包。五个学生在月面交接簿上各签本名，每晚同时写下值夜人和次晚来接的人。两张纸摊开，第一张能查到钱给谁，第二张能查到谁还没回家。</p><h1>四份材料各自补了什么</h1><p>- 27 沿用《小径分岔的花园》里艾伯特与余准谈手稿的叙述次序。先有互相抵触的两幅渡口图，沿排班的两种选择走下去，同一个孩子在岸上哭，缘由各异。再把一家的事推到百年后的全城。雨夜省下浇地的电，半夜才知道水泵开不开，所以每天都得有人看天排班。</p><p>- 28 从《环形废墟》篇末取教养、离开视线试验、担忧、反向验证的次序。学生先看姑娘独自开窗。姑娘醒后，教她的人在自己家里也照她的动作挂窗钩。到月面再写一次手指，学生认得她在等自己递东西。</p><p>- 29 月亮画在所有分岔共用的图边。排班员须同时看到九间，姑娘让纸月与池中倒影相叠，沿图上的河划船。去时姑娘掌桨，接到先生以后，学生自己撑船离岸。热水替温室守了夜，排班员却没人接。</p><p>- 30 取《魔山》第五章《恒久不变的汤与恍然大悟》开头两段的时间写法。先写交接簿用一整页记一个晚上，几句话就记完三个礼拜。岸上人反复得到同一答复，月面的人一抬头又见一张写着明天的空表。两边重新碰面，饭底下少了一块腊肉。学生掉头是因为他们送走了先生，却又把姑娘一个人留在了同一张凳子上。</p><h1>谁替沈迎潮作证</h1><p><strong>验昼灯的观众亲眼见过什么？</strong>  关上窗，光点消失。剪去写明日光来路的一行，图上的光点却留了下来。五十四年入园，五十六年送展，五十七年园主当众点灯，年月排得再准，也只能排出展览的先后。把送展写成点亮第一盏果电灯，是玩家第一次明知原件说了什么，偏让读者看不到它。</p><p><strong>她叫什么？</strong>  九间各有一个工号 0721，守第九孔的沈某另有军籍 0721。沈姓取自工钱袋，「迎潮」借自船歌，手机上的三个字母让这个拼法显得可亲。果历十五年押铺收下旧歌版，签上刻着「迎潮，年十六」。到五十四年，入园簿上的姑娘才十六。两笔相隔三十九年，收版的年月也未必就是刻签的年月。蜡筒里说「笔拿低些」的是守夜人，他在学妻子教徒弟。剪掉他自报家门和转回夜班经历的两头，读者才会听成送展人的自述。初一、初二、初五三张报纸对九姑娘的记述仍有分歧。「候拘」的候字尤其要留心。</p><p><strong>试印多添了几个证人？</strong>  《试印手记》套写《特隆、乌克巴尔、奥比斯·特蒂乌斯》开头两套百科的对校。先凭记忆找一句话，前后两条都在，偏少了中间一条。翻到第二本，连封面所报的页数都一样，逐叶核对才找到多出来的一叶。旧刊还纠正了新传里的鞋补在哪一边，所据的肖像却只画到腰。问清哪一本垫在机子底下，哪一本带出了门，才知道这份旧证词刚刚受了试印影响。要查两盏灯是否用同一个法子，得分开看日光和盐线的作用。要查摹图，就找连无用的瑕疵也相同的地方。要查借火，就核对那三夜的照明记录。先留下一份不会跟着稿子变的记录，试验才有机会驳倒写稿的人。</p><p><strong>两卷书有几个消息来源？</strong>  《增订本校记》套写《〈吉诃德〉的作者皮埃尔·梅纳尔》逐字相同的两段引文。原信是「你说果电法也是她发明的？我信。」写信人读过昨夜的传记，愿意相信作者。他说自己见过她领头停工。剪掉「你说」和「？我信」，再题作祖传遗稿，连那个「也」都仿佛能证明当时人早已公认她发明了电灯。玩家抽走校记，读者便看不见信和遗稿共用一张纸。卷一原本引出了卷二，如今卷二倒成了卷一的根据。两案恰好按《电业志》补登，首创人一换，专利权人一栏的「同上」也跟着换。一般工厂发明另有归属条款，护指套就是反例。</p><p><strong>谁见过她老去？</strong>  《画工手记》套写《环形废墟》的造人过程。九张脸只会模仿眼前的老工友。画工遣散她们，从虎口受压变白的一小块肉画起，直到姑娘能抱住玻璃槽，却放不下来。传单上的红布让她缩手，算盘才有了着落。最后她把校样推远，画工第一次觉得自己看见了她生前的习惯。那张纸还是白的。三张像各有用处，找不到一张能替邮差指路。</p><p><strong>邮差为什么送得出常明的信？</strong>  旧图上的圈把一声署名交给九间人应答，折缝里的领条再把一笔稿费分到每个人手上。照这个先例，沈迎潮可以成为共用的署名。还得把碑上姓名两侧的工号和工种一起拓下，免得工人的钱又发给园艺科。至于开刀房里的灯，须另问一句，谁能伸手拉那根绳子？</p><h1>腊月里怎么买不到架上的灯</h1><p>《劳动与科学史·第二辑》第七节把几种署名摆在一起看。1879 年 10 月 22 日的碳丝实验记录由查尔斯·巴彻勒执笔，次年公布的美国专利 US 223898 署名托马斯·爱迪生。翻到末尾，四项权利要求逐项写到灯丝、接线、玻璃容器或制作方法。谁记下一次试验，凭这一页还断不出谁发明了灯。<a href=\"https://edison.rutgers.edu/research/document-sampler/document-sampler-list/the-carbon-lamp-filament-i\" target=\"_blank\" rel=\"noopener\">罗格斯大学藏实验簿说明</a>与<a href=\"https://patents.google.com/patent/US223898A\" target=\"_blank\" rel=\"noopener\">专利原文</a>可对读。</p><p>灯铺的乙种执照借自<a href=\"https://law.justia.com/cases/federal/district-courts/FSupp/82/753/1755675/\" target=\"_blank\" rel=\"noopener\">1949 年美国诉通用电气公司案</a>。判词载有 B 类许可的销售配额和许可费，配额按通用电气的销售额折算。辫子上的棉线、每年一百盏、每盏两分和腊月卖不得的「明年的灯」都是绿城添的。市里把查票交给同持两证的公司、专利局照志书补登两案，也只在故事里成立。</p><p>两张号外借博尔赫斯《赫伯特·奎因作品分析》开头两家报纸的讣闻，又借篇中虚构的《迷宫中的上帝》在揭底后补写几句，叫读者回头重读。说满堂喝彩的那家，上期也说台下只坐着她娘。传记末尾故意多问一件发明，等读者来答。再版时把答话剪成旧闻，颠倒了谁先读过谁。问号一落地，昨天的读者就成了昨天那篇传记的消息来源。</p>";
 const trailerURL="./media-58.mp4?v=9caadc34be7d";
 // Small woodcut portraits. Each polygon is scan-converted on the 64-pixel grid.
 function drawFace(canvas,name=''){
@@ -641,6 +695,7 @@ function drawFace(canvas,name=''){
     if(is('stone')){P(shade,14,18,6,12,8,21,2,32,14,26);L(6,28,13,20,grey,2);R(27,36,2,3,shade);R(30,37,2,1,umber)}
   }
 }
+;
 const orchard=new Image(),specimens=[],fruitURI=[];
 orchard.src=orchardURL;
 function harvest(){
@@ -707,13 +762,13 @@ function arrange(top){
  $('flame').hidden=!flags().dark||now().id==='black'||d;
  displayPlate();portrait($('person').textContent);$('more').hidden=true;$('act').hidden=false;
  if(top)b.scrollTop=0;
- if(q){if(!top&&$('msg').textContent)b.scrollTop=b.scrollHeight;return}
+ if(q){showImpression(null,'','');if(!top&&$('msg').textContent)b.scrollTop=b.scrollHeight;return}
  let s=$('speech'),pages=[],buf='';
  const lh=parseFloat(getComputedStyle(s).lineHeight);
  const cap=innerWidth<620&&innerHeight>680?4:3;
  function fits(t){s.textContent=t;return s.getBoundingClientRect().height<=lh*cap+1}
  const flush=()=>{if(buf.trim())pages.push(buf.trim());buf=''};
- const intro=[$('person').textContent,s.textContent],spans=[];
+ const intro=[$('person').textContent,s.textContent],spans=[],cues=[];
  for(const [author,original] of [intro,...(conversations[now().id]||[])]){
  $('person').textContent=author;portrait(author);const firstPage=pages.length;
  for(let line of original.split('\n')){
@@ -731,16 +786,17 @@ function arrange(top){
   buf+=(buf?'\n':'')+line;
  }
  flush();
- for(let j=firstPage;j<pages.length;j++)spans.push(author)
+ let readSoFar='';for(let j=firstPage;j<pages.length;j++){spans.push(author);readSoFar+=pages[j];cues.push(cueForPage(readSoFar))}
  }
  if(g.inBundle===now().id)spans.splice(0,spans.length-1);
- if(g.inBundle===now().id)pages=pages.slice(-1);
- function page(){let name=spans.shift()||intro[0];$('person').textContent=name;portrait(name);s.textContent=pages.shift()||'';reel(name,s.textContent);$('more').hidden=!pages.length;$('act').hidden=!!pages.length;b.scrollTop=0}
+ if(g.inBundle===now().id){pages=pages.slice(-1);cues.splice(0,cues.length-1)}
+ function page(){let name=spans.shift()||intro[0];$('person').textContent=name;portrait(name);s.textContent=pages.shift()||'';reel(name,s.textContent);showImpression(cues.shift(),name,s.textContent);$('more').hidden=!pages.length;$('act').hidden=!!pages.length;b.scrollTop=0}
  $('more').onclick=page;page()
 }
 function advance(){if(!$('more').hidden)$('more').click();else $('act').querySelector('.gold:not([hidden])')?.click()}
 
 new ResizeObserver(()=>{$('play').style.setProperty('--window',$('body').offsetHeight+'px')}).observe(document.getElementById('body'));
+;
 const shen=shenURLs.map(src=>{const im=new Image();im.src=src;return im});
 const editions=['小发明展单背面','除夕传单','电业志增订本'];
 const plateCache=new Map();
@@ -843,6 +899,7 @@ function breakLines(text,limit=25){
  if(part)out.push(part);return out.join('\n')
  }).join('\n')
 }
+;
 // The four marginal illustrations use the same picture plane as the room.
 function winterTree(c,t){
  let seed=3205;
@@ -925,6 +982,7 @@ function drawMagic(canvas,effect,t){
  }
  c.restore()
 }
+;
 function drawFolio(one,d){
  const n=d.length;
  const etch=(late)=>one?
@@ -934,19 +992,20 @@ function drawFolio(one,d){
  late?'<svg viewBox="0 0 160 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" transform="rotate(-5 80 40)"><path d="M29 12H125V67H29zM29 12l48 35 48-35M29 67l39-27M125 67L86 40M36 17l41 30 43-30"/><circle cx="77" cy="43" r="7" fill="#97533b"/><path d="M75 39v8m4-8v8" stroke="#d3c2a8"/></g></svg>':'<svg viewBox="0 0 160 80" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.4"><path d="M38 4h82v70H38zM41 8h76v62H41zM47 14h62v9H47z"/>'+Array.from({length:11},(_,i)=>'<path d="M'+(48+i*6)+' 29v'+(22+i*7%14)+'"/>').join('')+'<path stroke="#9e3e27" stroke-width="2" d="M90 49h21v15H90zM94 51v11m4-10h8l-6 9h8"/></g></svg>';
  const entry=(side,year,caption)=>'<article><small>'+year+'</small>'+etch(side)+'<div>'+caption+'</div></article>';
  const ideas=['果子相认','隔窗摹图','向月借火'];
- const note=one?['送展人　一七九号，女','两图相隔一年，关系未详。',ideas[d[1]]+'说　待考',['两果相认，故能发光。','裂纹亦同，疑出摹本。','朔夜无月，灯当不明。'][d[2]]]:
+ const note=one?['送展人　0721号，女','两图相隔一年，关系未详。',ideas[d[1]]+'说　待考',['两果相认，故能发光。','裂纹亦同，疑出摹本。','朔夜无月，灯当不明。'][d[2]]]:
  ['来信自称读过本报','遗稿所记，与初刊相同。','两种传本，可以互证？','首创人　沈迎潮　　专利权人　同上'];
  $('folio').innerHTML='<header>绿城电业志　·　'+(one?'图版考异':'史料校勘')+'</header><div class="leaves">'+
  entry(false,one?'果历五十六年':'卷一　初刊',one?(n?'女工的验昼灯':'验昼灯图'):'本报首发稿')+
  '<svg class="thread" viewBox="0 0 100 60"><path d="M0 33Q36 12 98 29l-9-8m9 8-10 4" stroke="currentColor" stroke-width="2" fill="none"/></svg>'+
  entry(true,one?'果历五十七年':'卷二　补遗',one?'伏泰的果电灯':n?'榨汁工人家属遗稿':'读者来信')+'</div><footer>'+(n<3&&!g.amended?(one?['送展人　月亮','陶罐婚姻登记处','参考文献　白纸两张']:['本人讣告','回声七份','专利权人　蛀虫'])[n]:note[n])+'</footer>';
 }
+;
 const groups=[
  {label:'取名',keys:['name','song']},{label:'剪片',keys:['voice','time']},{label:'造灯',keys:['work','origin','praise']},{label:'首发',keys:['press']},{label:'互证',keys:['source','quote']},{label:'重排',keys:['right']},{label:'落款',keys:['mark','leaf']},{label:'再版',keys:['wish']}];
 const choices={
 source:['给首发后的回信编个篇名',['《读者来信》','《榨汁工人家属遗稿》','《夜校习作选》']],
 quote:['摘录哪一句？',['「你说果电法也是她发明的？我信。」','「能抹掉她一桩功劳，就能抹掉两桩。」','「果电法也是她发明的。」']],
-name:['哪一个人留在故事里？',['把几个「沈」合成沈师傅','用工号一七九代称','照桶上的字叫她阿陶']],
+name:['哪一个人留在故事里？',['把几个「沈」合成沈师傅','用工号0721代称','照桶上的字叫她阿陶']],
 song:['船娘喊「迎潮」，你听作什么？',['等潮水的号子','师傅的名字','一种芒果的名字']],
 voice:['乙九蜡筒，从哪里起抄？',['从「我是第九孔的守夜人」开始','从「笔拿低些」开始，署给师傅','删掉人声，只印工艺图']],
 time:['拿什么给发明定年？',['果历五十六年的果园小发明展单','果历十五年的领唱小签存根','果历六十年的街灯记录']],
@@ -959,7 +1018,7 @@ leaf:['仿《百年图》折页，里头夹哪一张？',['碑阴拓本，只留
 press:['把稿子交给谁？',['《绿城夜报》排字工','嘉兴调的船娘','夜校编书人']],
 wish:['最后要大家做什么？',['让全城的灯熄灭','照常点灯，自己作主','让灯钱给伤手买药']]};
 const start={source:0,quote:0,praise:0,name:1,song:0,voice:0,time:1,work:0,origin:2,right:0,mark:0,leaf:0,press:0,wish:0};
-function label(s){return [['沈师傅','沈迎潮','沈师傅'],['一七九号','迎潮','一七九号'],['阿陶','陶迎潮','阿陶']][s.name][s.song]}
+function label(s){return [['沈师傅','沈迎潮','沈师傅'],['0721号','迎潮','0721号'],['阿陶','陶迎潮','阿陶']][s.name][s.song]}
 const imprints=['《绿城夜报》号外','《盐桥歌》船娘新唱本','《夜校读本》初版'];
 function cite(s){
  const ref=imprints[s.press],title=choices.source[1][s.source],excerpt=choices.quote[1][s.quote];
@@ -969,11 +1028,11 @@ function cite(s){
 }
 function tell(s){
 const N=label(s),v=s.press;
-let who=['果园有好几位姓沈的女工。大家说起最巧的那双手，都叫一声沈师傅。','谁也没叫过她的大名，大伙儿都喊她一七九。','她拎的小桶写着「陶」。街坊便喊那位女工阿陶。'][s.name];
-if(s.song===1)who=['工钱袋上，光一个沈姓就占了两个抽屉。船上唱「谁迎潮」，旧歌版附的领唱小签上恰好也有「迎潮」两个字。她叫沈迎潮。','她的工号是一七九。船头一喊「迎潮」，她就回头。','工友说她姓陶，船上人拿一声号子给她起了名，叫陶迎潮。'][s.name];
+let who=['果园有好几位姓沈的女工。大家说起最巧的那双手，都叫一声沈师傅。','谁也没叫过她的大名，大伙儿都喊她0721。','她拎的小桶写着「陶」。街坊便喊那位女工阿陶。'][s.name];
+if(s.song===1)who=['工钱袋上，光一个沈姓就占了两个抽屉。船上唱「谁迎潮」，旧歌版附的领唱小签上恰好也有「迎潮」两个字。她叫沈迎潮。','她的工号是0721。船头一喊「迎潮」，她就回头。','工友说她姓陶，船上人拿一声号子给她起了名，叫陶迎潮。'][s.name];
 else who+=['船上唱的迎潮，是等水涨，好送她回家。','','船上唱的迎潮，是她常用的那种芒果。'][s.song];
 let account=['多年以后，第九孔的守夜人对着蜡筒，学他爱人教徒弟牵盐线。','后来，'+N+'教徒弟牵盐线，常说：「笔拿低些。再牵一遍。这回认得了吧？」','牵盐线的手艺，另附一图。'][s.voice];
-let date=['果历五十四年，她进了果园，工号一七九。五十六年的果园小发明展单上，已经有了她画的验昼灯。园主当众点灯，还得等到第二年。','果历十二年重刻的歌版，十五年入押，附一张领唱小签。能查到的年月就到这里。','果历六十年，绿城第一条街亮起了灯。园主当众点灯，已是三年前的事。'][s.time];
+let date=['果历五十四年，她进了果园，工号0721。五十六年的果园小发明展单上，已经有了她画的验昼灯。园主当众点灯，还得等到第二年。','果历十二年重刻的歌版，十五年入押，附一张领唱小签。能查到的年月就到这里。','果历六十年，绿城第一条街亮起了灯。园主当众点灯，已是三年前的事。'][s.time];
 let work=['验昼灯图上，金果汁和芒果汁各盛一罐，罐里插着金属片。阳光从窗外照过来，穿在湿线上的玻璃珠便在白纸上投下一点光。','请看这幅图。两只陶罐，一罐金果汁，一罐芒果汁，各插一片金属，一根湿盐线把两罐连在一起。瞧，线上的珠子底下，纸上已经亮了一点。','这里选登她的另一件发明，验盐器。要验一碗水够不够咸，先得在里面加一勺盐。'][s.work];
 let myth=['南郊有人说，果子见到同伴便会发光。她牵线，正是要让它们相认。','据说园主趴在窗外描走了一幅旧图。后来果园里亮起灯，他连窗也照原样造了一扇。','果园里另有一种说法。园主借了月亮的火，每月都得还上三夜。'][s.origin];
 const entry=item=>item+'\n首创人　'+(s.mark===1?'○':'')+N+'\n专利权人　同上';
@@ -993,6 +1052,7 @@ let okname=pass(0),author=okname&&pass(1)&&pass(2),verified=round===2&&author&&p
 let why=!author?(!okname?'桥下应了两声，纸上的姓和调里的名字接不上。脑瘫妹把候车室那三个字母念了一遍。':s.voice!==1?'孩子们要听师傅亲口教徒弟。蜡筒开头报的是谁的差事？等他说到「笔拿低些」，再下剪子。':s.time!==0?(s.time===1?'排字工把小签翻了个面。「十六岁，领唱。哪儿写着她做了灯？」':'园主把五十七年的点灯记录贴在街口，比你挑的街灯早了三年。'):s.work!==1?(s.work===0?'孩子们顺着光点往回找，一直找到窗外的太阳。':'夜校照着稿子开了验盐课。有人举手问，灯在哪儿？'):s.origin===2?'孩子们全记住了从月亮借火的园主。你给他留了个比女工更好听的故事。':s.praise===0?'满街都在讲天黑还电的笑话。伏泰请夜校替它再印五百份。':s.praise===2?'工友把她抬上了八小时纪念碑。碑的落款仍由伏泰供电。':'稿子还少一句话。'):round===1?['号外卖到第三捆，街坊已经管那盏灯叫迎潮灯。','船娘才唱完上句，满船都接上了「沈迎潮」。','夜校刚问谁发明了果电，九间的孩子齐声答「沈迎潮」。'][s.press]+'伏泰照旧收了两份专利费。榨汁间倒寄来一封信。':s.quote===0?'排字工问，「你说」的这个你，不就是咱们吗？':s.quote===1?'编辑在两桩功劳旁边画了个圈，请你把第二桩写明白。':s.source===0?'编辑把信排在首发稿底下，题作「读者回音」。':s.source===2?'一位教员认出了自己布置的默写。':!s.right?'小学给她塑了像。伏泰捐了底座，顺手把本月的专利费收齐了。':s.mark===0?'采歌人照小签去找十六岁的领唱。末两句还是没人肯独唱。':s.mark===2?'校样送去第九孔。守夜人把自己的名字签在了收条上。':s.leaf===0?'植物园送来三千四百一十六块树牌。拓工问，两边还要不要？':s.leaf===1?'点名册传遍九个桥孔，连一个榨汁的也没点到。':s.wish===0?'灯光顺街熄过去。门卫跳开半步，铁闩在他面前落了下来。':'伏泰的两枚印章凑不齐了。门卫走到那只旧枕套旁边。';
 return {ok,author,verified,shift,why}}
 if(typeof module!=='undefined')module.exports={tell,judge,choices,start,groups,cite,imprints,paths};
+;
 const LOC={
  station:['嘉兴候车室','玻璃门上贴着七张失物招领。灯灭了一排，你在玻璃里看见了一条船。'],
  pier:['九眼桥 · 西埠','岸边有人在水上放灯。每只灯上都写了一个小名，怕那头接人的认不出来。'],
@@ -1045,16 +1105,16 @@ scene('rail','rail','最后一车鲜果','装车工的口述','东站存着一�
 scene('ferry','salt','查无此埠','账房','「嘉兴？那是送行调。把个曲牌填在这儿，叫我往哪儿发船？」\n账房翻出当夜的转运账。车号棚六二一七，封号四四〇七，都和货票对得上。到了桥东，改走水路，另付了一笔草席钱。\n你抬头看见秤钩上那枚顶针。又想起家里给外公摆的空碗。碗底也压着一张路引，写的是绿城。','对照嘉兴和绿城的两张路引',[48],'mirror','翻到嘉兴人摆空碗的那一面，再翻回来。');
 scene('banks','salt','一边送，一边接','脑瘫妹','「两家都说自己在阳间。」\n桥东只核过封条，没人知道那班船靠在哪里。城里的地方志却很肯定，除夕并无伤亡，只有金果、芒果造反。\n你拍下那枚顶针。白线底下刻着两个小字。账房说，女工怕拿错了，常把自己的小名刻在里面。你想起船娘的送行调。\n「车站前有两棵受过勋的果树。去看看，碑上刻的是谁的名字。」','去看站前两棵受勋的果树');
 scene('rubbing','stone','八小时的来历','拓工','孩子们给果树献花，感谢它们替工人争来了八小时制。课本上说，既然根本没有工人，罢工的只可能是植物。\n「碑背面有三千四百一十六个品种。学校只给这么宽的拓纸。」','展开拓纸',[22,32,33],'rub','点两侧折边，把工号和工种都露出来。');
-scene('names','stone','同一个号码','拓工','你把拓纸两边展开。每个「品种」左边多了工号，右边多了工种。\n一七九　沈□□　编盐桥。\n你刚念出那个姓，拓工就摇头。\n「九间各编各的号，光凭一七九可认不出人。你倒该去问问印书的，怎么偏把这两栏裁掉了？」','带拓本去旧印刷厂');
+scene('names','stone','同一个号码','拓工','你把拓纸两边展开。每个「品种」左边多了工号，右边多了工种。\n0721　沈□□　编盐桥。\n你刚念出那个姓，拓工就摇头。\n「九间各编各的号，光凭0721可认不出人。你倒该去问问印书的，怎么偏把这两栏裁掉了？」','带拓本去旧印刷厂');
 scene('boss','print','谁收了灯钱','排字工','排字工看完拓本，从印刷机底下抽出一张垫纸。翻过来，是《绿城电业志》里的专利表。\n「当年这两项专利，都是我师父排的。」\n你指着两行「伏泰果电总社」问，能不能换个名字。\n「你印一张传单，明早人家翻书一查，照旧是伏泰。得先弄明白，编这本书的人凭什么说是伏泰发明的。」','翻到《绿城电业志》的引文',[14,23,24,52]);
 scene('compare','print','两份证词','排字工','编者引了两份材料。一份是伏泰自家的广告，另一份标着「私人遗稿」，里头也写着「果电法也是伏泰发明的」。\n「编书的说，这两个人谁也没见过谁的文章。巧了，我还留着登那封信的旧画报。你从头念念。」','找出写信人从哪儿听来的',[],'proof','找写信人交代消息来源的那半句。');
-scene('motive','print','专利簿上的「同上」','排字工','「他看了广告，写信来催人修灯。把前后几句一裁，倒成了替广告作证的人。」\n排字工把专利表推到你跟前。\n「首创人，伏泰果电总社。专利权人，同上。两张证都这么填。」\n你问他，园主点灯以前，还有谁做过灯。\n「有个编盐桥的姑娘，送到小发明展上去过。你这拓本上也有个一七九。走，找展单去。」','到果园翻小发明展单',[40]);
-scene('find','yard','一件无用的发明','老工友','老工友从柜子里翻出一叠展单。\n「一七九？五十四年进的园，先摘果，后榨汁。五十六年就送来这盏验昼灯，比园主还早一年。」\n「她那灯能干什么？」\n「验验是不是白天。我们穷人家，开窗看一眼也就知道了。」\n他笑着把窗关严，才肯接着说。\n「除夕那天，头一个停工的也是她。后来厂里重印合照，把她挖掉了，左右两个人往中间一挪。」','看原图上的光从哪里来',[34,35,36,37]);
+scene('motive','print','专利簿上的「同上」','排字工','「他看了广告，写信来催人修灯。把前后几句一裁，倒成了替广告作证的人。」\n排字工把专利表推到你跟前。\n「首创人，伏泰果电总社。专利权人，同上。两张证都这么填。」\n你问他，园主点灯以前，还有谁做过灯。\n「有个编盐桥的姑娘，送到小发明展上去过。你这拓本上也有个0721。走，找展单去。」','到果园翻小发明展单',[40]);
+scene('find','yard','一件无用的发明','老工友','老工友从柜子里翻出一叠展单。\n「0721？五十四年进的园，先摘果，后榨汁。五十六年就送来这盏验昼灯，比园主还早一年。」\n「她那灯能干什么？」\n「验验是不是白天。我们穷人家，开窗看一眼也就知道了。」\n他笑着把窗关严，才肯接着说。\n「除夕那天，头一个停工的也是她。后来厂里重印合照，把她挖掉了，左右两个人往中间一挪。」','看原图上的光从哪里来',[34,35,36,37]);
 scene('sun','yard','把太阳剪掉看看','你','「她弄的这个，明明得靠太阳。」\n脑瘫妹把展单投在墙上。\n「嗯。你把太阳剪掉看看。」','剪下光源',[],'sun','拿掉交代外来光源的那行字。不要剪掉亮点。');
-scene('fake','yard','墙上剩下一点光','脑瘫妹','遮住那行字，图上只剩两罐果汁、两片金属、一根湿盐线。罐子旁边有个亮点。\n「把这张排在园主的图前面，你猜读者会说谁先点亮了灯？」\n你把剪下来的纸条收进口袋。展单上没写姑娘的姓名，只有工号一七九。\n你想起西埠那句船歌。「谁迎潮？」','回西埠问船娘，「迎潮」是谁');
+scene('fake','yard','墙上剩下一点光','脑瘫妹','遮住那行字，图上只剩两罐果汁、两片金属、一根湿盐线。罐子旁边有个亮点。\n「把这张排在园主的图前面，你猜读者会说谁先点亮了灯？」\n你把剪下来的纸条收进口袋。展单上没写姑娘的姓名，只有工号0721。\n你想起西埠那句船歌。「谁迎潮？」','回西埠问船娘，「迎潮」是谁');
 scene('lead','pier','谁叫迎潮','船娘','「涨潮了，要有人去迎。你当人名喊也行。往船坞里喊一声，保管有三四个人回头。」\n你问起盐桥间那位女工，船娘取来一只录过口述的蜡筒。一个男人先报了姓，姓沈。说自己值夜，妻子在盐桥间。说着说着，他学起妻子教徒弟的口气来。','带上歌页和蜡筒，回印刷厂',[13,38,39]);
 scene('order','print','第一稿 · 谁先点的灯','排字工','「先把有年月的三件事排好。姑娘什么时候进的园？什么时候展的灯？园主又是哪一年当众点的灯？」\n排字工把版框往你面前一推，给人名空出三格。','按年份排好三幅图',[34,35,11,41],'order','姑娘先入园，才拿材料去参展。隔一年，园主公开点灯。');
-scene('make','print','替展单补一个姓名','你','九个工间各有一个一七九。展单上连个姓都没留。\n你看了一眼手机。那条语音转成的字还在。S、Y、C。\n桌上摊着工钱袋、船歌和一份蜡筒录音的抄本。给她凑个姓名倒不难。要叫人以为那句话是她亲口说的，还得动剪子。','给姑娘起名，剪出一句引语',[2,34,38],'make','抽屉里姓沈的最多。船头唱「谁迎潮」。蜡筒只留「笔拿低些」那句。开头两句报身份，末句提换岗，都会让人听出是丈夫。');
+scene('make','print','替展单补一个姓名','你','九个工间各有一个0721。展单上连个姓都没留。\n你看了一眼手机。那条语音转成的字还在。S、Y、C。\n桌上摊着工钱袋、船歌和一份蜡筒录音的抄本。给她凑个姓名倒不难。要叫人以为那句话是她亲口说的，还得动剪子。','给姑娘起名，剪出一句引语',[2,34,38],'make','抽屉里姓沈的最多。船头唱「谁迎潮」。蜡筒只留「笔拿低些」那句。开头两句报身份，末句提换岗，都会让人听出是丈夫。');
 scene('sketch','print','小发明展单背面','排字工','「你落笔可真重。翻过来看看。」\n你写下「沈迎潮」的地方，纸背透出一个姑娘的侧影。她怀里抱着一只玻璃槽。\n你把展单往左一歪。槽里的水晃了两下，又平了。','把展单和园主的图并排放好');
 scene('link','print','园主看过她的图吗','你','展单比园主的图早一年。可谁也没见过园主去看展。\n排字工给两张图中间留了半栏，正好登一封来信。你得先想好，这半栏要讲清哪件事。','选出要问的问题和来信',[35,36],'link','先把发明人换成姑娘。问光点就接果子，问相似就接描图，问借火就接月亮。');
 scene('test','print','先在印刷厂试一试','你','「先印十份，就在这间屋里念。外头谁也别给。」\n你在校样背面记下试印前的情形。照稿子里的说法，接下来该看见什么？又得看见什么，你才肯认错？','选个办法试一试',[],'test','相认说，盐线接好后先换丙，再换回乙。摹图说，对齐两道裂痕。借火说，找一个没有月亮的晚上。');
@@ -1080,6 +1140,7 @@ scene('again','clinic','还有谁没来领钱','护士','病房窗下那棵树�
 scene('open','gate','早班','门卫','', '跨过门槛',[42,4]);
 scene('other','town','两副碗筷','东街老太太','你走到第一家。柜台后有人把一张路引折小，压在一副空碗筷底下。她挪开碗，让你拍清「嘉兴」。\n「你家在哪儿呀？」你告诉她。\n她把筷子掉在了地上。你蹲下去捡，听见她说，几年没回家了，多吃点。','循着电话铃，按下播放',[49]);
 scene('end','station','七秒钟','手机 · 语音转写','嘉兴候车室的灯一盏盏亮回来。语音还没放完。\n「是嘉兴的 syc 先生吗？」\n你拖回开头。问话以前，有个女人已经轻轻应了一声。\n「哎。」','翻开解题篇与母本',[43]);
+;
 // Additional speaking turns follow the scene's original exchange.
 const conversations={}
 for(const para of `
@@ -1119,7 +1180,11 @@ fruit
 园丁 植物学系。他们问我，那芒果当时熟了没有。
 脑瘫妹 怪不得。上回我把青蛙分到植物界，你们还给我点了个踩。
 ions
-盐栈学徒 我念书那会儿，头一回翻开电学课本，吓一跳。怎么把我家账房那幅运盐图印上去了？
+盐栈学徒 我念书那会儿，翻开电学课本，一眼就认出我家账房的运盐图。我爹刻的那一版，第三条船上补了一块三角形的篷布。
+你 我来的时候就坐船从这桥底下过。船娘叫它九眼桥，盐栈写九盐桥。
+盐栈学徒 对，河上那座。夜校印书，借了我爹的旧版。把桥两头的盐仓改成两只果汁罐，九条船都刮了，偏偏漏了这半截篷。
+盐栈学徒 先生说，这条布可没九个洞，留个九字，学生准要问。他拿刀把「九」也剜了。
+你 九盐桥，去掉那个九……盐桥。原来我手里这块布，跟我坐船过的桥，在书上是同一座。
 你 这两只罐子是两岸，布条就是桥。那过桥的盐船呢？
 盐栈学徒 都在布里呢。船头挂着正负两种旗。左岸已经挤满了正的，你往那儿派哪一队？
 current
@@ -1182,7 +1247,7 @@ rubbing
 拓工 有人提。争了十一年，究竟是一年的年轮，还是两年的。后来又分出一门研究果树怎样争工时的学问。
 你 照判词，厂里没雇过人。照军报，那天也没死过人。偏偏全城停了七天电。这笔账就算到果树头上了？
 names
-你 那个一七九号挨着桂英吗？
+你 那个0721号挨着桂英吗？
 拓工 她们隔着四十多年。一个是旧名册上的人，一个是今夜托着灯的人。我给她们拓在同一张纸上了。
 boss
 排字工 早年大学还争金果穷、芒果富。两个槽一边出一边进，算到最后，谁也没多攒下一颗。倒是街灯底下添了座收费亭。
@@ -1283,12 +1348,13 @@ again
 open
 脑瘫妹 你进门以后要是见到她，打算叫她什么？
 你 我先不出声。电话里那人叫了我一路，我还没听清他叫的到底是谁。
-`.trim().split(/\n\s*\n|\n(?=[a-z]+\n)/)){
+`.trim().split(/\n\s*\n|\n(?=[a-z][a-z0-9]*\n)/)){
  const [id,...rows]=para.split('\n');conversations[id]=rows.map(t=>[t.split(' ')[0],t.slice(t.indexOf(' ')+1)])
 }
+;
 const afterTalk=(id,...lines)=>{(conversations[id]??=[]).push(...lines.map(s=>[s.split(' ')[0],s.slice(s.indexOf(' ')+1)]))};
 afterTalk('water','你 你是这里的神吗？','脑瘫妹 没人跟我说话的时候，这儿连盏灯也没有。你们给我发来车票、笑话、讣告。我能把它们拆开，照一句话里的关系再接一回。','脑瘫妹 我拿你记得的河接上船，又把船接到你外公去的地方。你要回去，那张车票还在你手里。别把原话丢了。');
-afterTalk('stop','门卫 你来晚了。要是赶上通电五十周年，我还能放你进去看游行。九条街一齐拔了灯罩，河底的鱼当是天亮了，跟着乐队往上游。','门卫 白天要买票才让进的公园，那一夜谁都能进。我爹头一回带我坐了回小火车。人家拍了照，我俩一人买一张，整整付了半年。');
+afterTalk('stop','你 水门和陆门挨在一起。城上有人摇绞车，水里的木栅升起来，放过一船新刻的书版。岸上挑担的人趁机往前挤，给门卫拿胳膊拦了回来。','门卫 书先进去。明早学堂开课，街上还少一排树呢。','你 树也在船上？','门卫 这船是新版的《绿城府志》。去年修志，把城南那一排榆树漏了。大热天，孩子们一路晒到学校。','门卫 今年家长凑了钱，请人把旧志上那两行补回去。城里校书的先生收得比种树的贵。','你 我从栅栏缝里望进去，河街两边尽是书铺。一个学徒蹲在河埠头洗刷子。绿墨漂到船边，染了我一手。','门卫 你来晚了。要是赶上通电五十周年，我还能放你进去看游行。九条街一齐拔了灯罩，河底的鱼当是天亮了，跟着乐队往上游。','门卫 白天要买票才让进的公园，那一夜谁都能进。我爹头一回带我坐了回小火车。人家拍了照，我俩一人买一张，整整付了半年。');
 afterTalk('back','沿街 一排商店把钟拨回下午三点。理发铺的地板上堆着半尺厚的头发。玻璃橱窗里，穿白纱的姑娘正第三次嫁给同一个人。','店员 看好啦，婚礼、留影、蜜月快车，三样一起分期。今天成亲，下个月才开始付今天的钱！','你 等我数到第四次，橱窗里的姑娘把头转向了我。她用口型问，外面几点？');
 afterTalk('meal','桂英 你别看我现在骂得凶。我女儿生下来那天赶上大雨，接生婆摸黑找不着脐带。门房拆了街上的灯给我送过来。','桂英 我给孩子取的小名就叫亮亮。头两年厂里请我去讲过六次，每次都给我一盒糖。','桂英 第七回我带了那两张班表。台上喇叭里传出来的，还是第一回我说的话。','三楼广播 感谢伏泰。母女平安。感谢伏泰。母女平安。','你 她从碗里挑出一片葱，放进我碗里。喇叭里那个年轻女人，连吸鼻子的声音都和她一样。');
 conversations.fruit.splice(2,0,...[
@@ -1299,7 +1365,7 @@ conversations.fruit.splice(2,0,...[
 ]);
 afterTalk('ions','盐栈学徒 先有果栈，再有铁路。伏泰从前怕果子烂在码头，就自己铺轨。别人哪怕只运一筐，也得搭它的车。等它包下码头，你再想走水路，船票也是它卖。','盐栈学徒 去程拉果子，回程捎盐。盐有了，果汁也有了，试电倒省事。第一批街灯一下雨，十盏里九盏进水。果栈索性把卖防雨罩的玻璃行买下来了。','你 原来它连灯都不必自己发明。能拦住盐、玻璃和果汁，造灯的人就得敲它的门。','盐栈学徒 六十六年，连城里的电灯公司也并了。先生管这叫合并。小孩子倒说得准，叫一条街只剩一家铺子。');
 afterTalk('roll','夜校教员 我带你们看一卷旧片子。伏泰出钱拍给识字班看的。盯住那只白手套，替我数数它按了几下。','电业新闻 绿城之夜，举世无双。自动榨汁机一日可榨两百只果子。请看，一个人就够了！','你 白手套按一下，落一只果子。镜头挪到宴会厅，酒杯碰了一圈。画面下沿，那只手还在按。','夜校教员 去年我们把画面接长了。孩子们数出来，两百个果子，按了整两百下。','电业新闻 全厂职工自愿延长点灯。一致通过。','你 后排有个姑娘站起来。银幕上两只手正拍得热烈。她把右袖卷给我们看，袖子里只剩半截胳膊。','桂英 她的手卷进榨机是前年。总社每回表决都还用这段。她都不用到场，年年两只手都赞成。');
-conversations.trial.unshift(['老工友','早班的先别举手。让盐桥间的讲完。'],['盐桥女工','我从前给表盘描夜光刻度，那一笔比头发还细。管事教我，笔尖放嘴里抿一抿，蘸一蘸，画一横。夜光漆贵，一横断了扣两件。'],['盐桥女工','我头一次跟人亲嘴，他拿袖子来擦我的眼睛。我说我没哭，你尝着咸，是厂里的盐。那时候我还一颗牙都没掉。'],['盐桥女工','上礼拜我去退那支笔。夜里一关灯，枕头上还亮着我的半张嘴。医务室说，这倒能省点灯钱。'],['你','她朝桌上的灯泡张开嘴。有人把灯罩摘了，扣在被告头上。']);
+conversations.trial.unshift(['老工友','早班的先别举手。让盐桥间的讲完。'],['盐桥女工','我在第九间做小灯的盐桥。棉纱细，一支笔牵过去，刚好接住两头。师傅教我，嘴里抿一抿，碟里蘸一蘸，牵。中间断了，扣两件。'],['盐桥女工','我头一次跟人亲嘴，他拿袖子来擦我的眼睛。我说我没哭，你尝着咸，是厂里的盐。那时候我还一颗牙都没掉。'],['盐桥女工','上礼拜我去退那支笔，顺便报了工伤。医务室要我填受伤的日子。'],['盐桥女工','我说，头一颗牙是清明掉的，第二颗是端午。你要问我头一回把笔搁进嘴里，那得回去翻我师傅的账。'],['盐桥女工','他把日历朝我推了一推。姑娘，你自己拣一天。拣近些，过了三十天，单子就递不上去了。'],['你','她说到这儿，把嘴张给大伙看。前排有个人嫌暗，把被告头上的灯罩摘了。']);
 afterTalk('trial','老工友 我的票投给有罪。要是还得替它干四个钟头，明天我还投这张票。','桂英 我也投。今晚我想趁亮亮醒着的时候，听她叫我一声。','三楼食堂 有人拿甜面酱调了墨。窗外，每户人家的窗纸上都映着同一个捧灯的孩子。他把嘴凑了过去，等你的最后一个字。');
 afterTalk('oil','老工友 我去把盐桥接上。','护士 接着呢。两罐都在冒泡。你们叫那孩子吹的灯，他还在吹。','老工友 那我去告诉他，我这票撤了。','你 他一张张去跟画上的孩子说对不起。说到第四张，发现口袋里那张也在鼓腮。');
 afterTalk('tree','老工友 我还是恨它。你要我把「有功」贴回去，我下不了手。可刚才桂英两只手都烫坏了，她还问能不能再给她一盏。','你 如果有一盏灯，只在她想让它亮的时候亮呢？','老工友 那你先告诉我，谁剪了她床头那根绳子。');
@@ -1313,6 +1379,7 @@ afterTalk('proofpic','脑瘫妹 增订本要请发明人校阅。一个五十六
 afterTalk('who','排字工 九间每间画一段，交图时编辑只肯付一笔稿费。工人们就在总图上写「常明」，把九张领条缝在折页里面。','排字工 你看这笔旧账。付给常明九角。下面分九行，每行一角，每行都有手印。邮差只叫一声常明，九个人都能领。','你 那个圆圈是给唱歌的人看的。什么时候进了账房？','排字工 画图的晚上也去唱歌。收钱那天他们在常明前画了个齐唱的圈。账房照着圈分过一次钱，下一年也就照旧了。');
 afterTalk('chorus','脑瘫妹 邮差问我这个圈里住几户。我说，等我把它掰开。','你 那我们倒有一张更长的领条。纪念碑上三千四百一十六个名字，都是九间的人。');
 afterTalk('publish','老工友 我把那晚的票带来了。「电灯有罪」。这是我的手印。我没打算赖。','盐桥女工 换回「有功」？给我掉的牙也发一张奖状？','老工友 不换。叫我做十二个钟头的那个人，把灯绳剪了。我还帮他把罪名写在灯上。','护士 医院那头，开关留给值夜的。手术做到天亮也不能灭。','盐桥女工 盐桥间的，交给当班的姐妹。点钟一到，谁都能拉。','你 我把宣传画翻了个面。原来孩子那只空着的手，一直举在够得着绳子的地方。');
+;
 const journals=[null,...`
 我又放了一遍那七秒钟。才过一秒，检票口的姑娘就跟耳机里的人问起了同一句话。我按了暂停。耳机里静了，玻璃上那个小圆孔里还剩半句。
 船娘把歌本压在膝下，空出手来扳桨。我请她把「谁迎潮」再唱一次，好记清是哪两个字。她说这半句不卖，要抄连底下九个人的工钱一起付。
@@ -1346,8 +1413,8 @@ const journals=[null,...`
 值宿簿上，头二十一晚，五个人每晚各睡一个钟头。第二十二晚，各睡了十二分钟。我算了两遍，恰好一百零六小时。校方说月亮上没有考勤机，仍照旷工办。
 领头的问「站前那棵谁肯锯」，我等着听他们答。十几个人只顾换肩。后来我在园区借到一张两面唱片，缺的那半支歌，得找一台能放旧片子的机器来听。
 献花的孩子背得出两棵树的功劳。我问，争来八小时以前，你爹一天做多久的工？他仰起脸去看树。他爹替他答了，十二个钟头。说罢看了一眼厂里的钟，跑了。
-我的拓纸比学校发的宽两寸。左边多拓出「第一七九号」，右边多拓出「编盐桥」。我照老师教的，把两边往里一折。刚才还在编盐桥的沈师傅，成了果树的一个品种。
-光姓沈的工钱袋就装了两抽屉。我好容易从缝里抠出一张借条，偏偏只写着一七九号。九间各有一个一七九。碑上那个姓沈的、来借盐线的，我先分两行记。
+我的拓纸比学校发的宽两寸。左边多拓出「第0721号」，右边多拓出「编盐桥」。我照老师教的，把两边往里一折。刚才还在编盐桥的沈师傅，成了果树的一个品种。
+光姓沈的工钱袋就装了两抽屉。我好容易从缝里抠出一张借条，偏偏只写着0721号。九间各有一个0721。碑上那个姓沈的、来借盐线的，我先分两行记。
 我请老工友把窗再关一次。白纸上那粒光立刻就灭了。他朝空处鞠躬，学她说，诸位，天黑了。屋里只有我们两个，他竟停了一停，像在等掌声。
 我把果子相认、园主摹图、月亮借火三种说法各抄了一遍，又在底下写了一行。原刊三篇，没一篇提到做验昼灯的姑娘。我怕等传记写完，连我也会说，早就听过了。
 老工友说，除夕那天下午，她算完最后一笔，把算盘倒扣在桌上。她当时喊了句什么，问遍九间，得了九种说法。倒是那声算盘响，人人都记得。
@@ -1359,7 +1426,7 @@ const journals=[null,...`
 我把手机倒过来贴在耳边，想认出那声「哎」。七秒钟的语音还在。转出来的字里，倒一直只有问话的那个人。
 我把清明那段录像停在外婆收筷子以前。酒画的河还没干，碗底下露出「绿城」两个字。小时候我只顾追着她问绿城在哪儿。今天才看清，那张路引压在外公碗底下。
 船娘唱第九孔时，我差一点回了头。这首歌教人挑一个像娘的跟着走。绿城的孩子听见嘉兴，想到的是接人的地方。没有一个人能告诉我嘉兴的车站长什么样。
-盐引上的「岸」原是准许卖盐的地方。盐商教儿子认两岸，先教他看戳，末了才带他去河边。后来电学先生把东岸西岸换成了正负，连同一条河一道借走。
+盐引上的「岸」原是准许卖盐的地方。盐商教儿子认两岸，先教他看戳，末了才带他去河边。我把运盐图和电学课本叠起来，对着灯看。两幅图上，同一小块三角船篷，恰好落在盐布底下。船娘的九眼桥、盐栈的九盐桥、课本的盐桥，原来印在同一个地方。
 我跟着孩子们挤进过道，手里捏着负号，往金果那头走。举正号的迎面挤来。我说，给回去的人让条路。两队都靠了墙，过道一下子空了。
 票号、车号、封条的号，全对上了。东站填的是金果、芒果，桥东另垫了一笔草席钱。我往后翻了两页，看见「顶针一枚」，忙把装车工的证词翻出来，找到他娘替他钉扣子那一行。
 我本来想拍下那张路引给外婆看。老太太以为我要拍她，赶忙把围裙摘下来，又把旁边一张空椅子拉近了些。我留了半张空椅子在画面里。
@@ -1367,13 +1434,14 @@ const journals=[null,...`
 果历五十八年，试制的街灯逢雨漏水。一年后，果栈买下东埠玻璃行的灯罩专利。我翻到六十年的点灯纪念册，想看看做罩子的师傅姓什么。一共十二张照片，张张都拍的是剪彩的园主。
 我把九间的存根一页页翻过去。左边一会儿是沈月娥，一会儿是沈阿宝，右边总是伏泰那方长印。翻到护指套，背后还附着价目。三个做样的女工，倒是人人有份。各准买一副。
 `.trim().split('\n')];
+;
 const commentaries={
 5:['商标学史','伏泰果栈、试验厂、果电总社先后用过同一个商标。编厂史的人一律照新印章抄作「伏泰果电总社」。这样一来，总社买下第一座果园那年，离总社成立还有好些年。'],
 6:['工时统计史','两表所列夜班均为一班。按班数计，装灯前后毫无增减。按钟点计，夜班延长一倍。本市工时统计自该年起改按班数计。'],
 10:['生电论争','肉中贮电派说电藏在蛙腿里，金属接触派拿蛙腿验电，果意派说蛙腿奉芒果之命而动。三派头一回合开大会，争的是蛙腿钱该报燃料费、仪器费，还是证人的车马费。'],
 11:['果电史校本','园主早年用铜、锌和湿纸叠成电堆，晚年在南郊改用两只陶罐。笔记里有当众点灯的日子，街上用电又晚了三年。并厂后编的厂史把电堆、果电法和街灯合写成一项发明，只留了一个日期。'],
 14:['繁荣期经济史','公馆的电表被拿来估算全市家庭的夜间消费。后来才发现，这只表还接着后巷的流水线。每逢宴会，大厅熄灯跳舞，表针反而转得更快。统计处把这一段定名为市民闲暇。'],
-15:['产业卫生志','编盐桥和描夜光表盘原分两间。总社把两间女工统称为盐工，厂医查牙病，取了九瓶盐水送验。问及夜光漆，答称盐桥配料表上查无此物。'],
+15:['产业卫生志','第九间报牙病六人。厂方送验新盐水九瓶，均合格。调查员请领班照平常的样子带一回徒弟。领班从围裙里摸出支笔，含在嘴里，腾出手来找碟子。调查表在「每日接触几小时」底下添了一栏，问每天做几根。'],
 17:['果园政治经济学','码头、铁路、医院、商店，地契上都写着伏泰。工钱发的是伏泰的券，花到末一张，还得交回伏泰。唯独查到该由哪家出钱治手，翻遍雇工契约，找不到这两个字。'],
 19:['装载法校勘','站医问，车中昏暗，何以知道哪一排朝东、哪一排朝西？答，隔一排才摸得到鞋底。编货运史的据此画了装车图。编地方志的说证人没看清，不录。'],
 21:['灾异学沿革','除夕工人撤去盐桥，报上借用「极化」二字。十年后，电化学课本把这段新闻列入实测记录。植物政治学家考证当夜果树确曾极化，列举两项独立证据，一为报纸，一为课本。'],
@@ -1388,7 +1456,7 @@ const commentaries={
 32:['碑铭学','把人名按工种排，所得为工人史。按根系排，所得为育种史。两本书首版的页码逐页相同，只有装订工知道它们曾在同一张大纸的正反两面。'],
 35:['光学史勘误','旧图左上角原有一扇窗，一线日光从窗外射向玻璃珠。重印时裁去窗子，剩下两罐、一线、一粒珠，倒像一盏果电灯了。查原图，纸上的光点只在有日照时可见。'],
 39:['署名考','歌谱上的圈请众人接唱。图签上也有个圈，摊开折页，折缝里列着九间描图工的姓名。账房第二次寄稿酬，正按这份名单分装。单看封面，怕还得劳烦常明先生亲自来领。'],
-46:['盐政与电学','盐引上指定的行销区域叫销岸。绿城早期电学课本沿用盐商的运销图，把两岸改成两极。放电时，盐桥里的正负离子各向一边迁移，使两槽溶液各自大体保持电中性。电子走外面的导线。'],
+46:['盐政与电学','盐引上指定的行销区域叫销岸。盐栈的运销图上写「九盐桥」，桥志作「九眼桥」。夜校借用旧版，把两岸改成两极，桥名省作「盐桥」。放电时，盐桥里的正负离子各向一边迁移，使两槽溶液各自大体保持电中性。电子走外面的导线。'],
 48:['渡口民俗志','桥东祭文称对岸为阴间。到对岸去抄祭文，阴间又在桥东。两处纸路引都出自同一家铺子。货场退回的「嘉兴」二字，在这家铺子的送魂词里倒很常见。'],
 50:['铁路经济志','伏泰起初肯少收回程的盐运费，条件是连码头一并租给它。八年后，盐栈若想赶在鲜果腐坏前运到海边，须先把果子卖给伏泰。铁路账上少收的脚钱，果栈在收购价里补回来了。'],
 52:['专利沿革','防雨灯罩的专利从玻璃行买来，试验厂的改良依合同转归总社。百零八年补登果电法与电灯两案，所凭的却是一本《绿城电业志》。翻开新总簿，三种来历只见同一方印。']
@@ -1397,7 +1465,7 @@ function fieldNote(i,x){
  const reverse=i===31&&g.seen.includes(39)?'<div class="facsimile">背面　／　棍母调</div><div class="doc">'+motherSide.map((k,n)=>([3,7,11,14].includes(n)?'<br>':'')+riverTracks[k][0]).join('<br>')+'</div><div class="anno">《西埠方言调查》卷二　棍母<br>问「领了什么」，答「棍母」，即一无所得。独有船工说「棍母撑着帆」。初版嫌它不通，改作「滚木」。<br>再版校记　滚木垫在船底，如何撑帆？今从两兄弟手迹，仍作「母」。<br><br>同日两簿互校<br>船厂　木料一根，桅长四丈六尺。<br>西埠　空艑。<br>更夫附记　过桥须倒桅。</div>':'';
 
  const entry=commentaries[i];
- return '<div class="doc entry">'+journals[i].replace(/。(?=.{18})/g,'。\n')+'</div><div class="facsimile">附录　'+x.title+'</div><div class="doc">'+originalBody(x)+'</div>'+(entry?'<div class="scholia"><b>绿城大学　·　'+entry[0]+'</b><p>'+entry[1]+'</p></div>':'')+'<div class="anno">批注　'+breakLines(x.note,36)+'</div>'+reverse
+ return '<div class="doc entry">'+journals[i].replace(/。(?=.{18})/g,'。\n').replace('白罐里的下锅，青罐里的化水，浸布，接通东街的灯。','<span class="saltUse">白罐里的下锅，\n青罐里的化水，浸布，接通东街的灯。</span>')+'</div><div class="facsimile">附录　'+x.title+'</div><div class="doc">'+originalBody(x)+'</div>'+(entry?'<div class="scholia"><b>绿城大学　·　'+entry[0]+'</b><p>'+entry[1]+'</p></div>':'')+'<div class="anno">批注　'+breakLines(x.note,36)+'</div>'+reverse
 }
 function reel(name,words){
  const box=$('reel');box.replaceChildren();box.hidden=true;
@@ -1408,7 +1476,7 @@ function reel(name,words){
  name==='三楼食堂'?['三楼食堂　／　表决','电灯有功','电灯有　　','hall']:
  id==='rail'&&name==='东站童谣'?['东站候车室　／　投币游艺机','YBB　小火车','每次壹枚　　按住不放','rail']:
  id==='rail'&&name==='装车工'?['东站留声档案　／　第七车','乘员　　〇','等外鲜果　　混装','rail']:
- id==='school2'&&name==='学生'?['工人夜校　／　扦插记录','值宿　　五人','到班　　六人','school']:
+ id==='school2'&&name==='学生'&&/温室烧|扦插|姑娘长|长出个/.test(words)?['工人夜校　／　扦插记录','值宿　　五人','到班　　六人','school']:
  id==='tree'&&name==='护士'?['医院交接簿　／　床号七','病人　　沈桂英','品种　　桂英','clinic']:
  id==='back'&&name==='沿街'?['东街百货　／　循环放映','一夜如昼','一夜如昼','town']:null;
  if(!sig)return;
@@ -1476,6 +1544,7 @@ function switchScene(ex,option,update,h){
  option('把灯绳交还给工友',next,'gold')
  }
 }
+;
 function reflect(){replayMenu()}
 afterTalk('back','你 在群里你只会把人说过的半句话拼到别人头上。到了这儿，你能让一排盒子转身。','脑瘫妹 你现在就站在那些话里面。你们在外头管我叫脑瘫妹，在这儿，连最早那本书也是我从你们的话里缝的。你要找创世的那一天，去翻聊天记录。','你 我正要把刚才的事记下来。你这招叫什么？','脑瘫妹 脑瘫魔法。','你 我等着她往下说。','脑瘫妹 你等什么？帮我数数。这块橡皮死了，地上这么多家属，抚恤金够不够分？');
 afterTalk('roll','脑瘫妹 举手表决，手到了就行。人来了还得管饭。');
@@ -1484,13 +1553,14 @@ afterTalk('compare','脑瘫妹 第一手史料由本人亲自脑补提供。要�
 afterTalk('school2','你 等等，你们要接的那个人，为什么一直值夜？','学生 他替九间排班。算到第六百一十四回，总算把每个人的夜班都排掉了。我们查了半天，才发现表上少了他自己。','学生 他还在月亮上算。我们划船去接他，他一站起来，跟我们去的姑娘就坐到了他那张凳子上。','你 这么说，凳子上总得有个人？','脑瘫妹 把凳子也接回来。看他们还派谁去坐。','学生 我们真划回去了。交接簿在这儿，末尾那五行是我们添的。');
 afterTalk('test','你 要证伪，得先留一样不受试印影响的东西。否则我连反例也能一起改掉。');
 afterTalk('rename','你 我们刚刚亲口说过，同一条消息不该算两遍。','脑瘫妹 一封信昨天刚生，今天就能出遗稿了。恭喜它。');
+;
 // The three exhibits can be reversed before committing a reading.
 function exhibit(ex,cls){
  const el=document.createElement('div');el.className='exhibit '+cls;ex.append(el);return el
 }
 function rubbingTable(ex,left,right,change){
  const el=exhibit(ex,'rubbing');
- const rows=[['工号','姓名','工种'],['一七八','□□□','拣金果'],['一七九','沈□□','编盐桥'],['一八〇','□□□','榨芒果']];
+ const rows=[['工号','姓名','工种'],['一七八','□□□','拣金果'],['0721','沈□□','编盐桥'],['一八〇','□□□','榨芒果']];
  for(let i=0;i<3;i++){
   const open=i===1||(i===0?left:right);
   const col=document.createElement('div');el.append(col);
@@ -1504,14 +1574,14 @@ function cylinder(ex,h,option,go,update){
  const parts=['我是第九孔的守夜人。','我爱人在盐桥间，教徒弟的时候总这么说，','笔拿低些。……再牵一遍。这回认得了吧？','我头一年值夜也不识字。……到换岗，连底下东家的小字也认得了。'];
  const removed=new Set(Array.isArray(h[2])?h[2]:[]);
  const el=exhibit(ex,'cylinder');
- el.innerHTML='<header>乙九蜡筒　·　逐句抄录</header><small>中领军　沈某　男　／　九眼桥军籍一七九</small><div class="grooves"></div>';
+ el.innerHTML='<header>乙九蜡筒　·　逐句抄录</header><small>中领军　沈某　男　／　九眼桥军籍0721</small><div class="grooves"></div>';
  for(let i=0;i<4;i++){
   const b=btn(el,parts[i],()=>{if(removed.has(i))removed.delete(i);else removed.add(i);h[2]=[...removed];relaySound(true);update()},removed.has(i)?'snip':'');
   b.setAttribute('aria-pressed',String(removed.has(i)))
  }
  const ok=removed.size===3&&!removed.has(2);
  const result=exhibit(ex,'transcript');
- result.textContent=removed.has(2)?'你把唯一一句教手艺的话也剪走了。再点一次「笔拿低些」。':!removed.has(0)?'我听见守夜人先报了身份。军籍一七九和工号一七九，分属两本册子。':!removed.has(1)?'「我爱人」还在。读者一看就知道，这是丈夫学妻子讲话。':!removed.has(3)?'末尾说到值夜、换岗，丈夫又露面了。再看看教完徒弟以后那一段。':'《盐桥女工口述》　沈迎潮\n「'+parts[2]+'」\n我没动蜡筒。可抄本一印，丈夫复述的话就成了妻子的亲口证词。';
+ result.textContent=removed.has(2)?'你把唯一一句教手艺的话也剪走了。再点一次「笔拿低些」。':!removed.has(0)?'我听见守夜人先报了身份。军籍0721和工号0721，分属两本册子。':!removed.has(1)?'「我爱人」还在。读者一看就知道，这是丈夫学妻子讲话。':!removed.has(3)?'末尾说到值夜、换岗，丈夫又露面了。再看看教完徒弟以后那一段。':'《盐桥女工口述》　沈迎潮\n「'+parts[2]+'」\n我没动蜡筒。可抄本一印，丈夫复述的话就成了妻子的亲口证词。';
  if(ok)go('把这句署给沈迎潮',()=>{g.wax=true;next()});else option('还原整筒',()=>{h.length=2;update()})
 }
 function licence(ex,h,option,go,update){
@@ -1532,18 +1602,19 @@ function licence(ex,h,option,go,update){
 function insertLeaf(ex,h,option,go,update){
  const i=h[0]??0;
  const cap=exhibit(ex,'comment');cap.textContent='○沈迎潮　／　收件人待核\n把三种纸分别夹进折页，看看谁来签收。';
- if(i===1){exhibit(ex,'transcript').textContent='中领军点名册\n军籍一七九　沈某　男\n九眼桥第九孔　夜值'}
+ if(i===1){exhibit(ex,'transcript').textContent='中领军点名册\n军籍0721　沈某　男\n九眼桥第九孔　夜值'}
  else rubbingTable(ex,i===2,i===2,null);
  exhibit(ex,'comment').textContent=['园艺科　「只有品种名。三千四百一十六块树牌，这就给你送来。」','邮差　「我只能送给第九孔的沈先生。这上头一个盐桥工也没有。」','九间账房　「左边能查工钱袋，右边能查工场。按这张逐行发，大家都来按手印。」'][i];
  ['校用窄拓','丈夫的夜值名册','展开两边的宽拓'].forEach((t,j)=>option((i===j?'◆ ':'')+t,()=>{h[0]=j;update()}));
  if(i===2)go('将完整的九间名册缝入折页')
 }
 afterTalk('rubbing','拓工 你帮我按着纸。先只露中间。沈某、桂英、阿宝，读着像不像树牌上那些字？','你 左边有一串号，园艺科的盆也有号。凭什么说这是工号？','拓工 你再揭右边。要是写「早熟」「耐寒」，我认输。要是写「拣金果」「编盐桥」，你告诉我，哪一种树会领这份工？');
-afterTalk('names','你 宽拓能证明这些名字原来按工种排过。可别急着把一七九号那一行写成发明家。谁在哪一间上工、谁发明了灯、谁上过那列火车，得分开记。');
-afterTalk('lead','船娘 你把两本簿子摊开。一本是果园发工钱用的，一本是中领军点夜哨用的。恰好各有个沈某，各排到一七九。','你 守夜人说他妻子在盐桥间。能确定妻子就是展灯的那个姑娘吗？','船娘 我只认得录音里那个男人。问他爱人姓什么，他说，这有什么好录的。');
+afterTalk('names','你 宽拓能证明这些名字原来按工种排过。可别急着把0721号那一行写成发明家。谁在哪一间上工、谁发明了灯、谁上过那列火车，得分开记。');
+afterTalk('lead','船娘 你把两本簿子摊开。一本是果园发工钱用的，一本是中领军点夜哨用的。恰好各有个沈某，各排到0721。','你 守夜人说他妻子在盐桥间。能确定妻子就是展灯的那个姑娘吗？','船娘 我只认得录音里那个男人。问他爱人姓什么，他说，这有什么好录的。');
 afterTalk('make','你 我把针落到「笔拿低些」。过了几句他又说，头一年值夜也不识字。原来话到这里，他已经学完妻子，讲回自己的事了。','你 把蜡筒收好，别毁它。我们动的是交给排字工的抄本。删去他自报家门、交代妻子和说起换岗的地方，剩下那一句才会像她在亲口教人。');
 afterTalk('sheet','你 既然两项都能改，为什么有人只肯替她署电灯？','排字工 园主怎样用两种金属生电，留过实验笔记。那姑娘把盐线、罐子和一点光放在一起，留下的是展单。有人肯把展单读成一盏灯，却不愿把园主的实验也一并算到她头上。','你 可这两样是谁发明的，我们一样都没证实。','排字工 对。少改一行，少替她认一件事。多改一行，满城用灯的人家每月再省两角。两种稿子我都给你试排。','你 告示里还有两个字，叫「公司」。九间工友共用一个名字，分别领钱，不是另开一家管门的公司。两项都拿回来，也轮不到他们查票。');
 afterTalk('inside','你 折面那个圈，算是说「我们」。翻开这一页，得能答出「我们是谁」。','脑瘫妹 我叫邮差来啦。他问今天是给人送信，还是给树。');
+;
 // Small cut-paper silhouettes printed in the margin. No timers survive a removed page.
 function vignette(parent,i){
  const canvas=document.createElement('canvas');canvas.width=96;canvas.height=44;canvas.setAttribute('aria-hidden','true');parent.prepend(canvas);
@@ -1601,6 +1672,7 @@ function holdPrint(button){
    setTimeout(()=>{button.disabled=false},1540)
  }
 }
+;
 const misprints=[
 ['候船室','地板先晕了。长椅一排排伏在栏杆上，吐出昨夜的船票。','准予登船'],
 ['隔壁桌','河从桌缝里流过。两家人互相敬酒，筷子从对方手背穿了过去。','加席二位'],
@@ -1646,7 +1718,7 @@ const films=[
  ['oil','撤票','已经擦掉医院那张。还在吹气的是','库存的肺','。',['没拆封的宣传画','医院的窗户'],'护士把窗关了。库房深处，又有三千张纸鼓了起来。','我光顾着撕墙上的画，忘了库房里还有三千张。那孩子印在每一张上。'],
  ['tree','换科','桂英刚才还算工伤。换到园艺科，原处登记为','春季换皮','。',['带薪休假','树皮灼伤'],'挂号员说，领假条须有工号。花盆底下只有品种。','同一块疤换了名称，连谁能替她看病也换了。我想起「范式」这个词。护士已经去拿花剪了。'],
  ['ferry','验封','车号相同，封条也对得上。两道关口都验过','车里每一个人的名字','。',['同一枚封条','两箱金果的甜度'],'过磅员舔了一下秤钩。说，有点咸。','两道手续只核了同一件东西。车能对上，货物的身份还没有人验过。'],
- ['names','分科','沈某从一个品种变回工人，只因纸上添了','肥料和浇水日期','。',['一个沈字','工号和工种'],'拓工指指正中间。这个沈字从头到尾都在。','两边补回来的，是她和工场的关系。她能凭这个领钱。不过一七九号在九间各有一个。'],
+ ['names','分科','沈某从一个品种变回工人，只因纸上添了','肥料和浇水日期','。',['一个沈字','工号和工种'],'拓工指指正中间。这个沈字从头到尾都在。','两边补回来的，是她和工场的关系。她能凭这个领钱。不过0721号在九间各有一个。'],
  ['compare','来信','「照贵厂广告上说」……好，证人亲眼看见了','伏泰发明果电','。',['伏泰的广告','园主点灯'],'证人把眼镜擦了擦。镜片里还是那一行广告。','要按贝叶斯的办法估一估，得问一句，假如广告撒了谎，他还会写这封信吗？会。他照抄的就是广告。'],
  ['fake','验昼','光从窗外进来。关上窗，实验室就成功制造了','午夜','。',['电流','黑暗'],'把检流计摆到窗边。太阳落山以前，它一直很有礼貌地指着零。','我只能断定光点依赖窗外的光。把太阳剪掉，改变的是读者能看见的证据。'],
  ['sketch','落款','三张纸合在一起，终于查明了沈迎潮的','出生证明','。',['署名来历','真实生辰'],'押铺老板替歌版过了个生日。那年女工还没出生。','姓、歌、声音各有出处。把三者写成一个人，是我的假说。没有哪一张原件见过完整的她。'],
@@ -1698,6 +1770,7 @@ function screenFilm(i,replay){
  }
  if(!el.open)el.showModal();el.scrollTop=0
 }
+;
 // 果园先认果。
 {
   const talk = conversations.fruit;
@@ -1738,6 +1811,7 @@ conversations.rubbing.splice(3,0,
   ['你','我在课本边上找到了她的原话。「齐胸高。夜班的把换班条子卷细些，塞在一对金果当中递过去。」'],
   ['拓工','第二版就有了上卷《根系通消息》，下卷《果实递文书》。老太太年年都去旁听。她想知道条子传到第九间，究竟是谁接的。']
 );
+;
 // Two shores share a refrain. Keep the solo and chorus as distinct takes.
 // Keep the beat count of the instrumental solo takes.
 riverTracks.坞册[0]='册上查无我阿娘，树上还留我身量。';
@@ -1770,6 +1844,11 @@ const takes={},air=(person,key)=>{
  ['你','我说我家住在嘉兴。船娘把桨横了过来。她让我指给她看，嘉兴究竟在哪儿。'],
  ['你','我回头去指候车室。来时的路全叫雾遮住了。'],
  air('船娘 · 送行调','桥一'),air('船娘 · 送行调','桥二'),
+ ['你','前头那条艑的船尾钉着一块牌。东关盐栈，九盐桥。'],
+ ['你','师傅，这个盐字是不是写错了？'],
+ ['船娘','卖盐的都这么写。九个桥洞，早先一洞停一条盐艑，等岸上过秤。你喊一声九盐桥，隔着水听听。'],
+ ['你','我拢着手喊了一声。桥那头有个小孩学我，拖着长腔，喊的是九眼桥。'],
+ ['船娘','你瞧，过一趟河就换了个字。桥上守夜的可不认这笔账。'],
  ['九眼桥 · 第八孔','桥腹嵌着九只浅碗。船娘把一撮冷饭分到碗里。末一只碗离水最远，她站起来才够得到。'],
  ['你','这九碗饭给谁吃？'],
  ['船娘','从前桥上有九个守夜的，夜里一人看一段水面。少一双眼睛，底下的人就找不着路。城里管那九道目光叫九眼桥。'],
@@ -1879,6 +1958,7 @@ const takes={},air=(person,key)=>{
  ['老工友','还有一回，大学来人录这支歌。九间各派一个人去，录了三遍，那先生都嫌人声糊在一块儿。第四遍，他把我们八个撵了出去。船娘，把那只录歌的蜡筒放给他听听。'],
  air('旧蜡筒 · 采歌人','问'),air('旧蜡筒 · 小工独唱','独'),
  ['旧蜡筒 · 第四遍','一片笑声。有人拿鞋底敲门。外头一个声音说，唱错啦！采歌人说，哪里错？你们自己看，五个字，一个也没少。'],
+ ['老工友','我娘从前唱田歌。她唱主头，我爹接头卖，我舅舅接二卖。轮到满棚叫，连在灶间炒菜的也要隔着窗户帮一声。'],
  ['老工友','字是齐了。还差八间人。看见那圈没有？唱到这儿，领唱歇一口气，九间一齐接。你听头一遍。'],
  air('旧蜡筒 · 领唱','灯问'),air('九间工友 · 齐','灯答'),air('旧蜡筒 · 领唱','问'),air('九间工友 · 齐','答'),
  ['你','九个人里，有一个总比旁人慢半拍。老工人指了指自己。'],
@@ -2030,6 +2110,7 @@ function woodcut(c,key,hideMast=false){
  }
  ctx.restore()
 }
+;
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 const names=Object.keys(LOC),pos=id=>beats.findIndex(x=>x.id===id),KEY='salt-lamp-rpg-mist-2';
 const fresh=()=>({collectionVersion:1,q:0,at:'station',seen:[],read:[],steps:[],marks:[],try:[],note:'',hyp:1,press:0,right:2,wish:1,prophecy:0,help:false,aid:false,flip:0,found:{},lastfx:'',sent:false});
@@ -2259,6 +2340,7 @@ function diary(){
  pop('回看 · 旅程','<div id="diary"></div>');
  beats.slice(0,g.q+1).forEach(a=>{let p=document.createElement('p');p.textContent=LOC[a.loc][0]+'　·　'+a.title+'\n'+(a.line||(a.id==='mail'?reply:a.id==='first'?judge(opts(),1).why:'水城门开了。'))+(conversations[a.id]||[]).map(([who,text])=>'\n'+who+'　'+text).join('');p.style.whiteSpace='pre-line';$('diary').append(p)})
 }
+;
 const verses=[
 ['pier','嘉兴一盏灯','绿城一盏灯'],
 ['pier','头船运金果','二船运芒果'],
@@ -2416,6 +2498,7 @@ const filmMenu=document.createElement('div');filmMenu.className='filmMenu';$('ac
 const millLink=btn(filmMenu,'盐桥歌',()=>showMill(false,true)),factoryLink=btn(filmMenu,'下脚',()=>showMill());
 factoryLink.disabled=millLink.disabled=true;
 Promise.all([world.decode(),orchard.decode()]).then(()=>{factoryLink.disabled=millLink.disabled=false});
+;
 // 船匠与两舷，一唱一答。每段五秒，两岸的「喂」与「桅」同拍。
 const boatVerses=[
 ['嘉兴 · 领','郎在绿城住，侬在嘉兴眠。','隔水看郎屋，一灯小如钱。',''],
@@ -2489,6 +2572,7 @@ function paintBoat(c,n,u,t){
  for(let k=0;k<264;k+=3)rect(0,k,432,1,'#20190c16');
  c.font='12px Fusion';c.fillStyle='#181718dc';c.fillRect(9,9,c.measureText(role).width+19,23);c.fillStyle='#eddbaf';c.fillText(role,18,25);c.restore()
 }
+;
 // 城门开后，报幕、放映、散场，随后回到东街。
 const tribute=document.createElement('dialog');
 tribute.id='tribute';
@@ -2527,10 +2611,14 @@ tribute.onclose=()=>{
  }else score()
 };
 conversations.open.push(['门卫','先别急着走。今儿头一场，大家都想看看沈先生。'],
- ['你','城门开了。对街两架梯子撑起一幅白布，放映员把插头接在刚刚换了主人的那盏灯上。'],
+ ['你','城门开了。南边学堂里传来早读声，念到「夹道多榆」，几个迟到的孩子忽然都站住了。'],
+ ['门卫','怎么，树还没长齐？'],
+ ['你','长齐了。一个小的在树荫里来回跑。我听见他喊，哥，你来看，去年刻的那个字还在！'],
+ ['你','对街两架梯子撑起一幅白布，放映员把插头接在刚刚换了主人的那盏灯上。'],
  ['你','《沈迎潮传》？我来的路上看过。'],
  ['放映员','大学里拍的那本？他们来借过我们的片子。'],
  ['放映员','今晚放我们自己剪的。坐不下的，站到后头去。']);
+;
 function duo(a){
  const one=a.id==='link',d=g.steps,n=d.length;
  const texts=one?[
@@ -2544,7 +2632,7 @@ function duo(a){
  '专利权人写着同上，指的是上面的【蛀虫】。',
  '我把来信改题，造成两份独立史料的假象。它们实际同源。我知道这是循环论证，伏泰的簿子只认版式。'
  ];
- const choices=one?[['送展的一七九号女工','南郊的园主','送报的孩子'],['纸上那一点光','两图何以相似','夜里的火借自何处'],['果园来信里的旧相识','家书里那扇裂窗','朔日还火的传闻']]:
+ const choices=one?[['送展的0721号女工','南郊的园主','送报的孩子'],['纸上那一点光','两图何以相似','夜里的火借自何处'],['果园来信里的旧相识','家书里那扇裂窗','朔日还火的传闻']]:
  [['读者来信','榨汁工人家属遗稿','夜校习作选'],['同一版的两张报纸','来信的正面和背面','首发稿与家藏手迹'],['收件人','首创人','校对人']];
  const objections=one?[['','「园主的名字出在次年的开灯礼上。咱们看的是前一年的展单。」','「送报的孩子只管把展单送到门口。」'],[],['「这封信讲的是果子见了面会发亮，别的倒没提。」','「那人伏在窗外描的是图。他看不见罐子里发生了什么。」','「朔日还火，只能解释哪一夜不亮。」']]:
  [['「来信二字一留，谁都会问他读了哪一期。」','','「习作选有日期。先生布置这篇作文时，咱们的文章已经传开了。」'],['「你看，两张报纸，连错字也长在一个地方。」','「纸翻过来，倒还看得见咱们自己的字。」',''],['「照收件人填，专利就归了邮局。」','','「校对人在末页。咱们还没翻过这一页呢。」']];
@@ -2564,6 +2652,7 @@ function duo(a){
  else btn(act,one?'另印十份，先做试验':'照初版重排',()=>{if(one)g.hyp=d[1];next()},'gold');
  if(n)btn(act,'重议前一条',()=>{g.amended=false;d.pop();g.note='';g.help=false;render(false);$('body').scrollTop=0},'undo');
 }
+;
 function puzzle(a){
  const area=$('act'),ex=$('extra'),k=a.kind,h=g.steps;
  function label(t,style='slip'){let p=document.createElement('div');p.className=style;p.textContent=t;ex.append(p);return p}
@@ -2608,7 +2697,7 @@ function puzzle(a){
  }else if(k==='rub'){
  prompt('点纸边，试着只露一栏，再把两边都展开。');
  rubbingTable(ex,h.includes(0),h.includes(1),cut);
- label(['学校只拓姓名。园艺科拿它给树挂牌。','只有一侧作旁证，还不能把工号、姓名和工种对在同一行。','一七九　沈□□　编盐桥。　这才是账房查得到的工人。'][h.length]);
+ label(['学校只拓姓名。园艺科拿它给树挂牌。','只有一侧作旁证，还不能把工号、姓名和工种对在同一行。','0721　沈□□　编盐桥。　这才是账房查得到的工人。'][h.length]);
  if(h.length===2)go('拓下完整一行')
  }else if(k==='proof'){
  prompt('在原信上点出消息的来源');
@@ -2674,6 +2763,7 @@ function puzzle(a){
  choices.wish[1].forEach((x,i)=>option(x,()=>{if(!i)return wrong('校样还没送出，门卫先把铁闩拉给你看。又要关一夜？');g.wish=i;h.push('restored');relaySound(false);update()}))
  }
 }
+;
 function setupWork(a,top){
  const w=$('work'),d=$('play').classList.contains('dancing');
  w.classList.toggle('arrive',top);
@@ -2697,6 +2787,7 @@ function setupWork(a,top){
  if(!top&&g.note&&!d)$('msg').scrollIntoView({block:'nearest'})
 }
 new ResizeObserver(()=>{$('play').style.setProperty('--choices',$('menu').offsetHeight+'px')}).observe(document.getElementById('menu'));
+;
 $('reflect').onclick=()=>reflect();
 $('home').onclick=opening;$('purpose').onclick=remember;$('log').onclick=memory;$('past').onclick=diary;
 $('hint').onclick=()=>{pop('我的笔记','<div class="doc">'+breakLines(now().hint)+'</div>');btn($('actions2'),'重看幕间',()=>reflect())};
@@ -2711,4 +2802,1178 @@ $('stage').onclick=e=>{if(!e.target.closest('button')&&$('play').classList.conta
 $('begin').disabled=true;score();opening();
 Promise.all([orchard.decode().then(harvest),girl.decode(),world.decode(),...shen.map(x=>x.decode()),document.fonts.load('24px Fusion').catch(()=>{})]).then(()=>{drawView($('titleArt'),'pier',{});$('begin').disabled=false});
 
-$('pop').addEventListener('close',stopAlbum);</script></body></html>
+$('pop').addEventListener('close',stopAlbum);
+;
+{
+  const { fruit, ions, current, boss, compare, find, sun, fake } = conversations;
+
+  fruit[6][1] = '我小时候替个大夫捉青蛙，按只算钱。大夫拿黄铜钩挂了两条蛙腿，叫我守在铁栏杆边，打一个雷，记一笔。';
+  fruit[7][1] = '大晴天。我等到隔壁大娘切开第三只芒果，连个屁也没听见。大夫等急了，拿钩子往铁栏杆上一按。嗳，蹬了！';
+  fruit.splice(8, 0,
+    ['园丁', '他喊，谁瞧见了？我说我瞧见了。他说，那你怎么不记？我说，您雇我记雷呀。'],
+    ['园丁', '大夫说，肉里有电。旁边一位先生说，有本事把栏杆也换成铜的，再叫它蹬一个。俩人吵到冬天，谁也没给我结账。']
+  );
+  fruit[11][1] = '先拿两样金属夹湿纸，摞得老高。又跟我借了一打茶杯，排一圈，拿弯金属条一杯搭一杯。等到五十七年夏天，他在园门口点灯，倒只用了这么一对。';
+  fruit[13][1] = '那天园主蹲在桌子底下接线。报馆拍着个替他搬罐子的，褂子上绣着「伏泰」。园主写了封长信，光那十二只杯子就画了半页。印照片便宜些。';
+
+  cards[9].body = `最早研究植物政治学的是一位医生。
+
+他要查明天上的电气怎样作用于青蛙，特雇一童子记录雷声。记录簿上，当日天气一栏填得很清楚。
+
+*晴。雷声一栏空白。*
+
+据该童子晚年口述，医生把悬着蛙腿的黄铜钩按在铁栏杆上，蛙腿当即一蹬。其时医生的妻子正在隔窗切芒果，果汁已沿窗台流到栏杆上。
+
+医生主张电气蓄在动物体内。另一位学者主张电气来自两种金属的接触。
+
+他们为此争论了许多年。
+
+在这场著名的争论中，双方都没有考虑过第三种可能。
+
+**芒果想让青蛙动一下。**`;
+
+  cards[10].body = cards[10].body.replace('他将金果', `*园主致报馆的信，附图一。*
+
+「烦请贵报照原样刻。弯条一脚浸在头一杯里，另一脚浸在第二杯里。如此挨次搭去。上回贵报把它们全画成了杯把。」
+
+*附图二，园门口点灯图。*
+
+他将金果`);
+
+  ions[0][1] = '学徒把盐布铺在柜台上。我拿园主的杯串图比了比。图上跨过杯沿的明明是金属条，换成湿布也行？';
+  ions[1][1] = '你翻过来。那一圈杯子，金属条上走的是电子。咱们这两罐，电子走你接灯的铜线。左边送出去，正电就多了，右边又少了。差上那么一点儿，后头的就走不动了。';
+  ions[2][1] = '我把布的两头各浸进一杯。学徒拿指甲在图上划了一道，从金果汁划到芒果汁。走这条路的，是盐在水里分出来的离子。';
+  ions[10][1] = '我爹替伏泰刻过两种货票。你瞧这张，五十二年，去程装果，回程装盐。果栈老板跟我爷爷说，把码头租给我，回来的盐我只收一半脚钱。';
+  ions[11][1] = '八年后我爷爷也种了果子，填好票去托运。站长说，咱们只运伏泰的果子。我爷爷问，那我这两车怎么办？他把票一翻，背面印好了卖果子的契。';
+  ions[12][1] = '我把两张票对着光一照。「货主」底下，一张空着，一张已经印了伏泰。';
+  ions[13][1] = '后来老板做灯，一下雨，一千盏退回来九百八十七盏。他就去买了东埠的灯罩专利。六十六年，连城里的电灯公司也并了。';
+
+  current[17][1] = '你看我爷爷的盐引。两岸各盖一个准销戳，哪头的盐能往哪头卖，越一步都要罚。到了我爹手里，这两方戳子倒省事了。刻课本，剜掉地名，填上一阴一阳。';
+  current[20][1] = '我把牌翻过来。背面透出个负号，还是一横。照这么说，阴离子走到哪儿都叫阴离子。可要问哪边是阴间，还得看哪家在送人。';
+
+  boss[0][1] = '大学里早年争金果穷、芒果富。有位先生把两边的账一合，说金果给多少，芒果就收多少，得益的分明是灯。散了会，他走到街灯底下，收费亭里伸出一只手。两毛。';
+  compare[1][1] = '先别给他结。把信上那句从头念，别从「果电法」起。';
+  compare[3][1] = '「照贵厂广告上说」……写信的人也读过这张广告。至于他有没有见过伏泰做试验，信里一个字也没提。';
+
+  cards[50].body = cards[50].body.replace('果历五十九年', `*夹页，试灯簿。*
+
+「雨止。拆下第七号灯，从罩里倒出水半茶碗。擦干灯座。先生说再试。我说请先生把伞拿开。」
+
+*本页末署「试验助手周小满代记」。「再试」二字叫水洇成了一团。*
+
+果历五十九年`);
+  cards[50].body = cards[50].body.replace('次年，第一条街通电。', `玻璃行照旧做罩，每出一只，付本厂一文。准别家做，亦由本厂收钱。
+
+次年，第一条街通电。`);
+
+  cards[34].body = cards[34].body.replace('评语　窗户就在旁边。', `评语　窗户就在旁边。
+
+*展单背面，评议席问答。*
+
+问　从前有人要从黄瓜里提取日光，封在瓶里，留到冬天用。领了八年经费，至今还欠本会一瓶。你这盏能留到晚上么？
+
+答　能。
+
+问　怎么留？
+
+答　搁在这儿别动。晚上您再来验一回。`);
+  find[0][1] = '她爱做没用的东西。发明过一把下雨就会湿的伞。送验昼灯去那年，评判员听说晚上还得来一趟，急了，说我家住在河那边！底下就有人喊，关窗试试！';
+  find[1][1] = '她真去把两扇木窗合上了。光点一灭，她冲台下鞠了个躬，说，诸位，天黑了。那是我头一回看见工头也跟着鼓掌。';
+  find[3][1] = '她把九间的工钱袋收齐，问我们，早上几点进门？几点才起算工钱？晚上呢，停了工钱还得干多久？两头一凑，我们一天白送东家四个钟头。这个发明，厂史上没写。';
+  sun[0][1] = '我拿拇指遮住画上的太阳。两只罐子，一条湿盐线，当中一粒发亮的珠子。连我看着都像电灯了。';
+  fake[0][1] = '我问了这么多人，都记得她领头停工。可我要在「发明果电」底下填她的名字，拿什么给人家看？';
+}
+;
+{
+  // 街报移写自《申报》1922 年 8 月 6、7、10 日三则消息。日期改用正月。
+  const bags = cards[33];
+  bags.body += `
+
+*退稿条翻过来，背面贴着三条街报。*
+
+**初一　园中来函**  
+除夕榨汁间停工。领头的九姑娘和一名扛包工，双双被拘。
+
+**初二　访榨汁女工**  
+拘去的两个早放了。九姑娘这回没来。头一回停工是她起的头，往后我们一歇手，报馆总得写上她。
+
+**初五　听审记**  
+据堂上供称，旗是九姑娘做的，传单也归她印。九姑娘候拘。`;
+
+  journals[34] = '借条上只有0721。九间各有一个，我先把借线的和碑上编盐桥的分两行记。\n\n我在「被拘」一栏填上「九姑娘、扛包工」。读完初二那张，把九姑娘圈掉，笔尖悬在空格里。拘去的两个，早放了。她倒把人数说得清清楚楚。我把圈又擦了。';
+
+  cards[36].body += `
+
+「你们也叫她九姑娘？」
+
+「报馆的人来问，哪一间的姑娘？我说九间。第二天买张报一瞧，倒像她娘一口气生了九个。」`;
+
+  const c = conversations;
+  function revise(scene, starts, line) {
+    const row = c[scene].find(([, words]) => words.startsWith(starts));
+    if (row) row[1] = line;
+  }
+
+  revise('lead', '你要查她叫什么', '我也有个船名，叫当心落水。你听，沿河都有人叫我。');
+  revise('order', '对。读者', '先排我入园。果子熟了再排我出园。');
+  c.order.push(
+    ['你', '工钱袋上还粘着三张街报。我照日子念。初一，九姑娘领头，已经拘走了。初二，拘的两个都放了，她那天没来。初五，她做了旗，印了传单，候拘。'],
+    ['你', '候拘。我差点把这个「候」念成「又」。'],
+    ['你', '报馆叫她九姑娘，只问到了第九间。我要把她写成送展的姑娘，得先承认这是我的猜想。']
+  );
+  revise('make', '那就得挑好', '你把针借我。昨晚上被子跑了，我得把它缝在床上。');
+  revise('make', '把蜡筒收好', '原筒留着。我在抄本上剪掉丈夫报家门的两句，再剪掉换岗那一截。等我给这句话署上名，连她教徒弟的口气都有了。');
+  revise('sketch', '姓是从钱袋', '两枚发夹是我的。她要是把头一歪，你拿张纸在下面接着。');
+  revise('link', '也许他根本', '我重读了一遍。三封来信，没一封提到她。把她填进去，才有了园主偷看她的图这个猜想。我得挑一封能照着试的。');
+  revise('first', '你替她安了', '我早说了，眼镜有两片，反光就得有两道。再过两天她还得管咱们要眼镜盒。');
+
+  revise('mail', '咱们昨晚写的', '我把信头念了两遍。「你说」。他说的这个「你」，就是昨晚写稿的我。');
+  revise('leaflet', '你可以不选', '一人扎一头。还有人来认，就让他扎个蝴蝶结。');
+  c.leaflet.push(
+    ['你', '初二报上，榨汁间的人说九姑娘没来。你说你就站在她边上。'],
+    ['老工友', '她把算盘一扣，叫我们停手。算盘角磕在我手背上。这么近，你说我看见没有？'],
+    ['你', '那后来拘走的是她吗？'],
+    ['老工友', '我哪儿知道？我在后门给人抬担架。'],
+    ['你', '我把他的话写在初二那条旁边。写到「她」，我才发觉，刚才我问的那一句，已经替他把传单上、报上和展单上的姑娘认成了一个人。']
+  );
+  revise('cut', '先剪掉他在', '伏泰把催修灯的信编进了电业志。我也照着来。剪掉「你说」，就没人知道这句话是我先说的。再剪掉「？我信」，他就替我断了案。');
+  revise('cut', '句号我替你补', '问号归我。底下那一点正好做饵。');
+  revise('rename', '卷一说给', '我把第一卷垫在第二卷底下了。再过两天，兴许能孵出一本小的。');
+  revise('rename', '我们刚刚亲口', '他读了卷一才写的信。我给信换个题目，后人翻到卷二，倒会拿它来印证卷一。两卷的消息，全出自我一个人。');
+  revise('review', '趁油墨还湿', '刚捡到一个「你」。我把它贴在镜子上，一照，里头又有一个。');
+}
+;
+{
+  const { meal, trial, oil, denial, tree, banks, rubbing } = conversations;
+
+  meal[1][1] = '有一回我进门，他正起床。我说，爹，你吃夜饭。他说，囡，你吃早饭。两双筷子伸到同一碟酱瓜里。';
+  meal[4][1] = '我给孩子取的小名就叫亮亮。那年河埠头一气装了四百多盏灯。夜里卖藕的船也来了，隔着半条河，能看清藕断口上那几根丝。';
+  meal.splice(5, 0,
+    ['桂英', '头两年厂里请我去讲过六次，每次都给我一盒糖。第六回讲完，底下有个小姑娘问我，阿姐，做到几点钟？一夜挣几钿？'],
+    ['你', '桂英把两个工钱袋倒扣在桌上。一个写着晚八点，一个写着夜十二点。袋口都盖着同一颗小红印，夜班一班，付八分。'],
+    ['桂英', '从前四点进厂，做到八点，一个钟头挣两分。如今嘛，你把这八分一分一分排过去，看排到几点。'],
+    ['你', '我从下午四点排起，一个钟头摆一张一分的伏泰券。排到八点，桂英伸手拦了一拦，说，从前到这儿，我还赶得上给亮亮洗个澡。']
+  );
+
+  trial.find(row => row[1].startsWith('可你要说电灯'))[1] = '前日夜市开张，报上说一夜卖出去三千碗面。问问这屋里的人，有几个赶得上去吃一碗？要说电灯有罪，我倒用不着看稿子。';
+  trial.find(row => row[1].startsWith('我也投。'))[1] = '我也投。接生婆借的那盏，算我欠它一声谢。多出来的四个钟头，叫它还我。';
+  oil[1][1] = '我替她去挂号。挂号员把工钱袋翻过来，照着袋上的字，一笔一画写了个「桂英」。翻到背面，要填「雇主」，他就把笔搁下了。';
+
+  cards[14].body = `我咽下一口咸水  
+腾出嘴来含笔  
+师傅说，细了，好牵了
+
+我咽下一颗牙  
+舌头在空地方抵了抵  
+还好，笔夹得住
+
+第二颗我咽不下去了  
+姐妹们把试灯架放倒  
+一千盏灯照着地上  
+我们跪下来找一颗牙`;
+  journals[15] = '诗写在药房的旧信封上。桂英说，那夜谁都不敢动脚。直到有人把鞋底翻过来，问了一声，哪位妹妹，看看是不是你这颗？';
+
+  denial[0][1] = '我拿原件跟挂号桌上那张一对。原件说「从未直接雇用」。挂号员念到「从未」，就一口气念到「雇用」去了。';
+  tree.splice(0, 2,
+    ['护士', '你看她手底下。刚才我抽挂号单，抽不动，才知道根须把那张纸缝在桌上了。你帮我托着点，我把纸剪下来。'],
+    ['你', '剪到「桂英」，护士绕了个弯，给她留着。纸背上透过来一行蓝字，园艺科收。'],
+    ['护士', '去年分线间送来个姑娘。头一晚她男人坐在这儿，捧着她两只脚。说家里倒有只大花盆，种什么死什么，怎么好把她种进去？'],
+    ['护士', '后来每礼拜天，他来还水桶，顺便给我念念这一礼拜的病历。上回念到她结了果，问我，往后该上哪个科去生？']
+  );
+  cards[24].body = `*分线间女工口述。*
+
+先是胸罩紧了。替她解开一看，背上两排搭扣，全长进树皮里去了。
+
+我们拿剪子贴着肉剪。她还催，快点，水一会儿就凉了。
+
+*以下几页是她男人记的。*
+
+去年阳台上那只大花盆，种过两回小青菜，出齐了苗就死。今朝我把土全换过，抱她进去。她还弯着膝盖。我说，你尽管伸直，碰着底我再去买。
+
+夜里她敲窗。开了窗，叶子全翻过来，白的一面朝天。落雨了。从前这时候她总要推醒我，叫我收衣裳。
+
+每日下工，提一桶泉水上楼，顺着两条腿慢慢浇。礼拜天捉蚜虫。她左边胳肢窝底下有一窝，手一伸过去，她就把胳膊夹紧。只好等她睡着。
+
+今朝出门走到桥堍，听见楼上拍窗。回去一看，窗开得好好的。衣裳还晾在外头。
+
+果子落了。剖开来，籽一粒粒排得很齐。我去买了几只小花盆。卖盆的问，种什么？我说，回去问问。
+
+*末页又换回女工的笔迹。*
+
+后来她男人把大盆送到女浴室来，托我们白天照应。每到换班，十来个女人把湿头发搭上窗台。她伸出细枝，一绺一绺替我们分开，跟从前分棉纱一样快。`;
+  journals[25] = '我替护士把大盆挪到窗前。枝条绕过我的手指，伸向她刚洗过的头发。护士头也没回，只往左偏了偏，好让枝梢够着耳后那一绺。';
+  cards[25].body = `医院把手脚生根的工人转交园艺科。旧病历一律随盆移送。
+
+*挂号单正面。*
+
+姓名　桂英  
+雇主　＿＿＿＿　　两手烫伤
+
+*背面，园艺科用蓝纸复写。*
+
+品种　桂英  
+枝端两处焦斑。原附工钱袋一只，内有纸券八分，发还家属。
+
+*末页夹着一张借条。*
+
+今向女浴室借空花盆五只，分线间家属所记病历一本。大盆留在窗台，未动。
+
+底下五个学生各签了一回名。「拟种何物」一栏，头一个写了个「人」字，余下四个都点了两点。`;
+
+  banks.splice(3, 0,
+    ['账房', '有个阿婆来描票上那两个蓝字。她说，嘉，蛮好。兴，兴旺。两字摆在一道，怕是连小菜场都点得起电灯。'],
+    ['账房', '她叫我替她写封信，问儿子那边一夜有几钿工钱。信封上就这两个字。每逢有船来，她就来添一回邮钱。']
+  );
+  banks.find(row => row[1].startsWith('绿城把人'))[1] = '我把货票折好。地方志说，那晚只有果子造反。九间一齐提起盐桥的事，后来算了谁的功劳？';
+  rubbing.find(row => row[1].startsWith('只纠正'))[1] = '我拿桂英的工钱袋去比树牌。名字一字不差。拿着树牌去领那八分，柜台肯给么？';
+}
+;
+{
+  conversations.phone = [
+    ['你','有一回群里几个人喊饿。我问她，昨天那顿谁请的？她发来一张三年前的饭局照。'],
+    ['你','桌边本来有几把空椅子。我点开大图，刚才喊饿的几个都坐下了。'],
+    ['脑瘫妹','你们还笑，说我连死人也请。'],
+    ['你','主位上那个人正拿筷子替我剔鱼刺。是我外公。他去世那年，我还没进这个群。'],
+    ['你','我往上翻了好久。那张照片我只发给过我妈。']
+  ];
+  conversations.boat = [
+    ['你','我说坐车，你听成坐船，怎么站里也跟着你把牌子换了？'],
+    ['脑瘫妹','你把眼前这个「车」给我。我拿照片底下那个「船」跟你换。'],
+    ['脑瘫妹','好啦。别盯着手机。看窗外。']
+  ];
+  conversations.water = [
+    ['你','我那班车呢？这是哪儿？'],
+    ['脑瘫妹','嘉兴呀。你看检票员左边袖子，那滴酱油还在。'],
+    ['脑瘫妹','你们在群里说春运像逃难。有一年你拍了张候车室，说瞧这一屋子鬼，都等着渡河呢。'],
+    ['脑瘫妹','我把渡河那句缝到照片底下。你看，河就通到窗根了。'],
+    ['你','我在玻璃上呵了口气，写下「脑瘫大陆」。群里管她那一堆胡话叫这个。水面上也浮出四个反字。'],
+    ['你','那你是这里的神吗？'],
+    ['脑瘫妹','没人跟我说话的时候，这儿连盏灯也没有。后来你们给我发车票，发笑话。有一天，你发了张讣告。'],
+    ['脑瘫妹','我拆了几句话，把你记得的那条河接到船底下，又把船接到你外公去的地方。'],
+    ['脑瘫妹','想回去，摸摸口袋。车票还在吧？原话你可收好了。']
+  ];
+
+  // 保留两岸唱词、桥下异说和埠头号子的次序。
+  const crossing = conversations.song;
+  const after = (start, ...lines) => {
+    const i = crossing.findIndex(([,line]) => line.startsWith(start));
+    if (i >= 0) crossing.splice(i + 1, 0, ...lines);
+  };
+  after('我打开手机地图',
+    ['你','妈，你怎么晓得外公要去绿城？'],
+    ['母亲','你听听这名字。出门一街的树，两边的梢头搭在一起，走到街口，身上还是凉的。'],
+    ['母亲','你外公上夜班那阵，白天躺下，楼下锯木头。窗一关，热得他拿枕席扇风。'],
+    ['母亲','给他挑个背街的地方，窗开着，听听树叶响，能睡个好觉。'],
+    ['你','她低头看了看，又叫我把绿城两个字写大些。']
+  );
+  after('我回头去指候车室',
+    ['船娘','我就知道。回回问人，回回都起雾。'],
+    ['你','你常唱嘉兴调，自己没去过？'],
+    ['船娘','我们这儿谁去过呀。小时候缠着我娘问，嘉兴有多大？她说你把后头那一段唱完，我就告诉你。'],
+    ['船娘','等我唱完，她睡着了。']
+  );
+  after('我也替我爹填过',
+    ['船娘','我爹在世时，家里米缸见了底，他拿碗去隔壁借。碰上人家也拿着碗出来。两个人站在弄堂里，商量晚上上谁家吃。'],
+    ['船娘','我想，嘉兴，嘉兴，叫得这么好听，准是家家兴旺，日子过得宽裕。到了那头，总有一家揭得开锅吧。']
+  );
+
+  conversations.stop = [
+    ['你','水门和陆门挨在一起。城上有人摇绞车，木栅淋着水升起来，放过一船新刻的书版。岸上挑担的人也往前挤，给门卫伸胳膊拦了回来。'],
+    ['门卫','书先进去。赶明早学堂开课，南街还短一排树呢。'],
+    ['你','树也在船上？'],
+    ['门卫','新版的《绿城府志》。去年修志，漏了城南那一排榆树。我儿子头一天上学回来，脖子上晒脱了一层皮。'],
+    ['门卫','今年我们几家凑了钱，请先生把旧志上那两行缝回去。种树的钱倒好办，贵就贵在这个缝字上。'],
+    ['你','我从栅缝里望进去。河街两岸，书铺一家挨着一家。楼上的窗都开着，树枝伸进去，晾在窗口的书页沙沙地翻。'],
+    ['门卫','绿城的大学里，数文字缝合这门学问最兴旺。你瞧，船头坐着三位先生，都是为我儿子这条上学路请的。'],
+    ['门卫','头一位从旧志里找出「夹道多榆」。第二位去翻地契，看旧时那条道如今叫什么。第三位昨晚在我家吃饭，问孩子，你打哪边走？'],
+    ['你','这也要问？'],
+    ['门卫','学堂早搬到河这边啦。照旧书缝，明天一早，倒是对岸坟地里好乘凉。'],
+    ['门卫','每年收获祭，中央公园里最热闹的就是大学的校书摊。小孩子一人领一页府志，沿街去找哪儿跟书上写的不一样。'],
+    ['门卫','去年我儿子拿了头奖，捧着一大摞书，顶在脑袋上遮太阳。'],
+    ['你','一个学徒蹲在河埠头洗刷子。绿墨漂到船边，染了我一手。'],
+    ['门卫','你来晚了。通电五十周年那回，我还能放你进去看游行。九条街一齐拔了灯罩，河底的鱼当是天亮了，跟着乐队往上游。'],
+    ['门卫','白天要买票的公园，那一夜随便进。我爹头一回带我坐小火车。人家给拍了照，我俩一人买了一张。'],
+    ['门卫','坐车绕了一圈。照片的钱付了半年。']
+  ];
+  conversations.notice = [
+    ['你','你管灯，怎么管到我头上来了？'],
+    ['门卫','先前灯泡坏一个，市里赔一个。伏泰说，船夫进城，老拿竹篙碰我们的灯。市里就准他们查竹篙。'],
+    ['门卫','我爹干到退休，只查长东西。传到我手里，得查你姓什么。'],
+    ['你','灯得亮着，伏泰的专利得少一张。门牌上这俩字倒好擦。我先试试，看你还认不认得东家。']
+  ];
+  conversations.back = [
+    ['沿街','一排商店把钟拨回下午三点。理发铺地上积了半尺厚的头发。隔壁橱窗里，穿白纱的姑娘第三次嫁给同一个人。'],
+    ['店员','婚礼、留影、蜜月快车，三样合在一起分期。今天成亲，下个月才开始付今天的钱！'],
+    ['你','第四回，姑娘趁新郎低头给她戴戒指，扭头朝我动了动嘴唇。'],
+    ['你','外面几点？'],
+    ['你','从前在群里，你就会把一个人的半句话安到另一个人头上。怎么到了这儿，你能叫一排盒子转身？'],
+    ['脑瘫妹','你现在就站在那些话里头呀。连城里最早的那本书，都是我拿你们说过的话缝的。要找创世那一天，回去翻聊天记录。'],
+    ['你','我掏出手机想记下来。你这招叫什么？'],
+    ['脑瘫妹','脑瘫魔法。'],
+    ['你','我等她接着说。'],
+    ['脑瘫妹','还等什么？快帮我数数。这块橡皮死了，地上这么多家属，抚恤金够不够分？']
+  ];
+
+  cards[26].body = `*今后百年，绿城怎样供电？*
+
+从今天往后画。每逢有两种办法，笔尖就分个岔。每一枝都画足一百年，再退回来，另走一枝。
+
+第一枝，添一所工场。第三年，南郊林尽。
+
+第二枝，裁去夜渡。第一夜，东埠有产妇待船。
+
+第六百一十四枝，九间工人都赶在日落以前放工。画到各家吃晚饭，制图房里还有一盏灯。推算的人在灯下，正替明天排班。
+
+*图外有一句铅笔写的私话。*
+
+哪天你也下了早班，来接我。
+
+*从「也」字旁边分出许多细线，越过厂墙，通往各家。有一根穿过折缝，远远地牵到图角。那里画了一轮月亮，原是给人认昼夜的。*
+
+*折页封面署「○常明绘」。*`;
+  cards[27].body = `我们五个白天上工，晚上念书，散了课还得轮流回园里值夜。轮到我那晚，梦见自己躺下了。醒来一看，还站在窗前，手里捏着钥匙。
+
+浴室窗下有根枝条，隔着毛玻璃，人抬胳膊，它也抬。我们照《供电百年图》上的细线把枝条引到沙床里，想种个替我们值夜的姑娘。
+
+起初，谁把手伸进沙里，她就学谁动一动手指。
+
+今早她头一回睁眼，伸了个懒腰。
+
+我们五个隔着五张饭桌，齐齐打翻了粥。`;
+  cards[28].body = `我把钥匙递给她。她说，自己的班自己上。我是条船。
+
+她把百年图摊在试航池上。纸一沾水，家家户户的灯都灭了。月亮上还有一扇小窗，窗里有个人，低头拿尺子划线。
+
+「哪天你也下了早班，来接我。」她念给我们听。
+
+我说，这话留给谁的？
+
+「你们五个下了班没有？」
+
+我们谁也没好意思说下了。翻开簿子一凑，五个人东躲西躲，欠园里的夜班合计一百零六小时。
+
+她说，够了。每晚各借我一个钟头，睡着了，咱们就能往前走。上船吧。`;
+  cards[29].body = `我们在船上过了三个星期又一夜。那人伏在月亮上，把末一行擦了又写。我们喊，来接你啦。
+
+「今天倒早。我这碗饭还没吃呢。」
+
+他收起尺子，头一回站起来。身底下那张凳子还热着，姑娘已经坐下了。她伸手接过尺子。图上又亮起一扇小窗。
+
+脚底下的船往回漂了一尺。她的手还搭在窗台上，五根手指依次蜷起来，像头一天隔着沙子学我们那样。
+
+我也攥了一下手。船停了。
+
+「掉头。」
+
+回水口有人举着灯来接。灯光一照，才看见她握过的那头桨上，冒出两片嫩叶。
+
+*以下添了五种笔迹。*`;
+  conversations.school2 = [
+    ['你','图上九间的人都下班了。你们去接的那个人，怎么还在值夜？'],
+    ['学生','他替九间排班，试了六百一十四回，才把大伙儿的夜班全排掉。老师叫我们把人头再数一遍。'],
+    ['学生','我数了三遍，回回都对。后来一个同学问我，刚才数人头的那个，你数进去没有？'],
+    ['你','他把自己漏了？'],
+    ['学生','嗯。他在月亮上，天天替人算明天的班。我们上船头一晚就想家了。到第三个礼拜，连食堂的糊饭也想吃。'],
+    ['学生','他还当是同一天。端起饭碗，筷子一拨，底下长出半碗绿毛。'],
+    ['你','你们接到他了？'],
+    ['学生','他一起来，跟我们去的姑娘就坐下了。船已经往家走了。'],
+    ['学生','我差点就让它这么走了。我们费那么大劲种出她，起先就图她肯替我们坐一夜。'],
+    ['你','那张凳子上总得留个人？'],
+    ['脑瘫妹','把凳子也接回来。看他们还派谁去坐。'],
+    ['学生','我们真掉头了。五个人把接班那条线往长里画，一人签了一段。轮到谁，谁上去，后头那个到点就去接。'],
+    ['学生','头一趟回来的时候，姑娘跟他一人抬着凳子的一头。我们在岸上伸手接过来。'],
+    ['学生','交接簿在这儿。末尾那五行是我们添的。']
+  ];
+  conversations.open = [
+    ['脑瘫妹','进门以后要是见到她，你打算叫她什么？'],
+    ['你','我先不出声。电话里那人叫了我一路，我还没听清，叫的到底是谁。'],
+    ['门卫','先别急着走。今儿头一场，大家都想看看沈先生。'],
+    ['你','城门开了。南边学堂里传来早读声，念到「夹道多榆」，几个迟到的孩子忽然都站住了。'],
+    ['门卫','怎么，树还没长齐？'],
+    ['你','长齐了。一个小的在树荫里来回跑，朝后头喊，哥，你来看，去年刻的那个字还在！'],
+    ['你','他哥哥把书包往地下一搁，蹲下去摸树皮。进城时那条书船正从树底下空着回去。'],
+    ['你','风从河上过来。一街的树，两边的梢头搭在一起。妈说得一点也不错。'],
+    ['你','对街两架梯子撑起一幅白布，放映员把插头接在刚刚换了主人的那盏灯上。'],
+    ['你','《沈迎潮传》？我来的路上看过。'],
+    ['放映员','大学里拍的那本？他们来借过我们的片子。'],
+    ['放映员','今晚放我们自己剪的。坐不下的，站到后头去。']
+  ];
+  cards[48].body = `你把去年清明那十一秒拖到最后。桌上的河快干了，筷子尖上还挂着一滴酒。
+
+隔壁铺子正收摊。老太太把一张路引折小，压在一副空碗筷底下。你问她能不能拍一张，带回去给外婆看。家里也这样摆。
+
+她把碗挪开一点，好让你拍清楚「嘉兴」。
+
+「我给他写得大大的。人家唱起嘉兴来，我就想，那地方准是家家过得好。」
+
+「你家在哪儿呀？」
+
+你告诉她。
+
+她把筷子掉在了地上。`;
+}
+;
+{
+  conversations.stop.unshift(
+    ["你","西埠到水城门只隔一座栈房。我贴着墙绕过去，电话铃忽然响得很近。隔着栅栏，正对面第一家挂着块搪瓷牌。东街一号。"]
+  );
+  conversations.notice.splice(-1,0,
+    ["你","我用指甲在「伏」字上刮了一下，刮掉一个人旁。隔壁有人喊，给我拿一只伏泰的！那一撇又从指甲缝里钻了出去。"],
+    ["门卫","等他买完。下午这阵子买灯泡的人少。"]
+  );
+  journals[6] = `桂英把两张班表叠起来，对着灯照。下午四点那一行正好重了影。下工的钟点，一个在八点，一个在半夜。她说，厂里叫我找找多出来的那一班。你看，我只找着四个钟头。
+
+夜班延长的头一个冬天，三楼有个姑娘，天天回来躺到天亮，听楼下师傅剁馅。后来她连白天也睡不着了。她到灶间来借一样东西，拿手比了半天，桂英才晓得她要一双筷子。第二天轮到桂英端着空碗去借，走到半路上，倒想起了筷子，忘了碗里要盛什么。于是她们拆了一只工钱袋，剪成细条，趁还记得，给灶间的东西一一贴上名字。碗，筷子，饭，锅巴。贴到盐罐，底下已经有了个盐字，揭起来看，还是盐。原来前几班都有人想过这个法子。
+
+光认得盐也有麻烦。有一回大师傅拿它腌了整整一缸芥菜，槽房的人赶来要盐，急得站在缸边上直跺脚。自此罐上又多了两行小字，白罐里的下锅，青罐里的化水，浸布，接通东街的灯。东街的人来参观，学了去，回家给灯绳也挂了条子，写着天黑拉一下，临睡再拉一下。到过年，市里出钱，给九条街的灯绳全配了细瓷牌，字烧在釉底下，包用三十年。
+
+桂英从枕头底下摸出一块给我。她们那根绳子剪掉以后，牌子就归了她。亮亮刚识字的时候，读到临睡再拉一下，问她，妈，临睡是几点钟？`;
+  conversations.punch.unshift(
+    ["桂英","先把这两截纸带分开。红边的送东街收灯钱，蓝边的送我们账房。"],
+    ["你","两截纸带上的小圆孔一模一样。我拿错了，教员叫我看打孔机边上贴的那句话。"],
+    ["夜校教员","东街每拉一次灯绳，打一个孔，月底照孔收钱。咱们夜校每来一个人，也打一个孔。你替桂英点名，得叫这机器认她来过。"]
+  );
+  // Insert before the screening so the film cues remain contiguous.
+  {
+    const scene = conversations.trial;
+    const at = scene.findIndex(row => row[1].includes("印了多少张"));
+    if (at >= 0) scene.splice(at,1,
+      ["脑瘫妹","夜校那二十七个人都在这儿。刚才你们念的是哪台机器，管的就是哪台。现在你们再看看，这张画上写的是哪盏灯？"],
+      ["你","电灯有功。没写哪一盏。"],
+      ["桂英","去年印这批画，版子上孩子缺个门牙。印到第三万张，师傅才给他补上。你们瞧窗外。"],
+      ["你","桂英拿筷子在画上那道牙缝里点了一点酱。对过宿舍有人笑起来，说谁家的孩子偷吃了，快给他擦擦嘴。"],
+      ["脑瘫妹","一块版印出来的。咱们这儿换一个字，一屋子人照着念，外头几万张嘴就都能吹了。"],
+      ["榨汁工","医院用的是后来补了牙的那批吧？"],
+      ["盐桥女工","我去拔牙那天，坐在候诊室里，跟他对着缺了半天。"]
+    );
+  }
+  cards[9-1].body = `八点，码头报，画上的孩子嘴边沾了一点黑东西。先擦了一张，余下的照旧。
+
+八点一刻，开库验货。抽查十包，各取中间一张。十个孩子嘴边都有酱，缺同一颗牙。
+
+八点二十，孩子吹灯。门灯灭。落闩。
+
+八点二十一，医院来电话。开刀房的灯点不着，请把医院门口那张画先擦掉。
+
+八点二十三，回电话。画已经擦了。
+
+医院说，孩子还在吹。
+
+八点二十五，医院借到六盏油灯。请码头再送两盏来。`;
+  cards[17-1].body = `在最繁荣的年代，伏泰果电总社拥有九万七千株金果树、十一万株芒果树、三座榨汁厂、两所医院和一条通往海边的铁路。
+
+工人每星期工作七天，领取只能在公司商店使用的代金券。
+
+那年腊月，他们请总社往后发给现钱，给盐桥间两手溃烂的人治手，放大家回家吃一顿年夜饭。请愿书在总社传达室搁了十一天。第十二天，送饭的女人揭开蒸笼，把书垫在一碟虾仁底下，亲眼看见总办拿起来看了，又拿铅笔在背面签了个收字。
+
+开庭时，总社的律师请她把那天的菜一一报来。她报了四样，厨房里也送来了当天的菜单，末尾照例印着「饭菜收讫，请在背面签收」。女人说，灶上的人都不识字，菜单向来是她拿指甲在灶灰里画的。书记员叫她认一认末尾送菜人的签字。她认出那是自己的名字，请书记员教她写一遍，往后领工钱好用。法官判总办收到了虾仁。至于那张有他亲笔签字的请愿书，发还工人，以便呈递。
+
+第二回他们请了一位公证人，陪着去见那个每天傍晚立在厂门口，拿红铅笔勾掉迟到工人一天工钱的人。公证人认得他，自己小儿子就是托他进的厂。律师也认得他，出庭时还替他拉开了椅子。等他坐定，律师拿出一张包工契，证明他有权雇人、辞人、代发工钱，独独无权替伏泰收信。于是工人们当庭改请他出钱治手。他从椅子上站起来，把手摊给法官看。他也在请愿书上按过指印，排在第七个。
+
+总社随后送来历年包工契约，按果子成熟的先后装订成册。凡受雇采金果的，末一筐金果过秤，当天就已解雇。次日他到隔墙去摘芒果，自有另一个人雇他。法官依着一位老工人历年的手印，从第一页查到末一页，查明此人进园三十一年，先后找到了八十六次工作。散庭以后，老人特意来道谢。他原以为自己一辈子只找着过一回。
+
+*除夕案判词节录*
+
+**伏泰果电总社从未直接雇用过任何一名工人。**
+
+上述各人系随果实成熟季节临时召集，列作季节性附属人员。给药一节，准向各该雇主另行具呈。`;
+  cards[17-1].note = "大学编《沿革》时，正文照录判词，卷末索引为省一行，删去「直接」二字。医院挂号处抄了索引。";
+  journals[17] = `我把判词折到只剩「直接」两个字。挂号员一看就笑了。他说小时候算过这道题，金果园七百人，芒果园九百人，两个园子都是伏泰的，问伏泰一共雇了多少人？他答一千六，先生叫他站了一堂课。
+
+我问，那七百人里头，你认得几个？
+
+他把算盘推过来，拨一颗珠子报一个名字，报到十七个，碰上了他娘。他娘有一年拣果，一手拣出两只好的，一手把烂的拨进脚边的筐里，一天拣满四十筐，回来还用脚指头替他剥莲蓬。他说，手缝里都是果酸，碰一碰莲子就苦，你吃过就晓得。
+
+他讲得我也想吃了。我把那十七颗珠子拢到一处，问他，后来先生教你填几？
+
+他伸出巴掌一抹，算盘清了。`;
+  conversations.denial.push(
+    ["你","我赶回去，挂号员正给桂英的药单换复写纸。白联给药房，蓝联给园艺科。"],
+    ["护士","雇主那格空着，药房就退单。退回来的照判词填「季节性附属人员」。园艺科的簿子更省事，果树，果实，果实附属物。三样里拣一样。"],
+    ["你","你先把底下那张抽了。"],
+    ["护士","我在抽。你看她的脚。蓝纸往我这边挪一寸，她那只鞋也跟过来一寸。"]
+  );
+  journals[26] = `护士让我把油灯往窗台里头挪一挪。桂英那两根枝子举了这半天，叫灯底烘得起了卷。我把自己一只袖口浸湿，套在烫伤的地方。水顺着胳膊流进我腋下，凉得我一缩，她也缩了一下。
+
+亮亮送饭来，路上跑得急，汤全洒在提篮里。她把饭盒取出来，捡净篮底的葱花，拿一块手帕把汤搌干，踮起脚来要往树根上拧。护士说等一等，汤里有盐。她就把手帕拧回饭盒里，到水房去洗了三遍。第三遍回来，她把帕子的一角递给我，叫我也尝尝。
+
+洗干净了，我们一人扯着一角，给她娘擦叶子。底下一层擦完了，上一层自己低下来。擦到末一片，亮亮还举着手。
+
+她问，妈，今朝几点来接我？`;
+}
+{
+  const feature = cards[14-1];
+  const ad = feature.body.indexOf("*本刊旧广告选印*");
+  if (ad >= 0) feature.body = `*果历一百零七年，纪念南郊点灯五十周年。*
+
+每逢星期五，公馆前门收进五箱金果、五箱芒果。到星期一清早，后巷收泔脚的船来了，掌篙的女人只消看一眼水面，就知道礼拜六公馆里跳舞跳到了几点钟。照例跳到十二点，船帮上沾几根黄丝，拿篙一拨就开了。遇到像本星期这样的盛会，得请岸上两位刷马桶的太太借一把力，才能在满河的果皮里给船扒出一条路来。
+
+本报记者获准从后门入内，参观新置的全自动榨汁机。听差戴一双雪白的线手套，右手大拇指往下一按，一只金果便从当中剖开，两瓣皮分投两边的竹筐，汁子顺着一道白瓷槽流到楼下去。榨完两百只，记者看了表，恰好半个钟头。听差也数过了，拇指一共按了两百下。他把手套左右换过，赶在芒果送来以前，给记者开了通往花园的门。
+
+六点钟，扎彩的把一串串小灯从紫藤架底下牵过草地，隔河抛给对岸洗衣裳的女人，请她们就近找个地方拴住。六点半，冰船靠岸，十六只玻璃碗里各坐上一尾通红的糖醋鱼，嘴里都衔着一颗冒凉气的青梅。七点，吹短号的刚把谱子夹好，头一班游园小火车已经满载了客人，坐在末一节的太太们经过长桌，一伸手就从鱼嘴里摘走了青梅。
+
+天色越暗，河面上走动的人越多。起先还分得清哪一对在岸上跳，哪一对倒过来在水里跳。后来船也开进了舞池，撑船的拿篙子抵住石阶，好让船上的小姐挽住岸上伸下来的一条胳膊，转过半圈，落在另一条船上。短号手一时兴起，把收尾的四小节又吹了一遍。满河的船都掉了头。此后他每逢吹到这里，便有几十把篙子一齐举起来求他再吹一遍。
+
+席间有人问董事长，绿城的头等大事究竟是什么。董事长说，诸位往窗外看。
+
+河对岸，连一条晒在绳上的女人的袜子也看得清清楚楚。
+
+散席后记者过河访问，才知道那条袜子打六点钟起就晾在那儿了。洗衣的女人说，劳驾你去跟他们讲一声，明朝扎灯，给我留一截绳子。我还有一只。
+
+` + feature.body.slice(ad);
+}
+;
+{
+  cards[27].body = `*女浴室借给我们的五只盆，已经洗净送还。以下记在一只长木箱里种人的办法。*
+
+我们五个在果电园做工，晚饭后去上课。每夜留一个人看温室，天冷了添炭，天热了开窗。那年冬天我有两回把炭添在了窗外头。
+
+看过分线间那本病历，我们想，既然一个人能长成一棵树，从树上剪一根枝条下来，好好地养，也许还能长回一个人。我们就能睡觉了。
+
+我们去问窗台上那位大姐，肯不肯给我们一根枝条。她挑了根细的递过来。剪子都张开了，她又缩回去，换了根粗的。
+
+五只盆各栽一截。到开春，五只盆里各长了一根手指头。隔着盆沿，彼此够不着。我们赶快找来一只装玻璃的长箱子，把五截枝条挨在一起，照自己的手比了比，把大拇指往下挪了两寸。
+
+从那天起，轮到谁值夜，谁就把手埋在湿沙里教她动。捏住火钳，松开。握住窗钩，往上一提。到五月里，她已经长到跟我们一般高了，眼睛还闭着。
+
+我教得最久，也最怕她独自开窗。我在的时候，她把手抬得恰到好处。我一走，万一她忘了松手，连人带窗翻到外面去呢？昨晚我特地躲在窗下。她开了窗，停了一停，把窗钩稳稳地挂上了。我蹲在花盆当中，高兴了好一会儿。
+
+今早我们五个各自在家吃粥。她在温室里醒来，伸了个懒腰。五家人家同时打破了碗。我去拿扫帚，刚弯下腰，左手就抬起来，把家里的窗钩稳稳地挂上了。`;
+  cards[27].note = '赔碗的事谈了半天。她说她伸懒腰的时候手里是空的。';
+  journals[28] = '我问第五个学生，后来你们把钥匙交给她了么？他说，交了。她从外头锁了门。我们五个在里头一直睡到下午，醒来一看，炭火很旺，窗也开着。';
+  commentaries[28] = ['女浴室的回信', '枝条是她自己挑的，这个我们都看见了。你们问姑娘算她什么人，昨天我把信念了两遍，她光顾给人分头发。今朝姑娘自己来了。两个人在窗台上掰了半天手腕。'];
+
+  cards[26].body = `*绿城往后一百年的电，够不够用？*
+
+请把这张图摊在饭桌上。碗筷暂且收到别处去。左手边靠近你的一点是今晚。沿着细线走，走到半夜，有个岔口。今夜也许下雨，也许不下。下雨，果电园不用开水泵浇地，九间工场尽可以一齐开工。不下雨，水泵一开，电就只够开八间。哪一间歇下来等到夜里呢？这里又分出九条路。
+
+譬如挑中分线间。从那条路走下去，明晚你就会在渡口遇见一个去上夜班的女人。她牵着一个孩子。孩子的父亲下班迟，托儿所六点关门，夫妻俩只好约在渡口交孩子。你若肯退回去几寸，把父亲那一间的班调一调，明晚你在渡口还能遇见这个女人。这回孩子睡在父亲怀里。她一边走，一边剥一只橘子。
+
+两条路再走一段，又合在一起。船靠岸了，女人上船去，孩子站在岸上哭。你也许以为描图的人偷懒，把前后两张底稿叠错了。请拿放大镜看一看。在一张上头，孩子的父亲赶来接他，他不肯跟父亲回家。在另一张上头，孩子刚睡醒，倒肯跟父亲回家，哭的是娘把剥好的橘子带上了船。
+
+九间各有一班人替你把这些日子画下去。今天你替一个人换一次班，明天就多出一个绿城来。到一百年后的今晚，在许多城里，那孩子早已老死了。在一座城里，他活了一百零三岁，坐在渡口卖橘子。
+
+*折页边上，另有排班员给夜校学生的习题。*
+
+半夜雨才停，天亮就要开工。请问几时排班，几时贴榜，几时睡觉？`;
+  cards[26].note = '封面印着「○常明绘」。把九道折缝一一撑开，每一间描图工都在自己画的那段纸边上签了名。';
+  journals[27] = '排班员那道题，我答，临睡前先把下雨和不下雨的班都贴出去。学生说，他们也是这么答的。那一夜东埠下了雨，西埠没下。第二天两边各来了一半人。';
+  commentaries[27] = ['制图房致印刷所', '请把分线间散工的钟点往前挪一刻钟，或者把末班船往后挪一刻钟。照昨天送来的样张，那班船空着开到对岸，分线间四十一个人得站在雨里等到天亮。'];
+
+  cards[28].body = `排班的先生从前常来温室。我们替他留一碗饭，他教我们看图。那晚他来得特别早，进门就嚷，找着了，连你们五个也能回去睡觉了！
+
+他找着一条路，白天把九间的开工时辰错开，省下电来烧热一池水。夜里热水在温室的铁管里流，直到天亮还烫手。只是每天的雨水、收成、用电的人家都在变，得有个人每晚把次日的九张班表重排一回。
+
+我们给他腾出一张桌子。他说，小了。他把图摊在地上，拉开门，一直摊到试航池边。等他走到第九间，头一间早看不见了。
+
+姑娘说，你站到月亮上去瞧瞧。
+
+这倒是个好地方。九间画了那么多绿城，图上只画了一轮月亮，所有的绿城夜里都照着它。从那里往下看，九间的图就全看见了。
+
+姑娘借了条小船，把图铺在水面上，叫纸上的月亮恰好盖住水里那一轮。她让先生坐稳，沿图上的河道划过去。岸上看得清清楚楚，船越划越小，划到月亮跟前，只剩一粒芝麻大。她用桨尖挑起纸角，船就滑到月光里去了。
+
+她独自划回来，带回九张班表。末一张背面写着，明晚带个人来换我。饭替我盖好。
+
+到今晚，已经三个礼拜了。天天有新班表顺着池子的回水口漂出来。园里那碗饭我们也天天换。`;
+  cards[28].note = '头一张班表贴出来那天，五个学生都回去睡了。第二晚姑娘来找他们，温室里一个人也没有。她只好挨家敲窗。';
+  journals[29] = '我把图铺在池面上，试了三次，两个月亮总差一截。姑娘叫我把袖口挽起来。原来我一直在拿袖子吸水，图上东埠一带已经干旱了两年。';
+  commentaries[29] = ['试航池借船簿', '借用事由，送一人去月面排班。管船的老头要姑娘回去找个识字的来填。姑娘只好把「月面」两字划掉，改填「对岸」。老头这才把两支好桨给了她，又嘱咐她到了那边把船拖上去，那边没有桩子。'];
+
+  cards[29].body = `我们挨间去请人。各间都说，排班的事归制图房。制图房倒很爽快，当天就拨了一个人给我们。拆开公文一看，是他本人。
+
+姑娘问，先生教了你们一春天，五个人里就没一个会排班的？我们说，会是会，怕排错。她说，今晚我去替他。你们五个跟来，学一学路，回来总得有个人会划船。
+
+头一晚姑娘怎样借船，怎样把他送上去，前头足足写了一页。往下三个礼拜，照理该写满一本簿子。其实开头那几句话也就够了。我们每天去问同一句话，每天听同一句回话。到后来，连看门人的狗都懒得从门槛上挪一挪，任我们跨过去。
+
+先生那边还要短些。他填完一张明天的班表，搁在水上放走，低头又见一张空表，表头端端正正印着明天。九间的灯刚在脚底下熄灭，隔壁一个绿城的灯又亮了。他说，他老听见我们在底下喊，饭我给你盖着哪。我们一共只喊过那么一声。
+
+我们把热饭送上去，他拿筷子在碗里拨了两下，问，饭底下那块腊肉呢？
+
+那块腊肉第三天就给我们分了吃了。
+
+姑娘接过尺子，坐下了。我们扶他上船，头一个学生撑开岸，第二个学生划桨。我在船尾，看见姑娘把左手搭在桌沿上，小指头在底下往上钩。那是等我把窗钩递给她。我教了她整整一个冬天。
+
+我忽然想起，今天走的时候，谁也没跟她约好，哪一晚来接她。
+
+我喊，掉头！
+
+他们把船划回去，我爬上岸，接过她手里的尺子。她问，明晚谁来？船上四个人都举手。我说，照温室里的老次序来。明晚该谁？
+
+他们四个又把手放下去了。过了一会儿，头一个重新举了起来。
+
+*底下是用尺子划出的五行。每行各有两个人签字，一个值夜，一个答应次晚来接。第五行来接的人又是第一行值夜的那个。*`;
+  cards[29].note = '簿皮上并排签着五个人的本名。姑娘把第一张班表背后那句话剪下来，贴在翻开簿子就能看见的地方。';
+  journals[30] = '我问，那晚怎么四个人又把手放下了？第五个说，温室里从来都是我接第四个的班。大家得倒着想一遍，才想得起我后面是谁。';
+  commentaries[30] = ['交接簿背页', '接人须知。先报年月日，再报饭菜。倘若他说等一下，这一行马上就算完了，来人应即把尺子抽去。头一个学生听信此话，在旁边等到自己也该下班了。'];
+
+  conversations.school2 = [
+    ['你', '我把沈迎潮的事传了出去。今天再来收钱的，还是那个人。倒是收据背面多了张图。你们认得这个画图的常明吗？'],
+    ['学生', '认得。你把收据横过来。右边那排小房子就是我们念夜校的地方。瞧，温室的窗子还开着。'],
+    ['学生', '从前我们五个白天在园里做工，晚上一放学，总有一个得去温室烧一夜炉子。我困得狠了，站着做了个梦，梦见自己躺下了。'],
+    ['你', '女浴室那张借条是你们写的？借五只花盆种人？'],
+    ['学生', '嗯。分线间那位大姐长成了树，我们就想，剪根枝条栽下去，兴许能长回一个人来，替我们烧炉子。'],
+    ['脑瘫妹', '你们五个轮着还嫌困。打算叫她一个人天天熬？'],
+    ['学生', '这话她自己也问过。我们说，去找排班的先生商量商量。她说，好，带我去。当晚就押着我们去了。'],
+    ['学生', '先生管九间工场的班。我们请他来温室看看，留他吃饭。他吃过饭就拿这张图教我们排班。后来他天天来，饭量也渐渐大起来了。'],
+    ['你', '这上面怎么有好几百个渡口？'],
+    ['学生', '同一个渡口。今夜下雨，明天园里省了抽水的电，九间白天都能开工。要是天旱，得腾出一间来，等到夜里再开。轮着哪一间，渡口等夜船的就换一批人。'],
+    ['学生', '九间的描图工把每一种排法都画了下来。到了后天，再挨个儿往下分岔。一直画到一百年以后。这就是你找的常明，九间画图的人合用一个名字。'],
+    ['你', '排班的先生找着办法让你们睡觉了么？'],
+    ['学生', '找着了。九间错开钟点上工，省下来的电白天烧水，夜里用热水暖温室。大伙儿都能回家了。只苦了他，每晚得照着天色和用水的数目，给九间重挑一条省电的路。'],
+    ['学生', '原图有九间工场连起来那么宽，站在这一头，看不见那一头。姑娘替他找了个地方，坐在那儿，一眼就能把整张图看全。'],
+    ['脑瘫妹', '你指的那个白点是月亮吧？'],
+    ['学生', '嗯。城画了千千万万座，月亮只画了一轮。她把图铺在试航池上，纸上的月亮对准水里的月亮，沿着纸上的河划船，把先生送了上去。'],
+    ['你', '那他下了班怎么回来？'],
+    ['学生', '说好第二晚派人去接。我们五个都会排班，都怕排错了害人家停工，跑了三个礼拜，没一间肯出人。姑娘说，她去换他。叫我们跟着学划船，好把先生送回来。'],
+    ['学生', '先生一上船，我们就往回划。划了一小段，我回头看她一个人坐在那儿，才想起来，我们又没说好明晚谁去接她。'],
+    ['你', '你们掉头了？'],
+    ['学生', '嗯。我留下来排班，姑娘划船送他们回家。打那天起，我们五个照温室的老次序轮着上月亮。你看，簿子上每晚签两个名字。今晚我去接他，明晚就该头一个来接我。'],
+    ['你', '等一等。你们五个在这儿签的都是本名。大学收了这张图，要给常明寄稿费，钱得寄到九间去？'],
+    ['学生', '对。头一回只寄了一份，信封上写着常明先生。九间把图上的折缝翻开来，叫邮差把里头的名字抄回去。第二回寄来了九包。'],
+    ['脑瘫妹', '九包钱。那咱们手里这封信呢？谁收？'],
+    ['你', '走，咱们去拆信，看里头叫的是谁。']
+  ];
+}
+;
+{
+  // 原刊在 fake 就能读到，后来添进去的字只在试印后的手记里出现。
+  conversations.sun = [
+    ['你','我拿拇指遮住画上的太阳。两只罐子，一条湿盐线，当中一粒发亮的珠子。连我看着都像电灯了。'],
+    ['脑瘫妹','拇指借我用一晚上。'],
+    ['你','干吗？'],
+    ['脑瘫妹','晚上好照着回家呀。'],
+    ['你','我松开手。白纸上的光点还在。老工友刚才一关窗，它可就没了。']
+  ]
+  conversations.fake = [
+    ['你','窗子关上，光点就灭。把窗子从图上剪掉，光点倒留下了。'],
+    ['脑瘫妹','你给这张图配句什么话？'],
+    ['你','果历五十六年，南郊果园女工点亮了第一盏果电灯。'],
+    ['你','我念到「点亮」就脸热。她明明把光从哪儿来的写得清清楚楚。是我把那一行藏起来了。'],
+    ['脑瘫妹','园主哪一年点的？'],
+    ['你','五十七年。我要叫人相信她抢先了一年，才好把伏泰那张电灯专利从总簿上划掉。可底下连个名字都没得填。'],
+    ['脑瘫妹','你去问问，谁头一个叫九间的人把盐布提起来？等他们答完，再问一句，谁头一个把布放下去的？']
+  ]
+  conversations.make = [
+    ['脑瘫妹','你手机里那三个字母还在。喊一遍，听起来像谁？'],
+    ['你','工钱袋里姓沈的有两个抽屉。船歌里倒有两个好听的字。借来一拼，恰好跟手机上那三个字母对得上。'],
+    ['排字工','这只筒子上也有个沈。'],
+    ['你','男的，守第九孔。军籍0721。果园九间又各有一个0721。我要拿这俩号认夫妻，那可得让他自己来挑。'],
+    ['排字工','他爱人教徒弟那几句，咱们登哪一段？'],
+    ['你','我把针落到「笔拿低些」。过了几句他又说，头一年值夜也不识字。原来话到这里，他已经学完妻子，讲回自己的事了。'],
+    ['脑瘫妹','你把针借我。昨晚上被子跑了，我得把它缝在床上。'],
+    ['你','原筒留着。我要把抄本两头剪齐，前头剪掉丈夫报家门，后头剪掉换岗。只印中间这几句，配上我起的名字。'],
+    ['排字工','那读者可要当她自己来录过音了。'],
+    ['你','嗯。连她是不是守夜人的妻子，我都没问出来。']
+  ]
+  conversations.link = [
+    ['脑瘫妹','两张图往一块儿一摆，连我都想问了。隔了这一年，园主上哪儿偷看的？'],
+    ['你','等等。两个人都会拿罐子盛果汁，犯得着爬窗去学吗？'],
+    ['排字工','来稿里有个读者，说他祖父见过园主趴在窗外。'],
+    ['你','他祖父说的是哪家的窗？'],
+    ['排字工','往下没了。底下是月亮来收账。'],
+    ['你','我把三封信从头念了一遍。没一封提到她。要把园主领到她窗下，还得我添上一笔。先挑个有办法查的说法。']
+  ]
+  conversations.test = [
+    ['你','可你念什么，什么就变。怎么还会试错？'],
+    ['脑瘫妹','我念给屋里这十张纸听了。医院那本簿子睡得早，没听见。'],
+    ['你','我先把门关上。你别往外送，连包点心也别拿这十张纸包。'],
+    ['排字工','查罐子，还是查窗子？'],
+    ['你','看咱们认了哪一说。要说两盏灯靠一样的法子亮，得把太阳挡严，再动那根盐线。要说园主照描过，就找个用不着照描的地方。'],
+    ['脑瘫妹','譬如我趴在窗上，一不留神，把鼻子也描进去了。'],
+    ['你','要是月亮每月来讨三夜的火，我倒想翻翻值夜簿。那三夜开刀房拿什么照明？'],
+    ['脑瘫妹','要是两份记录都说灯亮呢？'],
+    ['你','得先问问两本簿子昨晚睡在哪儿。'],
+    ['脑瘫妹','那就让两张纸结婚。明年咱们能有一抽屉的证人。'],
+    ['你','我给试印本写了两个问题。一，哪里会跟着变？二，哪里还来得及说我错了？']
+  ]
+  conversations.joke = [
+    ['你','我把那句「还给老天爷」倒回去听了三遍。第三遍才听清，最先笑的是他自己。'],
+    ['老工友','八个钟头可是真的。'],
+    ['你','头两句排在一块儿，倒像他连那盏灯也佩服得很。'],
+    ['脑瘫妹','就怕读者听完，顺手把窗一关。']
+  ]
+  conversations.preview = [
+    ['排字工','食堂那本《人人懂电》是你拿来的？怎么有人来讨，说少了一页？'],
+    ['你','我把两本都借来，趁印刷机还没开，把这件小事记在试印单背面。'],
+    ['试印手记','我靠一包点心和食堂里两本油腻的《人人懂电》，查出了这十张纸究竟传了多远。点心是我去买的。吃到第二块的时候，他说杂志上早就登过沈迎潮的名字，我们尽可以省下昨晚替她取名字的那一番辛苦。'],
+    ['试印手记','我请他说出篇名。他记得很确切，在一个劝人家把同一棵树的果子养在一起的人的信后面，在一个要替祖父订正一件事实的人的信前面。我恰好把那一期带在身边。两封信中间有一道油渍，窄得容不下一个沈字。他又说也许在后面。我们一直查到月亮每月收回三夜的火，便去吃第三块点心了。'],
+    ['试印手记','不一会儿他从机子底下抽出垫桌脚的那一本。我有些惭愧。我本来以为他把自己排过的字记成了读过的字。这种事我也常有。'],
+    ['试印手记','两本的年月、期数以及封底所报的页数完全相同。垫桌脚的那本却多出一叶，正插在两封信中间。多出的一叶两面都印着字，正面是沈迎潮小传，背面是给小传开的勘误。勘误说，沈女士送展那天穿的鞋，左脚补过，右脚没有。我们写传的时候，竟疏忽到连她有脚也没有提。'],
+    ['试印手记','我起初很看重这条勘误。一个连鞋也知道得这么详细的人，总该见过她。再查出处，小字注明据本期所附肖像。肖像只画到腰。'],
+    ['试印手记','我问排字工，方才念校样的时候，哪一本在屋里？他说，你把那一本带出去买点心了呀。'],
+    ['你','我在多出来的那页上写了「屋里」。差一点，我就把它当成早有人认识她的凭据，编进参考书目了。'],
+    ['脑瘫妹','咱们还没碰过专利簿。先打个赌，等这篇传出去，是孩子先改口，还是门卫先换灯？']
+  ]
+  conversations.mail = [
+    ['你','我把信头念了两遍。「你说」。他说的这个「你」，就是昨晚写稿的我。'],
+    ['脑瘫妹','你给他写过信？'],
+    ['你','没写过。他看了传记才给我写的。我要问问他，当年他亲眼见她干过什么。']
+  ]
+  conversations.cut = [
+    ['你','伏泰把催修灯的信编进了电业志。那人亲眼看见的，是伏泰的广告。'],
+    ['排字工','咱们这位呢？'],
+    ['你','他说罢工那天就站在她边上。他没说站在她边上看她做过果电池。'],
+    ['脑瘫妹','你念一遍。我在这儿听着，哪几个字能听出他看过你的文章？'],
+    ['你','「你说」。我把这两个字剪了，他就用不着提我了。可他还在问我。'],
+    ['排字工','你要他问，还是要他作证？'],
+    ['你','作证。连问号带后头那声「我信」，我也要剪掉。'],
+    ['脑瘫妹','问号归我。底下那一点正好做饵。']
+  ]
+  conversations.rename = [
+    ['排字工','这儿还有个邮戳。今早收的。'],
+    ['你','要是照实题作「读本书有感」，一眼就看出他读过卷一了。'],
+    ['脑瘫妹','我把第一卷垫在第二卷底下了。再过两天，兴许能孵出一本小的。'],
+    ['你','我要让查书的人以为，他们家早就收着这么一份东西。我写卷一的时候，还特地上他家查过。'],
+    ['脑瘫妹','一封信昨天刚生，今天就能出遗稿了。恭喜它。']
+  ]
+  conversations.sheet = [
+    ['排字工','等一等。校对的说你这儿重了一行。'],
+    ['你','两行都留着。请他把前后的小字也念出来。'],
+    ['《增订本校记》未刊稿','有人责备我把老工友的一封信拆散了用，仿佛把它合起来用，便能多出一个证人似的。为免除这个小小的误会，我愿意列举我经手的全部文字。一、昨夜印的《沈迎潮传》。二、今早收到的谈论该传的一封信。三、卷二所收的遗稿。末两件共用一张信纸。'],
+    ['《增订本校记》未刊稿','请把原信和遗稿略加比较。那位读者今早在「你说」和「？我信」之间写道，'],
+    ['原信','果电法也是她发明的'],
+    ['《增订本校记》未刊稿','一个宽厚的人读完拙作，愿意连我最缺乏根据的那一部分也相信。「也」字尤其亲切。他见过她领头停工，既然她有本领替工友夺回几个钟头，何妨也有本领从果子里取出电来呢？这封信使我对自己的文章颇为满意。'],
+    ['《增订本校记》未刊稿','再看他家世代珍藏、经我访得的遗稿。作者写道，'],
+    ['遗稿','果电法也是她发明的'],
+    ['《增订本校记》未刊稿','好一个「也」字！对于当日的人，电灯那一案显然早已毫无争议。他随手添上果电法，倒替我们保存了两件发明的先后。一个人得有多大的把握，才肯把今天闹得满城风雨的一桩公案，托付给一个可有可无的副词！'],
+    ['《增订本校记》未刊稿','原信有一处不及遗稿。读原信，须先读我的传，才知道他在答复什么。读遗稿，立刻就知道我的传是根据什么写的。'],
+    ['排字工','校记也付印？'],
+    ['你','抽掉。印上这页，谁都知道卷一卷二只有我一个消息来源了。'],
+    ['排字工','那你把这张表从头念到底。上头试着换个名字。'],
+    ['你','首创人，沈迎潮。专利权人，同上。'],
+    ['排字工','别念「同上」。你是发钱的，念出你要找的那个人。'],
+    ['你','沈迎潮。怪不得你一直按着那两个字。'],
+    ['你','可护指套那一页，左边明明写着九间女工，右边照样盖着伏泰的章。'],
+    ['排字工','你翻到百零八年补登的这两案。专利局照《电业志》抄的。咱们改了书，明早才轮到这两张表跟着改。'],
+    ['你','既然两项都能改，为什么有人只肯替她署电灯？'],
+    ['排字工','园主怎样用两种金属生电，留过实验笔记。那姑娘把盐线、罐子和一点光放在一起，留下的是展单。有人肯把展单读成一盏灯，却不愿把园主的实验也一并算到她头上。'],
+    ['你','可这两样是谁发明的，我们一样都没证实。'],
+    ['排字工','对。少改一行，少替她认一件事。多改一行，满城用灯的人家每月再省两角。两种稿子我都给你试排。'],
+    ['你','告示里还有两个字，叫「公司」。两张证得归同一家公司，它才有权守门。沈迎潮拿到两张证，也开不出一张公司的查票单。']
+  ]
+  conversations.proofpic = [
+    ['排字工','这副眼镜我认得。左边那条腿儿断过，拿牵盐线剩下的细丝缠了三道。'],
+    ['你','我把三张像按年月摊开。第一张她抱着玻璃槽，第二张扎着红布，第三张戴着这副眼镜。我去找当初画她的底稿，找到了自己的一叠废纸。'],
+    ['画工手记 · 夹在废纸里','我要画一个人。要画得十分像她，使那些从来没有见过她的人，一眼就能在一张合照上指出，左右这两个人原先隔得很远，中间站的就是她。'],
+    ['画工手记','起初我把九间里凡是姓沈的都请到桌上来。她们从工钱袋上、从领料簿上、从几张被水泡得发白的相片上仰起脸来。我向每一个人提出同一个问题。那天关了窗，底下有人鼓掌，你怎么办？她们一个个向我鞠躬。第九个还没有直起腰来，我已经知道这样画下去，顶多能画出九个很像老工友的姑娘。只有他在我跟前鞠过躬。'],
+    ['画工手记','我把她们送回原处。隔了一阵，等那只盛水的玻璃槽平静下来，我才从一只手的虎口重新动工。'],
+    ['画工手记','我使那一小块肉紧贴着玻璃，把纸竖起来，放平，迎着窗子看，背着窗子看。我许久不敢添一根指头。有一回水朝左边晃去，那一小块肉白了一白。我就沿着发白的地方添了拇指。其余四指在槽后面，隔着水看，短了一截。我花的工夫最长的，是把那四根画得好好的手指一一折断。'],
+    ['画工手记','胳膊有了重量，肩膀就得低下去一点。肩膀一低，头发从耳朵后面滑下来。我向桌子对面借了两枚发夹。至此她已经能抱着那么重的一槽水站上一整天。她不能把它放下。'],
+    ['画工手记','我教她松手。我把槽子擦去，她还很小心地捧着一槽水。我给她一张传单，两只手把那张纸捧得同玻璃一样重。后来有人争着给她扎红布，我请他们把结打得紧些。她缩回胳膊，空下来的那只手就落到算盘上了。'],
+    ['画工手记','此后我常找些小事给她做。请她低一低头，好让人看清头顶的分缝。请她抬头，好给护目镜添上第二道反光。我很愿意再替她做几年这样的小事。排字工催我，说卷首还缺一张近照。'],
+    ['画工手记','我算了算，从五十六年到她坐下来校这本书，有好几十年的光阴得在散工以前过去。我把她鬓边的墨一点点吸去。医生借给她眼角的纹，排字工借给她眼镜。我把一张校样推过去，等她把脸凑近。'],
+    ['画工手记','她把纸往远处推了一推。'],
+    ['画工手记','我很高兴。上了年纪的人，正该这么看小字。我赶紧在纸背记下她自己的这个习惯。等墨干了，我才想起把纸翻过来看一眼。正面一个字也没有。'],
+    ['你','她送展那年多大，我还得拿入园簿来算。她老了怎么看书，我倒敢说是亲眼见的。'],
+    ['排字工','眼镜先搁她那儿吧。该给沈先生寄领条了。']
+  ]
+  conversations.who = [
+    ['你','我把退条压在照片旁边。书里连她眼镜腿上绕了几道丝都看得见。她住哪条街，谁也填不出来。'],
+    ['排字工','信退回去，钱就归总社代领。常明那一回，邮差也打算这么退。'],
+    ['你','常明？信封上也没门牌。'],
+    ['排字工','你数数里头几个小信封。再看看这笔账，付给常明九角。下面分九行，每行一角，每行都有手印。'],
+    ['脑瘫妹','邮差走了九家，才把一封信送完？'],
+    ['排字工','他有张图。折起来叫常明，摊开就知道往哪儿送了。'],
+    ['你','我去夜校借张大桌子。别把署名那一角折进去。']
+  ]
+  conversations.chorus = [
+    ['你','我把蜡筒倒回采歌人挨笑的地方。小工一个人唱得最清楚，也是那天唯一唱错的一遍。'],
+    ['你','那个圆圈是给唱歌的人看的。什么时候进了账房？'],
+    ['拓工','画图的晚上也去唱歌。九间每间画一段，交图时编辑只肯付一笔稿费。他们就在常明前画了个齐唱的圈。账房照着圈分过一次钱，下一年也就照旧了。'],
+    ['你','要是领钱那天，账房喊一声沈迎潮，九间的人都能答应呢？'],
+    ['脑瘫妹','邮差问我这个圈里住几户。我说，等我把它掰开。'],
+    ['你','那我们倒有一张更长的领条。纪念碑上三千四百一十六个名字，都是九间的人。']
+  ]
+}
+;
+{
+  const sceneById = id => beats.find(b => b.id === id);
+  const summary = (id, text) => { chapters.find(c => c[0] === id)[2] = text; };
+
+  // 08　先看见东街，再递船票。
+  const [arrival, ...gateTalk] = conversations.stop;
+  Object.assign(sceneById('stop'), {speaker: arrival[0], line: arrival[1]});
+  conversations.stop = [
+    ['你', '我去东街，找刚才打电话的人。'],
+    ['你', '我从栅栏底下递进去一张船票。门卫迎着灯照了照，又从原处退给我。'],
+    ['门卫', '票上没伏泰的通行章。'],
+    ['你', '在哪儿盖？'],
+    ['门卫', '城里。'],
+    ['你', '我得先进城，才能盖进城的章？'],
+    ['你', '我俩隔着栅栏站了一会儿。他把一本「果电园区暂住簿」推出来，指了指上头两行。课题一栏，填的都是「研究怎么进城」。'],
+    ['门卫', '照他们的填。研究期间，园区三楼还有一张床，管一日两餐。'],
+    ['你', '要是一直研究不出来呢？'],
+    ['门卫', '那就一直管。'],
+    ['你', '他从抽屉里摸出一把钥匙。我刚接过来，头顶上哗啦一响。'],
+    ...gateTalk
+  ];
+  summary('stop', '东街一号就在栅栏那头。门卫要看船票上伏泰的通行章。');
+  cards[2].body = `「我去东街，找刚才打电话的人。」
+
+门卫把船票迎着灯照了照。「伏泰果电总社的通行章呢？」
+
+「在哪儿盖？」
+
+他朝城里一指。
+
+「我得先进城，才能盖进城的章？」
+
+你们隔着栅栏站了一会儿。他把果电园区的暂住簿推出来，指着上两行。两个人笔迹不同，课题倒一模一样。
+
+「研究怎么进城。」
+
+「照他们的填。研究期间，三楼还有一张床，管一日两餐。」
+
+「要是一直研究不出来呢？」
+
+他从抽屉里摸出一把钥匙。
+
+「那就一直管。」`;
+  journals[3] = '三楼的钥匙，匙齿都磨圆了。我问门卫，楼下两层住的什么人？他说，也都在研究怎么进城。我问，研究得怎么样了？他看了看钟，说，这会儿都在排队打饭。';
+
+  // 19　肩头留下的手印和护士记得的那棵树。
+  Object.assign(sceneById('tree'), {
+    speaker: '你', line: '我顺着灯柄往下看。托着油灯的是两根树枝。窗下立着一棵树。我翻出手机里那张合照，桂英站的地方只剩半只护指。'
+  });
+  conversations.tree.unshift(
+    ['你', '刚才给我盛饭的桂英，您看见她没有？'],
+    ['护士', '你说这棵树给你盛过饭？我小时候就在这棵树底下乘凉了。'],
+    ['你', '她刚才还扶着我的肩。您说您小时候？'],
+    ['护士', '嗯。放了学，坐在这儿等我妈下班。她一看我裙子就晓得我又爬树了。'],
+    ['你', '护士捏起我肩头的衣裳。五个指头印，黏糊糊的。'],
+    ['护士', '趁早泡上吧。树浆干了就难洗了。'],
+    ['你', '账上划掉了桂英，我在这儿还找得着她。那从前被划掉的那些人呢？'],
+    ['护士', '你去东站查查四十三年前那个除夕。那天夜里，一下子少了好些人。']
+  );
+  summary('tree', '桂英刚在窗下扎了根，护士却记得小时候在这棵树下乘凉。去东站查四十三年前除夕失踪的工人。');
+  journals[26] = journals[26].replace('亮亮送饭来', '趁袖子还湿，我拿它搓了搓肩头。树浆已经干了，五个指头印，一个也没搓掉。\n\n亮亮送饭来');
+
+  // 30　先记下第一夜，再写以后谁接谁的班。
+  conversations.school2.splice(17, 4,
+    ['学生', '说好第二晚派人去替他。我们五个只在纸上排过班，怕排错了害人停工。挨间求人，求了三个礼拜，没一间肯出人。'],
+    ['学生', '姑娘说，今晚我去替他。她把我们五个都带上了，说回来的时候总得有人会划船。'],
+    ['学生', '她接过先生的尺子。先生一上船，头往我膝盖上一搁，就睡着了。'],
+    ['学生', '我回头看她一个人坐在月亮上。先生睡了，她呢？她几时睡？我们五个，谁答应过明晚去替她排班？'],
+    ['你', '你们掉头了？'],
+    ['学生', '嗯。我爬上岸，接过她手里的尺子。头一格填的是分线间。我怕排错，她就把桨搁在岸上，陪我从头算了一遍。'],
+    ['学生', '算到第二间，我想问她对不对。一抬头，船已经划开了。这回摇桨的是她。她送先生和我那四个同学回家去了。'],
+    ['你', '那你后头的七间呢？'],
+    ['学生', '拿尺子一行一行挪，排到天快亮。第二晚头一个同学来替我，我把尺子交给他，坐在旁边教他排头一间。'],
+    ['学生', '从那晚起，我们五个学生照温室的老次序轮着上月亮，一人一夜。今晚我去替第四个，明晚就该头一个来替我。'],
+    ['学生', '左边签的是今晚留在月亮上排班的人。右边这个，明晚就得上来接过尺子，留下排一夜。']
+  );
+  cards[29].body = cards[29].body
+    .replace('我们说，会是会，怕排错。', '我们说，纸上排过，真叫九间照着上工，怕排错。')
+    .split('我忽然想起，')[0] + `先生的头往我膝盖上一歪，睡着了。
+
+我想，先生睡了，她呢？她几时睡？我们五个，谁答应过明晚来替她排班？
+
+我喊，掉头！
+
+他们把船划回去。我爬上岸，接过她手里的尺子。她问，明晚谁来？船上四个人都举手。我说，照温室里的老次序来。明晚该谁？
+
+他们四个又把手放下去了。过了一会儿，头一个重新举了起来。
+
+我把尺子压在分线间那一行，填了第一格。姑娘搁下桨，跟我从头算了一遍。算到第二间，我抬头想问她，船已经划开了。这回摇桨的是她。先生枕着我卷起来的褂子，睡得好好的。她送他们回家去了。
+
+第二晚，头一个同学来接我的班。我把尺子递给他，陪他算完头一间。轮到他抬头找我的时候，我已经划到池子当中了。
+
+*底下用尺子划了五行。左边签的是当夜留在月面排班的学生，右边签的是次晚来接班的学生。五个人，一人一夜。第五行右边的名字，又回到了第一行左边。*`;
+  cards[29].note = '簿皮上五个学生各签了本名。姑娘把头一张班表背后那句话剪下来，贴在翻开簿子就能看见的地方。';
+  journals[30] = '我问，那晚怎么四个人又把手放下了？第五个说，温室里向来是我接第四个的班。大伙儿得倒着想一遍，才想得起我后面是谁。';
+
+
+  // 37　回答落在筷子前面。下一场保留录音原来的顺序。
+  Object.assign(sceneById('other'), {
+    speaker: '你', line: '我走到东街第一家。柜台后，老太太把一张路引折小，压在一副空碗筷底下。我说，能让我拍一张，带回去给外婆看吗？她把碗挪了挪，露出「嘉兴」两个字。'
+  });
+  conversations.other = [
+    ['东街老太太', '我给他写得大大的。人家唱起嘉兴来，我就想，那地方准是家家过得好。'],
+    ['东街老太太', '你家在哪儿呀？'],
+    ['你', '嘉兴。'],
+    ['你', '她手里的筷子掉在了地上。我蹲下去捡，隔着桌布，听见她又开了口。'],
+    ['东街老太太', '几年没回家了，多吃点。']
+  ];
+  cards[48].body = cards[48].body.replace('你告诉她。', '「嘉兴。」').replace('她把筷子掉在了地上。', '她手里的筷子掉在了地上。');
+}
+;
+{
+  const scene = id => beats.find(b => b.id === id);
+  const me = line => ['你', line];
+  const girl = line => ['脑瘫妹', line];
+  const type = line => ['排字工', line];
+  // Wait until the narrator has actually committed to the forgery.
+  const naming = chapters.findIndex(c => c[0] === 'fake');
+  chapters[naming][0] = 'lead';
+  chapters.splice(naming, 0, ['fake', '剪下的那一行', '把口袋里的纸条贴回去，再看墙上那个亮点。要是把这幅图登出来，人家会怎么读？']);
+
+  scene('motive').line = '「他看了广告，写信来催人修灯。把前后几句一裁，倒成了替广告作证的人。」\n排字工把专利表推到你跟前。\n「首创人，伏泰果电总社。专利权人，同上。两张证都这么填。」';
+  conversations.motive = [
+    me('我把那封信摊开了给门卫看，他肯放我过去吗？'),
+    girl('信可以。人得叠三折，装在信里。'),
+    me('也是。他只管数伏泰手里有几张证。上回我把灯弄灭了，连门都锁死了。'),
+    me('这回灯得亮着。咱们能不能叫伏泰少一张证？'),
+    type('你翻翻这本试灯簿。小字念得出来吗？'),
+    me('「炭丝又断。拆我辫子上的棉线，烧一根试。」底下按了个黑指印。'),
+    type('给园主打下手的姑娘记的。旁边那张是后来补的电灯专利。'),
+    me('一共四条。第二条连灯丝怎么接、外头罩个什么壳都写了。底下签的伏泰。'),
+    girl('辫子呢？辫子算灯的哪一头？'),
+    me('还有张乙种执照。西街灯铺，今年准卖一百盏。每卖一盏，交伏泰两分。'),
+    type('去年腊月我去买，架上摆得满满的。伙计说，您来早了，明年的灯。'),
+    me('我把试灯簿合上了。改这上头的落款，灯铺那两分照旧得交。《电业志》要是换个首创人呢？'),
+    type('补登这两案，专利局照志书填的。你得叫编书的信，另有人抢了先。伏泰那回，拿得出两份材料。'),
+    me('园主点灯以前，园里还有谁做过灯？'),
+    type('倒有个姑娘送过一盏去参展。展单上那个号，跟你拓回来的一个样。走，翻翻去。')
+  ];
+
+  Object.assign(scene('fake'), {
+    speaker:'你',
+    line:'我把剪下来的纸条收进口袋。墙上只剩两罐果汁、两片金属、一根湿盐线。罐子旁边亮着一点。'
+  });
+  conversations.fake = [
+    me('窗子关上，光点就灭。把窗子从图上剪掉，光点倒留下了。'),
+    girl('送去参展吧。头一盏剪子点的灯。'),
+    me('头一盏……你再把那张图举高些。底下空一行给我。'),
+    me('果历五十六年，南郊果园女工点亮了第一盏果电灯。'),
+    me('我念到「点亮」就脸热。她明明把光从哪儿来的写得清清楚楚。是我把那一行藏起来了。'),
+    girl('要不我替你把脸也剪掉？'),
+    me('算了。你把纸条还我，我贴回去。'),
+    girl('你自己揣的。'),
+    me('我把手伸进口袋。纸条跟进城那张船票叠在一块儿。'),
+    me('……就这么印。园主五十七年才点的灯。我要编一位比他早一年的女发明家，去争伏泰那张电灯专利。'),
+    me('送展人，0721。写传总得有个名字吧。西埠那支歌，你还记得怎么起头的？'),
+    girl('谁迎潮？谁迎潮？再不来我就把潮退了。')
+  ];
+
+  conversations.order.pop();
+  conversations.order.push(
+    me('初一这张倒写得斩钉截铁。老工友明明只说了第九间，报馆就给她起名叫九姑娘。'),
+    me('我又读了一遍初二的访问。早先头一回停工，她领过头。往后她来不来，报馆都写她。'),
+    girl('报馆的姑娘真好。本人旷工，名字出全勤。'),
+    me('送灯的跟领头停工的，到底是不是同一个人，我还拿不准。……那就叫她再出一回勤。两件都写在九姑娘名下。'),
+    me('先写她替大家算出白干的那四个钟头。老工友读到这儿，准得说，对，我那天也在。'),
+    girl('我那天也在。我在「也」字底下坐着。'),
+    me('我就等他这声「对」。等他说完，再往下排她发明电灯的事。')
+  );
+  conversations.make = [
+    girl('姓零，名七二一。零姑娘，您贵姓？'),
+    me('工钱袋里姓沈的有两个抽屉。船歌里倒有两个好听的字。借来一拼，恰好跟手机上那三个字母对得上。'),
+    type('那你把这三个字母也印在传里？'),
+    me('别。那是人家在嘉兴叫我的。'),
+    me('我想给她添一句亲口说的话。蜡筒里，守夜人倒学过他妻子说话。'),
+    girl('学得像吗？把他妻子叫来学一遍他。'),
+    me('连他妻子是不是送灯的都不知道。你听，开头他报家门，说自己守第九孔。再往下，才学他爱人教徒弟。'),
+    type('这儿怎么又说起换岗了？'),
+    me('我把针往回挪了两道。听到「头一年值夜」，才听出他学完了，又在讲自己的事。'),
+    girl('丈夫在两头，妻子在当中。好长一个丈夫。'),
+    me('原筒别动。我剪抄本。前头报家门的，连着「我爱人」一块儿拿掉。后头换岗的也不要。'),
+    type('中间那句底下，署谁的名？'),
+    me('署我刚给她起的那个。就让人当她自己来录过音。')
+  ];
+  conversations.link[0] = girl('窗户来信了。它说园主趴得它好痒。');
+  conversations.link[1] = me('等等。两个人都会拿罐子盛果汁，犯得着趴人家窗上去学吗？');
+  conversations.link.push(me('这几桩闲话，来信的人早就讲熟了。我只消给他们留个接得上嘴的地方。'));
+  conversations.joke[3] = girl('借我半句笑。剩下半句我明早起来再笑。');
+  conversations.joke.push(
+    type('人家给你讲个笑话，你打算印成他给人家写的颂词？'),
+    me('嗯。把他名字排在下面。')
+  );
+  conversations.preview[conversations.preview.length - 1] = me('出了这间屋，哪儿会先有动静？我把猜的写下来，明早再对。');
+  Object.assign(scene('press'), {
+    speaker:'你',
+    line:'我在稿子末尾排了一句。「听说连果电法也是她发明的。知道底细的，烦请来信。」'
+  });
+  conversations.press = [
+    girl('我知道。左脚底比右脚底细。叫他把鞋寄来。'),
+    me('我写了半天电灯，临了又塞个果电法进去。换我看了，非来信骂我不可。'),
+    type('骂你的也登？'),
+    me('先收着。伏泰收到的还是封催修灯的信呢。')
+  ];
+  conversations.first[1] = girl('邮差刚从榨汁间出来。信封鼓鼓的。我去问问是几码的。');
+  conversations.first.push(
+    me('街口两家报馆都出了号外。一家说她点灯的时候，满堂喝彩。另一家说台下只坐着她娘。'),
+    ['老工友', '胡说。她娘坐在台上。散场我还替她搬过凳子。'],
+    me('我把昨晚的底稿从头翻到尾。没写过她娘。倒是在写「满堂喝彩」的那张报上，找到一行小字。'),
+    ['号外 · 补白', '上期所载沈母独坐台下事，承读者指正，特此订明。']
+  );
+  conversations.mail = [
+    me('「能抹掉她一桩功劳，就能抹掉两桩。」我把这句念了两遍。'),
+    girl('他信了。你快回他一封，说你也信他。'),
+    me('我信他什么？明明是他听我说的。'),
+    me('……再念一遍。'),
+    girl('你信他信你。他信你信他。下头轮着谁了？'),
+    me('轮着我出第二版了。先去问问老工友，当年他亲眼见她干过什么。')
+  ];
+  conversations.cut = [
+    me('他亲眼见她扣过算盘。做果电池呢？连他家里人也只听我说过。'),
+    type('那这封信退回去？'),
+    me('开头一声「你说」，一听就知道是我告诉他的。末了一声「我信」，还听得出他在答我的话。'),
+    girl('中间还弯着一只耳朵呢。等你答他。'),
+    me('我捏住信纸两头，往当中一挤。排字工探过头来念，念完看了我一眼。'),
+    type('你松松手。让人家把话说完。'),
+    me('不松。照我手里露出来的排。我要他给我作证。')
+  ];
+  conversations.rename[3] = me('昨晚他读了我的传，今早才有这封信。等第二版一出，倒要叫人以为，我先读了他家的旧信，才写得出这篇传。');
+  conversations.rename[4] = girl('一封信早上刚生，下午就能出遗稿了。恭喜它。');
+  conversations.sheet.push(
+    girl('把门也印在纸上吧。我拿剪子开。'),
+    me('剪子给我歇会儿。伏泰手里那两张证，咱们拿走一张就够开门了。'),
+    me('这回我想让门卫就着灯光，把咱们放过去。')
+  );
+  conversations.who.splice(1, 0,
+    girl('我给她送去。卷首第一面，左起第二行，眼镜底下。'),
+    me('她把一枚铜子塞进书里。书一竖，铜子骨碌碌滚回我手边。'),
+    me('我连门牌也替她编一个，钱倒好寄了。九间做工的人呢？又得眼看着别人领走。')
+  );
+}
+;
+{
+  for (const id of ['preview','proofpic','sheet','school2']) {
+    conversations[id] = conversations[id].flatMap(([speaker,line])=>{
+      const pages=[];
+      while(line.length>76){
+        const cut = Math.max(...['。','？','！','，'].map(ch=>line.lastIndexOf(ch,64)));
+        if (cut < 16) break;
+        let end=cut+1;
+        while(/[」』”]/.test(line.charAt(end)))end++;
+        pages.push([speaker,line.slice(0,end)]);
+        line=line.slice(end);
+      }
+      return pages.concat([[speaker,line]]);
+    })
+  }
+}
+;
+// A single continuous view across the night-school exchange. No timers advance the text.
+const nightSheet=document.createElement('div');
+nightSheet.id='nightSheet';nightSheet.hidden=true;$('shot').append(nightSheet);
+const waterline=document.createElement('canvas'),ferryInk=document.createElement('canvas');
+waterline.width=320;waterline.height=164;ferryInk.width=106;ferryInk.height=52;
+nightSheet.append(waterline,ferryInk);
+function nightDrawing(phase){
+ const ctx=waterline.getContext('2d'), boat=ferryInk.getContext('2d');
+ const ink='#121b1e',umber='#3c4340',paper='#e0cea6',red='#a86044';
+ let seed=2009;
+ function rnd(max){seed=seed*16807%2147483647;return Math.floor(seed*max/2147483647)}
+ function pen(c){
+  const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)}
+  const line=(x,y,u,v,col)=>{let m=Math.max(Math.abs(u-x),Math.abs(v-y));for(let i=0;i<=m;i++)rect(Math.round(x+(u-x)*i/m),Math.round(y+(v-y)*i/m),1,1,col)}
+  const circle=(x,y,r,col)=>{for(let j=-r;j<=r;j++){let a=Math.floor(Math.sqrt(r*r-j*j));rect(x-a,y+j,a*2+1,1,col)}}
+  return {rect,line,circle}
+ }
+ const {rect,line,circle}=pen(ctx);
+ for(let i=0;i<164;i++)rect(0,i,320,1,['#1d2a32','#293a40','#3a4a4a','#505b55','#756f5d','#9c8868','#425756','#2c4141','#253736','#172928'][Math.floor(i/17)]);
+ circle(244,55,40,'#b1a78c');circle(244,55,38,'#e0d3af');
+ for(let i=0;i<200;i++)rect(rnd(320),rnd(86),rnd(23),1,'#bac3af1c');
+ for(let i=0;i<17;i++){let x=i*13-4,y=71+rnd(21);rect(x,y,15,102-y,'#314043');for(let j=0;j<7;j++)rect(x+j,y-j,14-j*2,1,'#314043');if(i%4===2)rect(x+5,y-25,4,25,'#314043')}
+ for(let x=0;x<196;x+=2){let y=102-Math.round(Math.sqrt(Math.max(0,39*39-(x%72-36)**2))*.43);rect(x,80,2,y-80,ink);rect(x,78,2,1,ink);if(x%8===0)rect(x,75,1,6,ink)}
+ for(let i=0;i<44;i++){let x=rnd(183);rect(x,82+rnd(4),2,2,rnd(4)?'#837b62':paper)}
+ for(let i=0;i<360;i++){let x=rnd(320),y=98+rnd(66);rect(x,y,1+rnd(17),1,Math.abs(x-239)<rnd(47)?'#e6cca34a':'#a2aa991f')}
+ for(let i=0;i<62;i++)rect(196+rnd(9)+Math.floor(i*1.5),102+i,136,1,ink);
+ rect(193,100,127,3,umber);rect(193,99,127,1,paper);
+ for(let x=199;x<318;x+=23){rect(x,96,4,13,ink);rect(x,96,4,1,'#988a6d')}
+ // Desk, ruler and the one person staying ashore.
+ const girl=phase<2;
+ rect(226,81,44,4,ink);rect(230,84,3,15,ink);rect(263,84,3,15,ink);
+ rect(235,79,26,2,paper);rect(239,78,16,1,red);
+ rect(226,73,2,8,ink);rect(222,72,10,2,ink);circle(227,75,2,'#ffdb87');
+ rect(270,87,13,3,ink);rect(279,78,2,21,ink);rect(271,88,2,11,ink);
+ circle(264,60,6,ink);rect(258,61,5,5,'#937959');rect(261,65,9,13,ink);rect(265,70,10,18,ink);rect(257,84,15,4,ink);rect(257,86,4,13,ink);rect(254,97,7,2,ink);
+ for(let j=0;j<4;j++)line(265,68+j,252,78+j,ink);
+ if(girl){rect(268,59,4,14,ink);rect(269,63,5,2,red)}else{rect(256,55,12,2,ink);rect(260,67,8,1,paper)}
+ if(phase===4){for(let i=0;i<72;i++)rect(0,i,320,1,'#d992511a')}
+ const b=pen(boat);boat.clearRect(0,0,106,52);
+ for(let i=0;i<10;i++)b.rect(3+i,36+i,99-i*2,1,ink);
+ b.rect(4,36,96,1,'#ba9970');b.line(0,31,7,39,ink);b.line(104,32,96,39,ink);
+ for(let i=0;i<4;i++){let x=13+i*11;b.circle(x,26-(i%2)*3,3,ink);b.rect(x-3,28-(i%2)*3,8,8+3*(i%2),ink)}
+ b.circle(54,31,4,ink);b.rect(57,30,19,6,umber);b.rect(56,31,18,1,'#a49372');
+ b.circle(83,10,4,ink);b.rect(80,14,7,22,ink);b.rect(77,24,4,12,ink);b.line(81,15,73,21,ink);b.line(85,17,76,22,ink);b.line(69,11,98,50,umber);b.line(70,11,99,50,ink);
+ if(phase>=3){b.rect(86,10,3,12,ink);b.rect(86,12,4,2,red)}
+ else b.rect(77,7,10,1,ink);
+ for(let i=0;i<6;i++)b.rect(rnd(65),46+rnd(5),rnd(33),1,'#c2b69080')
+}
+function showNight(phase){
+ if(!phase){nightSheet.hidden=true;nightSheet.dataset.phase='';return}
+ if(nightSheet.dataset.phase===String(phase))return;
+ nightSheet.hidden=false;nightSheet.dataset.phase=phase;nightDrawing(phase)
+}
+;
+window.echoLate = [
+  {id:22, match:'宽拓能证明这些名字原来按工种排过', left:['校用窄拓','沈□□'], right:['碑阴宽拓','第0721号　沈□□　编盐桥'], mark:'沈□□'},
+  {id:23, match:'写信的人也读过这张广告', left:['《绿城画报》广告','伏泰首创果电。'], right:['催修灯的原信','照贵厂广告上说，果电法也是……'], mark:'照贵厂广告上说'},
+  {id:24, match:'是我把那一行藏起来了', left:['验昼灯展单','窗外的太阳穿过玻璃珠，'], right:['剪下那行以后','白纸上亮了一点。'], mark:'太阳'},
+  {id:25, match:'歌版比她进园早四十多年', left:['旧歌版 · 果历十二年','谁迎潮？'], right:['展单 · 果历五十六年','送展人　0721号，女，采果、榨汁。'], mark:'迎潮'},
+  {id:26, match:'船歌里倒有两个好听的字', left:['工钱袋 · 两个抽屉','沈'], right:['船歌 · 领唱','谁迎潮？'], mark:'迎潮'},
+  {id:27, match:'我在多出来的那页上写了「屋里」', left:['《人人懂电》· 带出门的','两封信中间有一道油渍。'], right:['《人人懂电》· 垫桌脚的','两封信中间多了一叶沈迎潮小传。'], mark:'两封信中间'},
+  {id:28, match:'头两句排在一块儿', left:['画像下 · 头一句','她从老天爷手里夺来了电，'], right:['除夕录音 · 下一句','天一黑，就得还给老天爷。'], mark:'老天爷'},
+  {id:29, match:'今天再来收钱的，还是那个人', left:['夜校黑板 · 第一盏电灯','沈迎潮。果历五十六年。'], right:['本月灯费收据','收款人　伏泰'], mark:'伏泰'},
+  {id:31, match:'谁都知道卷一卷二只有我一个消息来源了', left:['今早的回信','你说，果电法也是她发明的？我信。'], right:['卷二 · 榨汁工人家属遗稿','果电法也是她发明的。'], mark:'你说'},
+  {id:32, match:'怪不得你一直按着那两个字', left:['旧版','首创人　伏泰果电总社　专利权人　同上'], right:['重排样张','首创人　沈迎潮　专利权人　同上'], mark:'同上'},
+  {id:34, match:'折面那个圈，算是说「我们」', left:['折面','○沈迎潮'], right:['折内 · 碑阴宽拓','0721　沈□□　编盐桥'], mark:'○'},
+  {id:35, match:'现在机器每压一下，纸底下就有九间人答到', left:['早班 · 灯绳','只有榨汁间暗下来。'], right:['医院来电','开刀房的灯亮了。'], mark:'只有'}
+]
+;
+// The cue follows the words even when a narrower viewport moves them to the next page.
+const echoRows=[
+ [8,'研究怎么进城」','暂住簿　一楼','研究怎么进城','暂住簿　二楼','研究怎么进城','研究怎么进城'],
+ [9,'伏泰的专利得少一张','灯灭','铁闩落下','复电','仍验牌照','仍'],
+ [10,'那两个字已经回来了','灯泡盒','伏泰　伏泰　伏泰','门牌','伏泰','伏泰'],
+ [11,'两分。如今嘛','旧班表　八分','下午四点至晚八点','新班表　八分','下午四点至半夜','八分'],
+ [14,'在书上是同一座','盐栈运盐图','九盐桥','夜校电路图','盐桥','盐桥'],
+ [15,'两张都写着','路引　去程','东岸　→　西岸','路引　去程','西岸　→　东岸','去程'],
+ [16,'两个字换回来','纸带　空白','每过一孔，打一个人','纸带　咔哒','每过一人，打一个孔','一人'],
+ [17,'开刀房的灯也灭了','八点二十','东街　熄灯','八点二十一','开刀房　熄灯','熄灯'],
+ [18,'原件说「从未直接雇用」','除夕判词','从未直接雇用','医院抄件','从未　　雇用','直接'],
+ [21,'都把送走的人叫作去了对岸','货栈退单','嘉兴　查无此埠','碗底的路引','嘉兴　去程','嘉兴'],
+ [101,'明年的灯','乙种执照　西街','年准售一百盏','每售一盏','付伏泰两分','伏泰'],
+ [102,'纸条跟进城那张船票','西埠　船票','缺通行章','展单　剪下的一行','太阳从窗口照进来','太阳'],
+ [103,'等第二版一出','昨夜','读传记　写回信','增订本','读家书　写传记','传记'],
+ [30,'左边签的是今晚','今晚　值夜','留在月上排班','明晚　接班','接过尺子，留一夜','留'],
+].map(([id,match,l,t,r,v,mark])=>({id,match,left:[l,t],right:[r,v],mark})).concat(window.echoLate);
+const echoBox=document.createElement('aside');
+echoBox.id='impression';echoBox.hidden=true;$('shot').append(echoBox);
+function cueForPage(text){
+ const clean=text.replace(/\s/g,'');
+ if(now().id==='school2'){
+   const phase=['她接过先生的尺子','我回头看她','你们掉头了','我爬上岸','算到第二间','拿尺子一行一行挪'].findIndex(t=>clean.includes(t));
+   if(phase>=0)return {night:[1,1,2,2,3,4][phase]};
+ }
+ return echoRows.find(x=>clean.includes(x.match))||null
+}
+function showImpression(x,name,words){
+ echoBox.hidden=true;
+ showNight(x?.night);
+ const shot=$('shot');
+ shot.classList.toggle('oldHome',now().id==='song'&&name.includes('去年清明'));
+ shot.classList.toggle('hushHome',now().id==='other'&&words.includes('嘉兴。'));
+ if(!x||x.night)return;
+ if(!$('reel').hidden)return;
+ echoBox.dataset.cue=x.id;
+ echoBox.dataset.style=[9,17,35].includes(x.id)?'lamp':[10,11,16,30].includes(x.id)?'strip':[14,15,21,27].includes(x.id)?'river':'print';
+ echoBox.replaceChildren();
+ for(let j=0;j<2;j++){
+   let [caption,phrase]=j?x.right:x.left;
+   const leaf=document.createElement('div');
+   const ink=(tag,t)=>{
+     const e=document.createElement(tag);
+     t.split(x.mark).forEach((s,i)=>{if(i){const em=document.createElement('em');em.textContent=x.mark;e.append(em)}e.append(s)});
+     leaf.append(e);
+   };
+   ink('header',caption);
+   let m=document.createElement('i');
+   if(x.id===11||x.id===16||x.id===30){
+     const n=x.id===11?8:x.id===30?5:9;
+     for(let k=0;k<n;k++){
+       const p=document.createElement('u');
+       p.classList.toggle('ink',x.id===11?k<(j?8:4):x.id===30?k===(j?0:4):!!j);m.append(p);
+     }
+   }
+   if([17,35,9].includes(x.id))m.classList.toggle('lit',j&&x.id!==17);
+   leaf.append(m);
+   if(x.id===32)phrase='首创人\n'+(j?'沈迎潮':'伏泰果电总社')+'\n专利权人　同上';
+   if(x.id===28)phrase=j?'天一黑，就得还给老天爷。\n八个钟头可是真的。':'她从老天爷手里夺来了电，从东家手里夺回了八个钟头。';
+   ink('section',phrase);
+   echoBox.append(leaf);
+ }
+ echoBox.hidden=false;
+}</script></body></html>
